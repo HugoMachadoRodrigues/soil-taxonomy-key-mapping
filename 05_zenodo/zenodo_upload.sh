@@ -7,6 +7,8 @@
 #   ./zenodo_upload.sh meta raw      (re)apply the metadata of zenodo_metadata.json
 #   ./zenodo_upload.sh show raw      print the draft's state and reserved DOI (ID=<id> rebuilds a lost state file)
 #   ./zenodo_upload.sh publish raw   publish the draft (irreversible: a published record cannot be deleted)
+#   ./zenodo_upload.sh newversion main  new-version draft of a published record: old files removed, metadata and a
+#                                     new reserved DOI set (the previous state is kept as .zenodo_<record>_prev.json)
 # Drafts stay private until published. The personal access token (scopes deposit:write and
 # deposit:actions) is read from ~/.zenodo_token and never printed. State: .zenodo_<record>.json.
 # ZENODO_URL=https://sandbox.zenodo.org to try everything on the sandbox first.
@@ -24,7 +26,8 @@ if [[ $rec == raw ]]; then
   FILES=(ncss_labdata.gpkg.gz NASIS_Morphological_09142021.sqlite.gz README.md SHA256_compressed.txt SHA256_uncompressed.txt)
 else
   DIR=.; META=zenodo_metadata.json
-  FILES=(key_ceiling_soil_taxonomy_v1.0.zip key_ceiling_soil_taxonomy_v1.0.zip.sha256 README.md LICENSE LICENSE-data.md CITATION.cff)
+  ZIP=$(python3 -c 'import re;print(re.search(r"^NAME = \"(.+)\"", open("build_zenodo.py").read(), re.M).group(1))')
+  FILES=($ZIP.zip $ZIP.zip.sha256 README.md LICENSE LICENSE-data.md CITATION.cff)
 fi
 j() { python3 -c 'import json,sys
 d=json.load(open(sys.argv[1]))
@@ -73,6 +76,14 @@ case $cmd in
     mv /tmp/zenodo_s_$$.json $ST
     echo "id $(j $ST id), state $(j $ST state), submitted $(j $ST submitted), DOI $(j $ST metadata prereserve_doi doi)"
     curl -sf -H @$HF "$API/deposit/depositions/$(j $ST id)/files" | python3 -c "import json,sys; [print(' ', f['filename'], f['filesize'], f['checksum']) for f in json.load(sys.stdin)]";;
+  newversion)
+    curl -sf -X POST -H @$HF "$API/deposit/depositions/$(j $ST id)/actions/newversion" > /tmp/zenodo_n_$$.json || { echo "newversion failed"; exit 1; }
+    local draft=$(j /tmp/zenodo_n_$$.json links latest_draft); rm -f /tmp/zenodo_n_$$.json
+    curl -sf -H @$HF "$draft" > /tmp/zenodo_d_$$.json || { echo "reading the new draft failed"; exit 1; }
+    cp $ST ${ST:r}_prev.json; mv /tmp/zenodo_d_$$.json $ST
+    for fid in $(curl -sf -H @$HF "$API/deposit/depositions/$(j $ST id)/files" | python3 -c "import json,sys; print(' '.join(f['id'] for f in json.load(sys.stdin)))"); do
+      curl -sf -X DELETE -H @$HF "$API/deposit/depositions/$(j $ST id)/files/$fid" && echo "removed old file $fid"; done
+    set_meta;;
   publish)
     curl -sf -X POST -H @$HF "$API/deposit/depositions/$(j $ST id)/actions/publish" > /tmp/zenodo_p_$$.json || { echo "publish failed"; exit 1; }
     mv /tmp/zenodo_p_$$.json $ST
