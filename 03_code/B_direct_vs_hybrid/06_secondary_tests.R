@@ -44,5 +44,5 @@ for (m in c("chain", "indep")) for (pr in list(c("mlra", "random"), c("cluster",
     lo = round(c(q(Ba)[1], q(Bl)[1]), 3), hi = round(c(q(Ba)[2], q(Bl)[2]), 3)) }
 S <- rbindlist(out); fwrite(S, file.path(R0, "secondary_tests.csv")); print(S)
 # 3. MLRA sizes by outcome in Fig. 5a
-M <- fread(file.path(R0, "fig5_by_mlra.csv"))[, out := fifelse(chain_minus_direct_pts > 0, "chain better", fifelse(chain_minus_direct_pts < 0, "direct better", "tied"))]
+M <- fread(file.path(R0, "fig6_by_mlra.csv"))[, out := fifelse(chain_minus_direct_pts > 0, "chain better", fifelse(chain_minus_direct_pts < 0, "direct better", "tied"))]
 print(M[, .(MLRAs = .N, pedons = sum(n), median_n = median(n)), by = out])

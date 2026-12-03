@@ -35,35 +35,41 @@ We asked four questions on 26,726 pedons of the USDA-NRCS soil characterization 
 
 ## Figures
 
-### Figure 1. The pedons
+### Figure 1. Design of the study
 
-![Pedons per 60 km hexagon in the analysis of the key and in the direct-vs-hybrid test](01_manuscript/figures/fig1_pedon_map.png)
+![The two parts of the study, from the data to the outcome](01_manuscript/figures/fig1_study_design.png)
+
+(a) Each pedon is keyed under scenarios that differ only in what the key may read, and the trace of the key tells what became of the recorded order. (b) The order is predicted directly, or eight diagnostics are predicted and keyed, and both are scored on held-out pedons.
+
+### Figure 2. The pedons
+
+![Pedons per 60 km hexagon in the analysis of the key and in the direct-vs-hybrid test](01_manuscript/figures/fig2_pedon_map.png)
 
 Pedons per 60 km hexagon (log scale) in (a) the analysis of the key and (b) the direct-vs-hybrid test, with MLRA boundaries (version 5.2).
 
-### Figure 2. The attribute ladder
+### Figure 3. The attribute ladder
 
-![Order accuracy as attribute groups are given back one at a time](01_manuscript/figures/fig2_accuracy_ladder.png)
+![Order accuracy as attribute groups are given back one at a time](01_manuscript/figures/fig3_attribute_ladder.png)
 
-Correct soil order as the attribute groups that SOLUS lacks are given back one at a time (S to Z12), and with the full data and PRISM climate (H, open circle). Bars: 95 % intervals from a bootstrap of whole MLRAs. Dashed line: majority class.
+From the SOLUS-type properties (S, 9.9 %) to everything the key reads (Z12, 59.9 %): the paired gain of each group of attributes, with 95 % intervals from a bootstrap of whole MLRAs, against the majority class and the agreement of two soil scientists.
 
-### Figure 3. Why pedons are misclassified
+### Figure 4. What the key does with each recorded order
 
-![Error anatomy by recorded order in four scenarios](01_manuscript/figures/fig3_error_anatomy.png)
+![Outcome of the key by recorded order in four scenarios](01_manuscript/figures/fig4_key_outcomes.png)
 
-For the pedons of each recorded order: correct, another order fired first, the recorded order failed its criteria, or it could not be decided for want of data.
+For the pedons of each recorded order: correct (with the 95 % interval of the recall), another order passed first, the recorded order failed its criteria, or it could not be decided for want of data.
 
-### Figure 4. Recall by order
+### Figure 5. Agreement between experts
 
-![Recall by recorded order with intervals](01_manuscript/figures/fig4_recall_by_order.png)
+![Agreement between two expert classifications and between the key and each](01_manuscript/figures/fig5_expert_agreement.png)
 
-Share of the pedons of each recorded order that the key places in that order, with 95 % intervals from the MLRA bootstrap.
+(a) Two soil scientists agree on 86 to 87 % of orders; the key agrees with either of them on 64 to 67 %. (b) Where the two disagree, the key mostly gives the order of the second, usually later, classification.
 
-### Figure 5. Hybrid against direct prediction
+### Figure 6. Hybrid against direct prediction
 
-![Hybrid minus direct accuracy by MLRA and overall](01_manuscript/figures/fig5_hybrid_minus_direct.png)
+![Hybrid minus direct accuracy by MLRA and overall](01_manuscript/figures/fig6_direct_vs_hybrid.png)
 
-(a) Accuracy of the classifier-chain hybrid minus the direct random forest in each MLRA left out whole. (b) Overall differences with 95 % intervals under random, whole-MLRA and regional validation.
+(a) Accuracy of the classifier-chain hybrid minus the direct random forest in each MLRA left out whole. (b) Overall differences with 95 % intervals under every validation, with planned (25 draws) and exact probabilities.
 
 ## Tables
 

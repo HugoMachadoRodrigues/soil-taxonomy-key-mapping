@@ -2,9 +2,11 @@
 
 Citations are keys of `../references/references.bib`.
 
+The study has two parts (Fig. 1). In the first, the key was run on measured pedon data under scenarios that withhold groups of attributes or give them back (Sects. 2.1 to 2.7). In the second, maps of the order predicted directly were compared with maps made by predicting diagnostics and keying them (Sect. 2.8).
+
 ## 2.1 Pedons and reference classes
 
-We used the National Cooperative Soil Survey (NCSS) soil characterization database (KSSL) in its GeoPackage release of 13 January 2023 [kssl_database], linked by pedon identifier to a snapshot of the National Soil Information System (NASIS) morphology of 14 September 2021 [nasis_morph]. Both were frozen copies, because the online versions change. We kept every pedon in the conterminous United States that had coordinates, a link to a NASIS pedon and a recorded soil order: 26,726 pedons (Fig. 1).
+We used the National Cooperative Soil Survey (NCSS) soil characterization database (KSSL) in its GeoPackage release of 13 January 2023 [kssl_database], linked by pedon identifier to a snapshot of the National Soil Information System (NASIS) morphology of 14 September 2021 [nasis_morph]. Both were frozen copies, because the online versions change. We kept every pedon in the conterminous United States that had coordinates, a link to a NASIS pedon and a recorded soil order: 26,726 pedons (Fig. 2).
 
 The reference class of each pedon is the classification of the sampled pedon recorded in the KSSL (order, suborder and great group), with its date. These classes were assigned by soil scientists over several decades and under several editions of Soil Taxonomy; they are the expert judgement against which the key is scored, not a truth independent of it. We return to their age, and to how far two experts agree, in Sect. 2.7.
 
@@ -16,7 +18,7 @@ The key is a first-match procedure: the orders are tested in the order of the Ke
 
 ## 2.3 Information scenarios
 
-Each pedon was keyed under a series of scenarios that differ only in which attributes the key may read (Table 1 and Table 2 list them in full).
+Each pedon was keyed under a series of scenarios that differ only in which attributes the key may read (Fig. 1a; Table 1 and Table 2 list them in full).
 
 *What the key can do on measured data.*
 - Scenario A gives the key the KSSL laboratory data only.
@@ -118,7 +120,7 @@ We checked the conclusions in four ways:
 
 ## 2.8 Direct against hybrid prediction
 
-The key cannot be mapped unless its inputs are, so we asked whether predicting the diagnostics and then applying a rule gives better order maps than predicting the order directly. We expected the hybrid route to extrapolate better, because the rule holds everywhere while the relation between covariates and class does not [angelini2020]. The design, including the primary metric and the rule for a win, was written down before the full run (`03_code/B_direct_vs_hybrid/DESIGN.md`).
+The key cannot be mapped unless its inputs are, so we asked whether predicting the diagnostics and then applying a rule gives better order maps than predicting the order directly (Fig. 1b). We expected the hybrid route to extrapolate better, because the rule holds everywhere while the relation between covariates and class does not [angelini2020]. The design, including the primary metric and the rule for a win, was written down before the full run (`03_code/B_direct_vs_hybrid/DESIGN.md`).
 
 *Data.* We used the pedons with at least one NASIS diagnostic feature, a recorded MLRA, climate covariates and reliable coordinates: 12,660 pedons in 247 MLRAs. Gelisols were excluded (2 pedons). From the NASIS diagnostic features, seven binary diagnostics were derived:
 - organic soil materials at least 40 cm thick;

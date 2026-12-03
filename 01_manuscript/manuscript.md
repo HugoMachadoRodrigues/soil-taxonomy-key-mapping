@@ -49,14 +49,19 @@ The first three questions are answered on each pedon's own measurements. They sh
 
 # 2 Materials and methods
 
+The study has two parts (Fig. 1). In the first, the key was run on measured pedon data under scenarios that withhold groups of attributes or give them back (Sects. 2.1 to 2.7). In the second, maps of the order predicted directly were compared with maps made by predicting diagnostics and keying them (Sect. 2.8).
+
+
+![**Figure 1.** Design of the study. (a) The key on measured data: each of the 26,726 KSSL pedons is keyed with soilKey under scenarios that differ only in which attributes the key may read (Sect. 2.3; Tables 1 and 2). The order, suborder and great group the key assigns are compared with those recorded by the soil scientist, and the trace of the key, which records for each order tested whether its criteria passed, failed or could not be decided, gives the outcome for the recorded order used in Fig. 4. The trace drawn is an example: the Andisol test is undecided, the key goes on, and the first order to pass (Mollisols) is assigned; Gelisols and Oxisols, tested between the orders drawn, are left out. Sect. 3.2 also reports the stricter rule that stops at the first undecided test. (b) Direct against hybrid prediction (Sect. 2.8): random forests predict from the covariates either the order or eight diagnostics, the diagnostics are keyed with a ten-step first-match rule, and both routes are scored on held-out pedons.](figures/fig1_study_design.png)
+
 ## 2.1 Pedons and reference classes
 
-We used the National Cooperative Soil Survey (NCSS) soil characterization database (KSSL) in its GeoPackage release of 13 January 2023 [@kssl_database], linked by pedon identifier to a snapshot of the National Soil Information System (NASIS) morphology of 14 September 2021 [@nasis_morph]. Both were frozen copies, because the online versions change. We kept every pedon in the conterminous United States that had coordinates, a link to a NASIS pedon and a recorded soil order: 26,726 pedons (Fig. 1).
+We used the National Cooperative Soil Survey (NCSS) soil characterization database (KSSL) in its GeoPackage release of 13 January 2023 [@kssl_database], linked by pedon identifier to a snapshot of the National Soil Information System (NASIS) morphology of 14 September 2021 [@nasis_morph]. Both were frozen copies, because the online versions change. We kept every pedon in the conterminous United States that had coordinates, a link to a NASIS pedon and a recorded soil order: 26,726 pedons (Fig. 2).
 
 The reference class of each pedon is the classification of the sampled pedon recorded in the KSSL (order, suborder and great group), with its date. These classes were assigned by soil scientists over several decades and under several editions of Soil Taxonomy; they are the expert judgement against which the key is scored, not a truth independent of it. We return to their age, and to how far two experts agree, in Sect. 2.7.
 
 
-![**Figure 1.** Pedons per 60 km hexagon (log scale) in (a) the analysis of the key and (b) the direct-vs-hybrid test. Not drawn: 1,190 pedons of (a) that share two points in Columbia, Missouri, with many recorded MLRAs (821 of them were removed from the test in (b), Sect. 2.8), and 13 pedons of (a) placed in Canada or offshore. Thin grey lines: MLRA boundaries, version 5.2 [@usdanrcs2022mlra]; dark lines: states (R package `maps`).](figures/fig1_pedon_map.png)
+![**Figure 2.** Pedons per 60 km hexagon (log scale) in (a) the analysis of the key and (b) the direct-vs-hybrid test. Not drawn: 1,190 pedons of (a) that share two points in Columbia, Missouri, with many recorded MLRAs (821 of them were removed from the test in (b), Sect. 2.8), and 13 pedons of (a) placed in Canada or offshore. Thin grey lines: MLRA boundaries, version 5.2 [@usdanrcs2022mlra]; dark lines: states (R package `maps`).](figures/fig2_pedon_map.png)
 
 ## 2.2 The key
 
@@ -66,7 +71,7 @@ The key is a first-match procedure: the orders are tested in the order of the Ke
 
 ## 2.3 Information scenarios
 
-Each pedon was keyed under a series of scenarios that differ only in which attributes the key may read (Table 1 and Table 2 list them in full).
+Each pedon was keyed under a series of scenarios that differ only in which attributes the key may read (Fig. 1a; Table 1 and Table 2 list them in full).
 
 *What the key can do on measured data.*
 - Scenario A gives the key the KSSL laboratory data only.
@@ -102,10 +107,10 @@ The estimation rules are fixed and are given with Table 2. Z12 contains every at
 Z12 and H differ in more than one way. Z12 builds each pedon from the harmonised horizon table of the panel, giving or withholding each attribute explicitly, while H keys the pedon as the soilKey loader builds it. Z12 also reads consistence, effervescence and the estimates of Z8 to Z12, and it does not read the NASIS diagnostic features. Z12 minus H is therefore a comparison of two configurations. To isolate the diagnostic features, two paired runs switch only their lookup, with the same attributes, pedons and climate: H without it (H_nodiag) and Z12 with it (Z12_diag).
 
 
-Table: **Table 1.** The key on measured data: scenarios A to H, 26,726 KSSL pedons. Order, suborder and great group: share of pedons (%) keyed to their recorded class. Balanced accuracy: mean of the per-order recalls (%). κ: Cohen's kappa at order level. In brackets: 95 % percentile intervals from a bootstrap of whole MLRAs (2,000 resamples of 260 MLRAs). D to F read the regimes from the recorded classification and are optimistic (oracle). The majority class (Mollisols) is 27.6 % (22.0 to 33.6). Paired differences between scenarios are given in Sects. 3.1 and 3.5.
+Table: **Table 1.** The key on measured data: scenarios A to H, 26,726 KSSL pedons. Order, suborder and great group: share of pedons (%) keyed to their recorded class. Balanced accuracy: mean of the per-order recalls (%). κ: Cohen's kappa at order level. Below each value, in brackets: 95 % percentile intervals from a bootstrap of whole MLRAs (2,000 resamples of 260 MLRAs). D to F read the regimes from the recorded classification and are optimistic (oracle). The majority class (Mollisols) is 27.6 % (22.0 to 33.6). Paired differences between scenarios are given in Sects. 3.1 and 3.5.
 
 | Scenario | Attributes the key may read | Order (%) | Balanced accuracy (%) | κ | Suborder (%) | Great group (%) |
-|----------|----------------------|------------:|--------:|--------------:|------------:|------------:|
+|-----------|-----------------------------|----------:|----------:|------------:|-----------:|------------:|
 | A | KSSL laboratory data | 35.9 [30.3, 41.8] | 26.4 | 0.240 [0.189, 0.293] | 16.3 [12.0, 20.9] | 9.3 [6.4, 12.2] |
 | B | A + NASIS morphology | 56.8 [53.0, 60.6] | 45.5 | 0.476 [0.435, 0.513] | 23.0 [18.1, 28.0] | 15.2 [11.0, 19.6] |
 | C | B + diagnostic horizons inferred from designations | 56.5 [52.7, 60.5] | 45.3 | 0.472 [0.430, 0.509] | 23.0 [18.1, 27.9] | 15.2 [11.1, 19.5] |
@@ -118,7 +123,7 @@ Table: **Table 1.** The key on measured data: scenarios A to H, 26,726 KSSL pedo
 Table: **Table 2.** The attribute ladder: order accuracy as the groups of attributes that SOLUS does not map are given back one at a time (26,726 pedons). S reads the properties SOLUS maps, as measured in each pedon, and the PRISM regimes of H; every later scenario adds to the one before. Gain: paired difference from the previous scenario in percentage points, computed from unrounded accuracies, so it can differ by 0.1 from the difference of the rounded ones. All values are measured or recorded in the pedon, so the accuracies show what the key does with these attributes known without map error, not map accuracy. Z7 uses base saturation by sum of cations only where the NH4OAc value is missing and the sum gives 50 % or more. The estimates of Z8 to Z12 apply only where the attribute is not recorded: dry Munsell value, moist value + 2 below a moist value of 4 and + 1 from 4 up; dry chroma, the moist chroma (1 where it is 0); dry hue, the moist hue; the NASIS field texture class where clay and sand are not measured; the NASIS field clay estimate where laboratory clay is missing. Balanced accuracy, κ and intervals as in Table 1.
 
 | Scenario | Attributes added | Order (%) | Gain (points) | Balanced accuracy (%) | κ |
-|----------|----------------------------|------------:|------------:|--------:|--------------:|
+|---------|-----------------------------------------|-----------:|-----------:|----------:|------------:|
 | S | SOLUS properties + climate | 9.9 [8.1, 12.0] | – | 13.7 | 0.002 [−0.005, 0.012] |
 | V | S + base saturation + colour | 10.5 [8.7, 12.6] | 0.6 [0.1, 1.3] | 14.2 | 0.010 [0.001, 0.021] |
 | W | V + structure (consistence empty) | 26.7 [23.4, 30.2] | 16.2 [13.3, 19.3] | 20.7 | 0.151 [0.127, 0.176] |
@@ -204,7 +209,7 @@ We checked the conclusions in four ways:
 
 ## 2.8 Direct against hybrid prediction
 
-The key cannot be mapped unless its inputs are, so we asked whether predicting the diagnostics and then applying a rule gives better order maps than predicting the order directly. We expected the hybrid route to extrapolate better, because the rule holds everywhere while the relation between covariates and class does not [@angelini2020]. The design, including the primary metric and the rule for a win, was written down before the full run (`03_code/B_direct_vs_hybrid/DESIGN.md`).
+The key cannot be mapped unless its inputs are, so we asked whether predicting the diagnostics and then applying a rule gives better order maps than predicting the order directly (Fig. 1b). We expected the hybrid route to extrapolate better, because the rule holds everywhere while the relation between covariates and class does not [@angelini2020]. The design, including the primary metric and the rule for a win, was written down before the full run (`03_code/B_direct_vs_hybrid/DESIGN.md`).
 
 *Data.* We used the pedons with at least one NASIS diagnostic feature, a recorded MLRA, climate covariates and reliable coordinates: 12,660 pedons in 247 MLRAs. Gelisols were excluded (2 pedons). From the NASIS diagnostic features, seven binary diagnostics were derived:
 - organic soil materials at least 40 cm thick;
@@ -296,7 +301,7 @@ Mollisols were the most frequent order: 27.6 % of the 26,726 pedons (22.0 to 33.
 
 The NASIS morphology raised accuracy by 20.9 points (B minus A, 17.9 to 24.2), to 56.8 %. Inferring diagnostic horizons from the designations (C) lowered it by 0.24 points (0.12 to 0.35); Table 1 rounds the two accuracies to 56.8 and 56.5 %.
 
-The best attainable scenario, H, adds soil climate regimes derived from PRISM to C. It reached 60.0 % at order level (56.8 to 63.2; Table 1, Fig. 2), with kappa 0.52 (0.48 to 0.55) and balanced accuracy 51.6 %. At lower levels it reached:
+The best attainable scenario, H, adds soil climate regimes derived from PRISM to C. It reached 60.0 % at order level (56.8 to 63.2; Table 1, Fig. 3), with kappa 0.52 (0.48 to 0.55) and balanced accuracy 51.6 %. At lower levels it reached:
 - suborders, 35.8 % (30.4 to 41.8);
 - great groups, 23.7 % (19.1 to 28.8).
 
@@ -305,11 +310,11 @@ With all recorded attributes and the recorded regimes (F), the key matched 61.3 
 The suborder and great-group accuracies are over the 26,581 pedons with a recorded suborder and the 26,570 with a recorded great group. In A and B, 1,915 and 1,896 pedons were not placed at these levels and count as wrong. Of the recorded names, 3,198 suborders and 4,264 great groups (16.0 %) are not taxa of the 13th edition, mostly former Borolls, Ochrepts, Orthids and Boralfs, so the key cannot match them. Among pedons whose recorded name is a 13th-edition taxon, H reached 40.7 % at suborder level and 28.2 % at great-group level.
 
 
-![**Figure 2.** Correct soil order as the attribute groups that SOLUS lacks are given back one at a time (S to Z12), and with the full data and PRISM climate (H, open circle). Points: 26,726 KSSL pedons; bars: 95 % interval from a bootstrap of whole MLRAs (260 clusters). Dashed line and band: majority class (Mollisols) and its interval. All values are measured or recorded in the profile, except those estimated in Z8 to Z12, so they show what the key does with these attributes known without map error; they are not map accuracies. The bars are for each scenario; the gains between scenarios are paired and are in Table 2.](figures/fig2_accuracy_ladder.png)
+![**Figure 3.** Correct soil order as the attribute groups that SOLUS does not map are given back one at a time, from S (the properties of the kind SOLUS maps, as measured in the pedon) to Z12 (every attribute the key reads, with the estimates of Z8 to Z12), and with the full data as the soilKey loader reads them and PRISM climate (H); 26,726 KSSL pedons. Dark bars: accuracy, with its 95 % interval; blue bars: paired gain of each step over the one above, with its 95 % interval in brackets. Z2 to Z7 and Z9 to Z12 are drawn as one step each; Table 2 gives every scenario. Intervals from a bootstrap of whole MLRAs (260 clusters). Grey band and dashed line: always predicting the majority class (Mollisols), with its interval. Blue-grey band and lines: agreement at order level between the classification as sampled and a second expert classification, correlated or by the laboratory (Sect. 3.6, Fig. 5), on the pedons that have one (15,181 and 8,341). All values are measured or recorded in the pedon, except those estimated in Z8 to Z12, so they show what the key does with these attributes known without map error; they are not map accuracies.](figures/fig3_attribute_ladder.png)
 
 ## 3.2 Where the key goes wrong
 
-In scenario H, 16,038 pedons (60.0 %) were keyed to their recorded order (Fig. 3). The other 10,688 split three ways:
+In scenario H, 16,038 pedons (60.0 %) were keyed to their recorded order (Fig. 4). The other 10,688 split three ways:
 - in 5,124 (19.2 %) the recorded order could not be decided for want of data, and the key moved on;
 - in 2,882 (10.8 %) the recorded order was tested and failed;
 - in 2,682 (10.0 %) an earlier order passed first.
@@ -347,9 +352,7 @@ Precision, the share of pedons assigned to an order that belong to it by their r
 - **Oxisols.** Absent from the reference set, they were assigned to 76 pedons.
 
 
-![**Figure 3.** What the key does with the pedons of each recorded order, in four scenarios: S (SOLUS-type properties), X (the ladder up to clay films), Z12 (the end of the ladder) and H (full data). "Another order fired first": the key stopped at an earlier order. "Failed": the key tested the recorded order and rejected it. "Undecided": the key lacked data to decide. Shares of 17 % or more are printed. Gelisols (3 pedons) are left out. In S and X nearly all Vertisols count as failed: without records of cracks or slickensides, soilKey reads the cracks criterion of the Vertisols as absent rather than undecided (Sect. 2.2). Half pass once slickensides are added (Z), so part of the "failed" class reflects missing morphology and the undecided share is a lower bound.](figures/fig3_error_anatomy.png)
-
-![**Figure 4.** Share of the pedons of each recorded order that the key places in that order (recall), with 95 % intervals from a bootstrap of whole MLRAs, in scenarios S, X, Z12 and H. Numbers in parentheses: pedons. Gelisols (3 pedons) are left out. Zero recall has no interval.](figures/fig4_recall_by_order.png)
+![**Figure 4.** What the key does with the pedons of each recorded order, in four scenarios: S (SOLUS-type properties), X (the ladder up to clay films), Z12 (everything the key reads, with the estimates) and H (full data); the title of each panel gives its overall accuracy. Each bar divides the pedons of a recorded order (number in parentheses) by the trace of the key. Correct: the key assigned the recorded order (its share is the recall). Another order passed first: the key stopped at an order tested earlier. Recorded order failed its criteria: the key tested the recorded order and rejected it. Recorded order undecided: the key lacked the data to decide it. Numbers: shares of 15 % or more. Black bars: 95 % interval of the recall from a bootstrap of whole MLRAs (none where the recall is zero). Gelisols (3 pedons) are left out. In S and X nearly all Vertisols count as failed: without records of cracks or slickensides, soilKey reads the cracks criterion of the Vertisols as absent rather than undecided (Sect. 2.2). Half pass once slickensides are added (Z), so part of the "failed" class reflects missing morphology and the undecided share is a lower bound.](figures/fig4_key_outcomes.png)
 
 Table: **Table 3.** Confusion matrix of scenario H (all laboratory and NASIS data, regimes from PRISM; 26,726 pedons). Rows: recorded order; columns: order assigned by the key (Alf, Alfisols; And, Andisols; Ari, Aridisols; Ent, Entisols; Gel, Gelisols; His, Histosols; Inc, Inceptisols; Mol, Mollisols; Oxi, Oxisols; Spo, Spodosols; Ult, Ultisols; Ver, Vertisols). Bold: correct. Recall: share of the pedons of a recorded order keyed to it (intervals in Fig. 4). Precision: share of the pedons assigned to an order that belong to it. Oxisols are absent from the reference set.
 
@@ -389,13 +392,13 @@ Among the 21,945 undecided pedons, the attributes most often missing were all on
 
 Scenario S kept the gaps in each pedon's own measurements, so a complete property map might seem to decide more. Most undecided pedons lacked more than that: 21,862 of the 21,945 (99.6 %) lacked at least one attribute that SOLUS does not map, and only 83 (0.4 %) lacked only attributes SOLUS maps or the climate regimes. This co-occurrence is what we observed. We did not test what completing the mapped properties would do, and a first-match key could then take another branch.
 
-In S, 505 of the 507 Vertisols failed rather than stayed undecided. Without records of cracks or slickensides, soilKey reads the cracks criterion of the Vertisols as absent (Sect. 2.2). Counted as undecided, they would raise the undecided share to at most 22,450 pedons (84.0 %). The 82.1 % is therefore a lower bound on the share of pedons for which missing data stopped the key (Fig. 3).
+In S, 505 of the 507 Vertisols failed rather than stayed undecided. Without records of cracks or slickensides, soilKey reads the cracks criterion of the Vertisols as absent (Sect. 2.2). Counted as undecided, they would raise the undecided share to at most 22,450 pedons (84.0 %). The 82.1 % is therefore a lower bound on the share of pedons for which missing data stopped the key (Fig. 4).
 
 Resampling the same values to the SOLUS depths (T) changed nothing: 9.9 % (8.1 to 11.9); T minus S was −0.03 points (−0.11 to 0.03). Nor did holding S as the SOLUS product holds it. Cutting every horizon at 150 cm (S150) changed accuracy by 0.00 points (−0.03 to 0.02), adding the R and Cr contacts (S150c) by +0.02 (−0.01 to 0.06), and giving the values at the SOLUS point depths as layers (T150p) by +0.01 (−0.07 to 0.09). The undecided share stayed between 81.2 and 82.9 %. Adding only the laboratory horizon designations to S (U) raised accuracy to 31.3 % (26.6 to 35.9), a gain of 21.4 points (16.4 to 26.6).
 
 ## 3.4 What each attribute group is worth
 
-Giving back, one group at a time, what SOLUS lacks raised order accuracy from 9.9 % in S to 59.9 % in Z12 (56.8 to 63.0). This is a gain of 50.0 points (46.1 to 54.1; Table 2, Fig. 2). Three groups carried most of it:
+Giving back, one group at a time, what SOLUS lacks raised order accuracy from 9.9 % in S to 59.9 % in Z12 (56.8 to 63.0). This is a gain of 50.0 points (46.1 to 54.1; Table 2, Fig. 3). Three groups carried most of it:
 - structure (W): +16.2 points (13.3 to 19.3);
 - clay films (X): +16.7 points (11.7 to 22.8);
 - exchangeable sodium with the horizon designations (Y): +10.7 points (8.7 to 12.6).
@@ -487,11 +490,11 @@ Every ladder step and each of the contrasts above kept its sign and whether its 
 
 Every ablation loss changed by 0.6 points or less (Table 4). The loss from clay films became 0.2 points (−0.04 to 0.59), now including zero.
 
-*Agreement between experts.* Where a second expert classification exists, it agreed with the classification as sampled at order level for 87.0 % of pedons as correlated (85.3 to 88.6; 15,181 pedons) and 86.1 % as classified by the laboratory (84.4 to 87.8; 8,341 pedons). The key agreed more often with the second classification than with the reference:
+*Agreement between experts.* Where a second expert classification exists, it agreed with the classification as sampled at order level for 87.0 % of pedons as correlated (85.3 to 88.6; 15,181 pedons) and 86.1 % as classified by the laboratory (84.4 to 87.8; 8,341 pedons; Fig. 5a). The key agreed more often with the second classification than with the reference:
 - with the correlated order, 63.4 % against 59.7 %, a difference of 3.8 points (2.7 to 4.7);
 - with the laboratory order, 60.7 % against 55.7 %, a difference of 5.0 points (3.7 to 6.4).
 
-Where the two experts disagreed, the key gave the second expert's order for 53.4 % of the 1,974 pedons (48.8 to 57.6) and the reference order for 24.4 % (21.3 to 28.0) against the correlated class, and 57.0 % against 21.1 % for the 1,159 pedons with a laboratory class. In 95 % and 91 % of these pedons with both dates, the second classification was the later one. The key agreed with at least one of the two experts for 66.6 % (63.4 to 69.6) and 63.7 % (60.4 to 66.7) of pedons.
+Where the two experts disagreed, the key gave the second expert's order for 53.4 % of the 1,974 pedons (48.8 to 57.6) and the reference order for 24.4 % (21.3 to 28.0) against the correlated class, and 57.0 % against 21.1 % for the 1,159 pedons with a laboratory class. In 95 % and 91 % of these pedons with both dates, the second classification was the later one (Fig. 5b). The key agreed with at least one of the two experts for 66.6 % (63.4 to 69.6) and 63.7 % (60.4 to 66.7) of pedons.
 
 Of the 1,613 recorded Mollisols that H keyed as Alfisols, 767 have NASIS diagnostic features, and 681 of these (88.8 %) record a mollic epipedon, against 97.3 % of the recorded Mollisols keyed as Mollisols. The describer recorded a mollic epipedon that the key did not accept.
 
@@ -504,9 +507,12 @@ Of the 1,613 recorded Mollisols that H keyed as Alfisols, 767 have NASIS diagnos
 
 *Reproducibility.* The panel was rebuilt and scenarios A to H and S to Z keyed again, before the glossic correction and before Z2 to Z12 existed. The order of every pedon was the same in A and in S to Z, and differed for one pedon in B to H. The glossic correction changed no order in any scenario; it changed only great groups (Sect. 2.2).
 
+
+![**Figure 5.** Agreement between expert classifications, as a reference for the agreement of the key (Sect. 3.6). Besides the classification of the pedon as sampled, the reference of this study, the KSSL holds a classification as correlated for 15,181 pedons and one by the Soil Survey Laboratory for 8,341. (a) Share of pedons whose two classifications give the same order: the two soil scientists (dark points), and the key in scenario H against the classification as sampled, against the second classification and against either; 95 % intervals from a bootstrap of whole MLRAs. (b) Pedons whose two expert classifications differ in order, by whose order the key gives. Right: share of these pedons, among those with both classifications dated, in which the second classification is the later one.](figures/fig5_expert_agreement.png)
+
 ## 3.7 Direct against hybrid prediction
 
-Table 5 and Fig. 5 give the comparison on 12,660 pedons in 247 MLRAs. Three orders are small: Histosols (154 pedons), Vertisols (269) and Andisols (303). The rule applied to the recorded diagnostics reached 81.8 %, an empirical reference for this rule (Sect. 2.8), and the majority class (Mollisols) was 30.4 %. These pedons are easier for the key than the rest of the panel: scenario H placed 65.7 % of them in their recorded order, against 54.8 % of the other 14,066. The order shares of the two sets differed by up to 5.4 points (Mollisols, 30.4 against 25.0 %), but composition does not explain the gap: weighted to the joint shares of the ten orders present in both, H placed 66.3 and 53.3 %.
+Table 5 and Fig. 6 give the comparison on 12,660 pedons in 247 MLRAs. Three orders are small: Histosols (154 pedons), Vertisols (269) and Andisols (303). The rule applied to the recorded diagnostics reached 81.8 %, an empirical reference for this rule (Sect. 2.8), and the majority class (Mollisols) was 30.4 %. These pedons are easier for the key than the rest of the panel: scenario H placed 65.7 % of them in their recorded order, against 54.8 % of the other 14,066. The order shares of the two sets differed by up to 5.4 points (Mollisols, 30.4 against 25.0 %), but composition does not explain the gap: weighted to the joint shares of the ten orders present in both, H placed 66.3 and 53.3 %.
 
 *Primary comparison.* With ten folds of whole MLRAs, the direct random forest placed 55.5 % of pedons in their recorded order. The chain hybrid placed 52.4 % and the independent hybrid 52.3 %. Chain minus direct was:
 - −3.10 points in accuracy (−4.99 to −1.46);
@@ -514,11 +520,11 @@ Table 5 and Fig. 5 give the comparison on 12,660 pedons in 247 MLRAs. Three orde
 
 Both intervals exclude zero against the hybrid, so under the rule fixed before the run the hybrid does not win. The independent hybrid was no better: −3.14 points (−4.97 to −1.45), log loss +0.216 (+0.167 to +0.277).
 
-By MLRA, unweighted (Fig. 5a), the chain was more accurate in 47 MLRAs (3,521 pedons), less accurate in 112 (7,081 pedons) and tied in 88. The tied MLRAs were mostly small (median 11 pedons).
+By MLRA, unweighted (Fig. 6a), the chain was more accurate in 47 MLRAs (3,521 pedons), less accurate in 112 (7,081 pedons) and tied in 88. The tied MLRAs were mostly small (median 11 pedons).
 
 *Secondary outcomes.* Kappa was lower for the chain under whole-MLRA validation (−0.038, −0.062 to −0.018). Balanced accuracy did not differ clearly (−1.1 points, −3.3 to 0.9).
 
-*Other validations* (Fig. 5b). The hybrid did not win under either:
+*Other validations* (Fig. 6b). The hybrid did not win under either:
 - **Ten regions left out.** The chain was 2.90 points less accurate (−6.80 to +0.31), an interval that includes zero, and its log loss was clearly worse (+0.268, +0.185 to +0.355). The independent hybrid was clearly less accurate (−3.56, −7.48 to −0.17). The chain was more accurate in 5 of the 10 regions. These intervals rest on ten resampling units.
 - **Random folds.** The chain was 5.99 points less accurate (−7.45 to −4.70), with log loss +0.256 (+0.211 to +0.314).
 
@@ -587,30 +593,34 @@ Under whole MLRAs, balanced accuracy was now slightly higher for the chain (+0.7
 - **With the 821 pedons (v1).** Keeping the pedons at the default coordinate (13,481 pedons, 248 MLRAs; the random folds were not completed), the direct model reached 56.4 % and the chain 53.8 %. Chain minus direct was −2.57 points (−4.31 to −1.01), log loss +0.175 (+0.124 to +0.240).
 
 
-Table: **Table 5.** Direct against hybrid prediction of the soil order on held-out pedons (primary run v3: 12,660 pedons in 247 MLRAs, official covariates; ten folds under each validation). Accuracy: share of pedons assigned their recorded order. κ: Cohen's kappa. Mean recall: mean of the per-order recalls (balanced accuracy). Log loss: mean negative log probability of the recorded order, with probabilities floored at 0.001; lower is better. Difference: hybrid minus direct, paired, with its 95 % interval from the bootstrap of whole MLRAs (of the ten regions for the regional validation); a negative accuracy difference and a positive log-loss difference favour the direct model. Random folds are grouped by location. Hybrid rows without a label take their probabilities from 25 draws, as fixed in the design (the planned analysis); rows marked exact sum over the diagnostic states instead (added after the results, Sect. 3.7). MLRA polygons v5.2: folds and bootstrap units from the current MLRA polygons that contain the pedons, instead of the recorded codes; exact probabilities only.
+Table: **Table 5.** Direct against hybrid prediction of the soil order on held-out pedons (primary run v3: 12,660 pedons in 247 MLRAs, official covariates; ten folds under each validation), in the order of Fig. 6. Accuracy: share of pedons assigned their recorded order. κ: Cohen's kappa. Mean recall: mean of the per-order recalls (balanced accuracy). Log loss: mean negative log probability of the recorded order, with probabilities floored at 0.001; lower is better. Difference: hybrid minus direct, paired, with its 95 % interval from the bootstrap of whole MLRAs (of the ten regions for the regional validation) below it; a negative accuracy difference and a positive log-loss difference favour the direct model. Random folds are grouped by location; whole MLRAs and ten regions: each fold leaves out whole MLRAs or one region. Chain: classifier chain. Hybrid rows without “exact” take their probabilities from 25 draws, as fixed in the design (the planned analysis); rows marked exact sum over the diagnostic states instead (added after the results, Sect. 3.7). MLRA polygons v5.2: folds and bootstrap units from the current MLRA polygons that contain the pedons, instead of the recorded codes; exact probabilities only.
 
-| Validation | Model | Accuracy (%) | κ | Mean recall (%) | Log loss | Accuracy difference (points) | Log-loss difference |
-|-----------|-----------------|-------:|------:|-------:|------:|-----------------:|-----------------:|
-| Whole MLRAs | Direct | 55.5 | 0.442 | 39.5 | 1.222 | – | – |
-| Whole MLRAs | Hybrid, classifier chain | 52.4 | 0.404 | 38.4 | 1.416 | −3.10 [−4.99, −1.46] | 0.194 [0.140, 0.256] |
-| Whole MLRAs | Hybrid, independent | 52.3 | 0.404 | 38.9 | 1.439 | −3.14 [−4.97, −1.45] | 0.216 [0.167, 0.277] |
-| Whole MLRAs | Hybrid, classifier chain, exact | 54.0 | 0.424 | 40.2 | 1.303 | −1.46 [−3.29, 0.15] | 0.081 [0.034, 0.139] |
-| Whole MLRAs | Hybrid, independent, exact | 54.3 | 0.426 | 41.0 | 1.328 | −1.23 [−3.30, 0.51] | 0.105 [0.060, 0.163] |
-| Ten regions | Direct | 46.4 | 0.313 | 27.6 | 1.464 | – | – |
-| Ten regions | Hybrid, classifier chain | 43.5 | 0.286 | 29.7 | 1.732 | −2.90 [−6.80, 0.31] | 0.268 [0.185, 0.355] |
-| Ten regions | Hybrid, independent | 42.9 | 0.281 | 29.2 | 1.758 | −3.56 [−7.48, −0.17] | 0.293 [0.222, 0.377] |
-| Ten regions | Hybrid, classifier chain, exact | 44.6 | 0.294 | 29.8 | 1.602 | −1.87 [−5.43, 0.78] | 0.138 [0.073, 0.205] |
-| Ten regions | Hybrid, independent, exact | 44.9 | 0.300 | 30.4 | 1.622 | −1.55 [−5.72, 1.55] | 0.157 [0.100, 0.228] |
-| Random | Direct | 68.6 | 0.611 | 59.0 | 0.892 | – | – |
-| Random | Hybrid, classifier chain | 62.6 | 0.538 | 53.3 | 1.148 | −5.99 [−7.45, −4.70] | 0.256 [0.211, 0.314] |
-| Random | Hybrid, independent | 62.3 | 0.534 | 53.2 | 1.171 | −6.30 [−7.76, −4.99] | 0.279 [0.233, 0.337] |
-| Random | Hybrid, classifier chain, exact | 64.4 | 0.560 | 54.9 | 1.059 | −4.19 [−5.62, −2.91] | 0.166 [0.125, 0.222] |
-| Random | Hybrid, independent, exact | 64.1 | 0.557 | 54.6 | 1.085 | −4.51 [−5.92, −3.30] | 0.193 [0.152, 0.248] |
-| MLRA polygons v5.2 | Direct | 56.9 | 0.460 | 40.7 | 1.192 | – | – |
-| MLRA polygons v5.2 | Hybrid, classifier chain, exact | 54.8 | 0.437 | 41.3 | 1.290 | −2.05 [−4.32, −0.15] | 0.098 [0.059, 0.147] |
-| MLRA polygons v5.2 | Hybrid, independent, exact | 54.7 | 0.435 | 42.3 | 1.317 | −2.20 [−4.62, 0.05] | 0.125 [0.086, 0.178] |
+| Model | Accuracy (%) | κ | Mean recall (%) | Log loss | Accuracy difference (points) | Log-loss difference |
+|--------------------------|---------:|-------:|--------:|-------:|------------------:|------------------:|
+| **Random folds** |  |  |  |  |  |  |
+| Direct | 68.6 | 0.611 | 59.0 | 0.892 | – | – |
+| Hybrid, chain | 62.6 | 0.538 | 53.3 | 1.148 | −5.99 [−7.45, −4.70] | 0.256 [0.211, 0.314] |
+| Hybrid, independent | 62.3 | 0.534 | 53.2 | 1.171 | −6.30 [−7.76, −4.99] | 0.279 [0.233, 0.337] |
+| Hybrid, chain, exact | 64.4 | 0.560 | 54.9 | 1.059 | −4.19 [−5.62, −2.91] | 0.166 [0.125, 0.222] |
+| Hybrid, independent, exact | 64.1 | 0.557 | 54.6 | 1.085 | −4.51 [−5.92, −3.30] | 0.193 [0.152, 0.248] |
+| **Whole MLRAs** |  |  |  |  |  |  |
+| Direct | 55.5 | 0.442 | 39.5 | 1.222 | – | – |
+| Hybrid, chain | 52.4 | 0.404 | 38.4 | 1.416 | −3.10 [−4.99, −1.46] | 0.194 [0.140, 0.256] |
+| Hybrid, independent | 52.3 | 0.404 | 38.9 | 1.439 | −3.14 [−4.97, −1.45] | 0.216 [0.167, 0.277] |
+| Hybrid, chain, exact | 54.0 | 0.424 | 40.2 | 1.303 | −1.46 [−3.29, 0.15] | 0.081 [0.034, 0.139] |
+| Hybrid, independent, exact | 54.3 | 0.426 | 41.0 | 1.328 | −1.23 [−3.30, 0.51] | 0.105 [0.060, 0.163] |
+| **Ten regions** |  |  |  |  |  |  |
+| Direct | 46.4 | 0.313 | 27.6 | 1.464 | – | – |
+| Hybrid, chain | 43.5 | 0.286 | 29.7 | 1.732 | −2.90 [−6.80, 0.31] | 0.268 [0.185, 0.355] |
+| Hybrid, independent | 42.9 | 0.281 | 29.2 | 1.758 | −3.56 [−7.48, −0.17] | 0.293 [0.222, 0.377] |
+| Hybrid, chain, exact | 44.6 | 0.294 | 29.8 | 1.602 | −1.87 [−5.43, 0.78] | 0.138 [0.073, 0.205] |
+| Hybrid, independent, exact | 44.9 | 0.300 | 30.4 | 1.622 | −1.55 [−5.72, 1.55] | 0.157 [0.100, 0.228] |
+| **MLRA polygons v5.2** |  |  |  |  |  |  |
+| Direct | 56.9 | 0.460 | 40.7 | 1.192 | – | – |
+| Hybrid, chain, exact | 54.8 | 0.437 | 41.3 | 1.290 | −2.05 [−4.32, −0.15] | 0.098 [0.059, 0.147] |
+| Hybrid, independent, exact | 54.7 | 0.435 | 42.3 | 1.317 | −2.20 [−4.62, 0.05] | 0.125 [0.086, 0.178] |
 
-![**Figure 5.** Hybrid against direct prediction of the soil order (12,660 pedons with recorded diagnostics, 247 MLRAs; 821 pedons at a default coordinate removed; official covariates, v3). (a) Validation with each MLRA left out whole: accuracy of the classifier-chain hybrid minus that of the direct random forest in each MLRA, at the mean position of its pedons; size, pedons in the MLRA; blue, hybrid better; orange, direct better; values beyond ±40 points (8 MLRAs, all small) are drawn at ±40. The hybrid is better in 47 MLRAs, worse in 112 and tied in 88. Grey lines: MLRA boundaries, version 5.2 [@usdanrcs2022mlra]; the KSSL records MLRAs of earlier editions (46 of the 247 codes are not in version 5.2), so MLRAs are shown by points, not by polygons. (b) Overall difference from the direct model with 95 % intervals, from a bootstrap of whole MLRAs (random and whole-MLRA validation) or of the ten regions (regional validation). Random folds are grouped by location. Above 0 in accuracy and below 0 in log loss would favour the hybrid.](figures/fig5_hybrid_minus_direct.png)
+![**Figure 6.** Hybrid against direct prediction of the soil order (12,660 pedons with recorded diagnostics, 247 MLRAs; 821 pedons at a default coordinate removed; official covariates, v3). (a) Validation with each MLRA left out whole, as planned: accuracy of the classifier-chain hybrid (25 draws) minus that of the direct random forest in each MLRA, at the mean position of its pedons; size, pedons in the MLRA; values beyond ±40 points (8 MLRAs, all small) are drawn at ±40. Grey lines: MLRA boundaries, version 5.2 [@usdanrcs2022mlra]; the KSSL records MLRAs of earlier editions (46 of the 247 codes are not in version 5.2), so MLRAs are drawn as points, not as polygons. (b) Overall difference from the direct model, with 95 % intervals (Table 5), for the classifier-chain hybrid (circles) and the independent hybrid (triangles), with probabilities from 25 draws as planned (blue) or summed exactly over the diagnostic states (orange; added after the results, Sect. 3.7). Intervals from a bootstrap of whole MLRAs (random and whole-MLRA validations), of the ten regions (regional validation) or of the v5.2 polygons. Random folds are grouped by location. The accuracy of the direct model is given under each validation.](figures/fig6_direct_vs_hybrid.png)
 
 # 4 Discussion
 
@@ -689,7 +699,7 @@ Finer covariates, property maps as inputs, joint prediction of several soil vari
 - **Glossic correction.** One such error was found and corrected during this work. It changed great groups but no order.
 - **Attributes treated as absent.** The Vertisol test reads its criterion of cracks that open and close as absent when neither crack width nor slickensides is recorded, which is the case in 26,014 pedons. Read as undecided instead, it would change the order of 4 pedons in H, all to their recorded Vertisols, and would move up to 505 pedons of S from failed to undecided, so the share stopped by missing data in S is a lower bound. Other criteria may be handled the same way; we did not check them all.
 - **Attributes not read.** The loader does not read consistence or effervescence in B to H, so H does not hold every NASIS attribute.
-- **Unexplained assignments.** Some assignments in H are unexplained: 76 Oxisols with none in the reference set, 1,613 Mollisols keyed as Alfisols, and 737 Ultisols that failed their own criteria. Each may be an implementation error, a label error or a gap in the data. For the Mollisols keyed as Alfisols, the record is coherent: where NASIS diagnostic features exist, 89 % record a mollic epipedon, which the key did not accept from the measured colour, thickness or base saturation. These pedons therefore point to the thresholds of the key, as read on the measured data, or to the implementation, rather than to the label. The categories of error in Fig. 3 come from the trace of the key, not from a pedological audit; the comparison with a second expert classification (Sect. 3.6) bounds the share of disagreement that lies in the labels, but does not assign each pedon.
+- **Unexplained assignments.** Some assignments in H are unexplained: 76 Oxisols with none in the reference set, 1,613 Mollisols keyed as Alfisols, and 737 Ultisols that failed their own criteria. Each may be an implementation error, a label error or a gap in the data. For the Mollisols keyed as Alfisols, the record is coherent: where NASIS diagnostic features exist, 89 % record a mollic epipedon, which the key did not accept from the measured colour, thickness or base saturation. These pedons therefore point to the thresholds of the key, as read on the measured data, or to the implementation, rather than to the label. The categories of error in Fig. 4 come from the trace of the key, not from a pedological audit; the comparison with a second expert classification (Sect. 3.6) bounds the share of disagreement that lies in the labels, but does not assign each pedon.
 - **Scenario S.** It holds 13 of the 20 properties SOLUS maps. It omits the five sand fractions, which the key does not read, and the depths to bedrock and to a restriction. Cutting the pedons at 150 cm, the deepest SOLUS depth, adding the R and Cr contacts that stand for those two depths, or giving the values at the SOLUS point depths changed accuracy by at most 0.03 points (Sect. 3.3).
 
 *Climate regimes.* The PRISM normals are for 1991–2020, while many pedons were classified decades earlier. The thresholds of the rules were fixed, not calibrated. Neither the rules nor the Newhall model give the aquic regime.

@@ -153,13 +153,13 @@ def table1():
                      f"{num(r['gg_acc'], 1)} {ci(r['gg_ci'], 1)}"])
     cap = ("The key on measured data: scenarios A to H, 26,726 KSSL pedons. Order, suborder and great group: "
            "share of pedons (%) keyed to their recorded class. Balanced accuracy: mean of the per-order recalls (%). "
-           "κ: Cohen's kappa at order level. In brackets: 95 % percentile intervals from a bootstrap of whole "
+           "κ: Cohen's kappa at order level. Below each value, in brackets: 95 % percentile intervals from a bootstrap of whole "
            "MLRAs (2,000 resamples of 260 MLRAs). D to F read the regimes from the recorded classification and are "
            "optimistic (oracle). The majority class (Mollisols) is 27.6 % (22.0 to 33.6). Paired differences "
            "between scenarios are given in Sects. 3.1 and 3.5.")
     return pipe_table(["Scenario", "Attributes the key may read", "Order (%)", "Balanced accuracy (%)",
                        "κ", "Suborder (%)", "Great group (%)"],
-                      body, [10, 22, 13, 9, 15, 13, 13], cap, 1, "LLRRRRR")
+                      body, [11, 29, 11, 11, 13, 12, 13], cap, 1, "LLRRRRR")
 
 
 T2_LABEL = {
@@ -197,7 +197,7 @@ def table2():
            "missing. Balanced accuracy, κ and intervals as in Table 1.")
     return pipe_table(["Scenario", "Attributes added", "Order (%)", "Gain (points)",
                        "Balanced accuracy (%)", "κ"],
-                      body, [10, 28, 13, 13, 9, 15], cap, 2, "LLRRRR")
+                      body, [9, 41, 12, 12, 11, 13], cap, 2, "LLRRRR")
 
 
 ORDERS = ["alfisols", "andisols", "aridisols", "entisols", "gelisols", "histosols", "inceptisols",
@@ -253,33 +253,43 @@ def table4():
                       body, [30, 9, 17, 9, 14, 17], cap, 4, "LRRRRR")
 
 
+T5_SCHEME = [("random", "Random folds"), ("whole MLRAs", "Whole MLRAs"), ("ten regions", "Ten regions"),
+             ("MLRA polygons v5.2", "MLRA polygons v5.2")]
+T5_MODEL = {"direct": "Direct", "hybrid, classifier chain": "Hybrid, chain", "hybrid, independent": "Hybrid, independent",
+            "hybrid, classifier chain, exact": "Hybrid, chain, exact", "hybrid, independent, exact": "Hybrid, independent, exact"}
+
+
 def table5():
+    allrows = rows("table5_direct_vs_hybrid.csv")
     body = []
-    for r in rows("table5_direct_vs_hybrid.csv"):
-        d_acc = "\u2013" if not r["acc_diff"] else f"{num(r['acc_diff'], 2)} [{num(r['acc_lo'], 2)},\u00a0{num(r['acc_hi'], 2)}]"
-        d_ll = "\u2013" if not r["ll_diff"] else f"{num(r['ll_diff'], 3)} [{num(r['ll_lo'], 3)},\u00a0{num(r['ll_hi'], 3)}]"
-        scheme = {"whole MLRAs": "Whole MLRAs", "ten regions": "Ten regions", "random": "Random", "MLRA polygons v5.2": "MLRA polygons v5.2"}[r["scheme"]]
-        body.append([scheme, r["model"].capitalize(), num(r["order_acc"], 1),
-                     num(r["kappa"], 3), num(r["mean_recall"], 1), num(r["log_loss"], 3), d_acc, d_ll])
+    for key, title in T5_SCHEME:
+        body.append([f"**{title}**", "", "", "", "", "", ""])
+        for r in [r for r in allrows if r["scheme"] == key]:
+            d_acc = "\u2013" if not r["acc_diff"] else f"{num(r['acc_diff'], 2)} [{num(r['acc_lo'], 2)},\u00a0{num(r['acc_hi'], 2)}]"
+            d_ll = "\u2013" if not r["ll_diff"] else f"{num(r['ll_diff'], 3)} [{num(r['ll_lo'], 3)},\u00a0{num(r['ll_hi'], 3)}]"
+            body.append([T5_MODEL[r["model"]], num(r["order_acc"], 1), num(r["kappa"], 3), num(r["mean_recall"], 1),
+                         num(r["log_loss"], 3), d_acc, d_ll])
+    assert len(body) == len(allrows) + len(T5_SCHEME)
     cap = ("Direct against hybrid prediction of the soil order on held-out pedons (primary run v3: 12,660 pedons in "
-           "247 MLRAs, official covariates; ten folds under each validation). Accuracy: share of pedons assigned "
-           "their recorded order. \u03ba: Cohen's kappa. Mean recall: mean of the per-order recalls (balanced "
-           "accuracy). Log loss: mean negative log probability of the recorded order, with probabilities floored at "
-           "0.001; lower is better. Difference: hybrid minus direct, paired, with its 95 % interval from the "
-           "bootstrap of whole MLRAs (of the ten regions for the regional validation); a negative accuracy "
-           "difference and a positive log-loss difference favour the direct model. Random folds are grouped by "
-           "location. Hybrid rows without a label take their probabilities from 25 draws, as fixed in the design "
-           "(the planned analysis); rows marked exact sum over the diagnostic states instead (added after the "
-           "results, Sect. 3.7). MLRA polygons v5.2: folds and bootstrap units from the current MLRA polygons "
-           "that contain the pedons, instead of the recorded codes; exact probabilities only.")
-    return pipe_table(["Validation", "Model", "Accuracy (%)", "\u03ba", "Mean recall (%)", "Log loss",
+           "247 MLRAs, official covariates; ten folds under each validation), in the order of Fig. 6. Accuracy: share "
+           "of pedons assigned their recorded order. \u03ba: Cohen's kappa. Mean recall: mean of the per-order recalls "
+           "(balanced accuracy). Log loss: mean negative log probability of the recorded order, with probabilities "
+           "floored at 0.001; lower is better. Difference: hybrid minus direct, paired, with its 95 % interval from the "
+           "bootstrap of whole MLRAs (of the ten regions for the regional validation) below it; a negative accuracy "
+           "difference and a positive log-loss difference favour the direct model. Random folds are grouped by location; "
+           "whole MLRAs and ten regions: each fold leaves out whole MLRAs or one region. Chain: classifier chain. Hybrid "
+           "rows without \u201cexact\u201d take their probabilities from 25 draws, as fixed in the design (the planned "
+           "analysis); rows marked exact sum over the diagnostic states instead (added after the results, Sect. 3.7). "
+           "MLRA polygons v5.2: folds and bootstrap units from the current MLRA polygons that contain the pedons, "
+           "instead of the recorded codes; exact probabilities only.")
+    return pipe_table(["Model", "Accuracy (%)", "\u03ba", "Mean recall (%)", "Log loss",
                        "Accuracy difference (points)", "Log-loss difference"],
-                      body, [11, 17, 8, 7, 8, 7, 18, 18], cap, 5, "LLRRRRRR")
+                      body, [26, 10, 8, 9, 8, 19, 19], cap, 5, "LRRRRRR")
 
 
 # ------------------------------------------------------------- figures ----
-FIGFILES = {1: "fig1_pedon_map", 2: "fig2_accuracy_ladder", 3: "fig3_error_anatomy",
-            4: "fig4_recall_by_order", 5: "fig5_hybrid_minus_direct"}
+FIGFILES = {1: "fig1_study_design", 2: "fig2_pedon_map", 3: "fig3_attribute_ladder",
+            4: "fig4_key_outcomes", 5: "fig5_expert_agreement", 6: "fig6_direct_vs_hybrid"}
 
 
 def figures():
@@ -348,9 +358,10 @@ def main():
              ["1_introduction.md", "2_methods.md", "3_results.md", "4_discussion.md", "5_conclusions.md"]]
     body = "\n".join(parts) + BACK
     figs = figures()
+    assert set(figs) == {1, 2, 3, 4, 5, 6}
     floats = [(("F", 1), figs[1]), (("T", 1), table1()), (("T", 2), table2()), (("F", 2), figs[2]),
               (("F", 3), figs[3]), (("F", 4), figs[4]), (("T", 3), table3()), (("T", 4), table4()), (("T", 5), table5()),
-              (("F", 5), figs[5])]
+              (("F", 5), figs[5]), (("F", 6), figs[6])]
     body = insert_floats(body, floats)
     yaml = "\n".join([
         "---",
@@ -428,6 +439,19 @@ def to_template_styles(src, dst):
         t = re.sub(r"<w:p>(?!\s*<w:pPr>)", "<w:p><w:pPr>" + SP + "</w:pPr>", t)
         t = re.sub(r"<w:r>(?!\s*<w:rPr>)", "<w:r><w:rPr>" + sz + "</w:rPr>", t)
         t = re.sub(r"<w:rPr>(.*?)</w:rPr>", lambda q: add_sz(q, sz), t, flags=re.S)
+        # an interval goes on its own line, in grey and one point smaller, so every cell breaks the same way
+        def split_ci(q):
+            rpr, est, iv = q.group(1), q.group(2), q.group(3)
+            small = re.sub(r'<w:sz w:val="\d+"/><w:szCs w:val="\d+"/>', '<w:color w:val="666666"/><w:sz w:val="16"/><w:szCs w:val="16"/>', rpr)
+            return (f'<w:r><w:rPr>{rpr}</w:rPr><w:t xml:space="preserve">{est}</w:t></w:r>'
+                    f'<w:r><w:rPr>{small}</w:rPr><w:br/><w:t xml:space="preserve">{iv}</w:t></w:r>')
+        t = re.sub(r'<w:r><w:rPr>((?:(?!</w:rPr>).)*)</w:rPr><w:t xml:space="preserve">([^<\[]+?) (\[[^<]*\])</w:t></w:r>', split_ci, t, flags=re.S)
+        # rules: above and below the table, and under the header row
+        RULE = '<w:{0} w:val="single" w:sz="{1}" w:space="0" w:color="000000"/>'
+        t = t.replace("<w:tblLayout ", "<w:tblBorders>" + RULE.format("top", 8) + RULE.format("bottom", 8) + "</w:tblBorders><w:tblLayout ", 1)
+        head_end = t.index("</w:tr>")
+        t = t[:head_end].replace("<w:tcPr />", "<w:tcPr><w:tcBorders>" + RULE.format("bottom", 4) + "</w:tcBorders></w:tcPr>") + t[head_end:]
+        t = t.replace('w:before="0" w:after="0" w:line="240"', 'w:before="20" w:after="20" w:line="240"')
         # Normal is justified; table cells without an alignment are set left
         t = re.sub(r"<w:pPr>((?:(?!</w:pPr>).)*?)</w:pPr>",
                    lambda q: q.group(0) if "<w:jc " in q.group(1) else

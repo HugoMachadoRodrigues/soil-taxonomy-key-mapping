@@ -1,5 +1,5 @@
 # MLRA boundaries for maps: USDA-NRCS MLRA v5.2 (Agriculture Handbook 296, 2022), conterminous US,
-# in EPSG:5070, simplified to 1 km for drawing only. Sourced by 13_figure1_map.R and 04_figure5.R.
+# in EPSG:5070, simplified to 1 km for drawing only. Sourced by 13_figure2_map.R and 04_figure6.R.
 # Note: KSSL records MLRAs of earlier editions; 46 of the 247 MLRA codes in test B are not in v5.2,
 # so the boundaries are drawn as context lines, not used to colour polygons.
 mlra_lines <- function(root = "../..") {
