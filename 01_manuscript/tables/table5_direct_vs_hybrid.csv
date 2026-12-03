@@ -2,9 +2,18 @@ scheme,model,order_acc,kappa,mean_recall,log_loss,acc_diff,acc_lo,acc_hi,ll_diff
 whole MLRAs,direct,55.5,0.442,39.5,1.222,,,,,,
 whole MLRAs,"hybrid, classifier chain",52.4,0.404,38.4,1.416,-3.10,-4.99,-1.46,0.194,0.140,0.256
 whole MLRAs,"hybrid, independent",52.3,0.404,38.9,1.439,-3.14,-4.97,-1.45,0.216,0.167,0.277
+whole MLRAs,"hybrid, classifier chain, exact",54.0,0.424,40.2,1.303,-1.46,-3.29,0.15,0.081,0.034,0.139
+whole MLRAs,"hybrid, independent, exact",54.3,0.426,41.0,1.328,-1.23,-3.30,0.51,0.105,0.060,0.163
 ten regions,direct,46.4,0.313,27.6,1.464,,,,,,
 ten regions,"hybrid, classifier chain",43.5,0.286,29.7,1.732,-2.90,-6.80,0.31,0.268,0.185,0.355
 ten regions,"hybrid, independent",42.9,0.281,29.2,1.758,-3.56,-7.48,-0.17,0.293,0.222,0.377
+ten regions,"hybrid, classifier chain, exact",44.6,0.294,29.8,1.602,-1.87,-5.43,0.78,0.138,0.073,0.205
+ten regions,"hybrid, independent, exact",44.9,0.300,30.4,1.622,-1.55,-5.72,1.55,0.157,0.100,0.228
 random,direct,68.6,0.611,59,0.892,,,,,,
 random,"hybrid, classifier chain",62.6,0.538,53.3,1.148,-5.99,-7.45,-4.70,0.256,0.211,0.314
 random,"hybrid, independent",62.3,0.534,53.2,1.171,-6.30,-7.76,-4.99,0.279,0.233,0.337
+random,"hybrid, classifier chain, exact",64.4,0.560,54.9,1.059,-4.19,-5.62,-2.91,0.166,0.125,0.222
+random,"hybrid, independent, exact",64.1,0.557,54.6,1.085,-4.51,-5.92,-3.29,0.193,0.152,0.248
+MLRA polygons v5.2,direct,56.9,0.460,40.7,1.192,,,,,,
+MLRA polygons v5.2,"hybrid, classifier chain, exact",54.8,0.437,41.3,1.290,-2.05,-4.32,-0.14,0.098,0.059,0.147
+MLRA polygons v5.2,"hybrid, independent, exact",54.7,0.435,42.3,1.317,-2.20,-4.62,0.05,0.125,0.086,0.178

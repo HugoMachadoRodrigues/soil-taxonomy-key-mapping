@@ -26,7 +26,7 @@ We asked four questions on 26,726 pedons of the USDA-NRCS soil characterization 
 
 ## Main results
 
-- **On measured data the key is limited by missing attributes.** With all laboratory and NASIS data and soil climate regimes from PRISM (scenario H), the key placed **60.0 %** of pedons in their recorded order (95 % interval 56.8 to 63.2, bootstrap of whole MLRAs) and 23.5 % in their great group. An undecided recorded order, for want of data, was the most frequent category of disagreement (47.9 %).
+- **On measured data the key is limited by missing attributes.** With all laboratory and NASIS data and soil climate regimes from PRISM (scenario H), the key placed **60.0 %** of pedons in their recorded order (95 % interval 56.8 to 63.2, bootstrap of whole MLRAs) and 23.7 % of those with a recorded great group in it. An undecided recorded order, for want of data, was the most frequent category of disagreement (47.9 %).
 - **Thirteen SOLUS-type properties do not let the key decide.** Given only those properties, as each pedon's own measurements, the key placed **9.9 %** of pedons in their recorded order, below the 27.6 % of the majority class: in 82 % of pedons the recorded order could not be decided, and 99.6 % of those lacked an attribute that SOLUS does not map at all.
 - **What the key reads first is what maps lack.** Removing one group at a time from the full set cost 15.5 points for Munsell colour (16.0 with NH4OAc base saturation, which alone cost 1.2), 11.9 for horizon designations and 9.9 for structure. Clay films cost 0.3 once the designations were present, 16.5 without them; removing both cost 28.4, since the key reads the argillic horizon from either.
 - **Some of the accuracy rests on the describer's interpretations.** Switching off the lookup of the NASIS diagnostic features lowered scenario H by 3.7 points (to 56.3 %) and removed all its Andisols. Holding the SOLUS-type properties to 150 cm, with contacts or at the SOLUS point depths changed scenario S by at most 0.03 points.
@@ -66,16 +66,16 @@ Share of the pedons of each recorded order that the key places in that order, wi
 
 ## Tables
 
-**The key on measured data** (Table 1 of the article; 26,726 pedons; 95 % intervals from the MLRA bootstrap)
+**The key on measured data** (Table 1 of the article; 26,726 pedons, of which 26,581 have a recorded suborder and 26,570 a recorded great group; 95 % intervals from the MLRA bootstrap)
 
 | Scenario | Attributes the key may read | Order (%) | κ | Suborder (%) | Great group (%) |
 |---|---|---:|---:|---:|---:|
-| A | laboratory data only | 35.9 (30.3–41.8) | 0.240 | 16.2 | 9.2 |
-| B | + NASIS morphology | 56.8 (53.0–60.6) | 0.476 | 22.9 | 15.1 |
-| C | + inference from designations | 56.5 (52.7–60.5) | 0.472 | 22.9 | 15.2 |
-| F | C + recorded regimes (oracle) | 61.3 (58.2–64.5) | 0.534 | 43.3 | 29.4 |
-| G | C + PRISM regimes (Thornthwaite) | 58.5 (55.1–62.0) | 0.498 | 34.4 | 22.8 |
-| **H** | **C + PRISM regimes (Hargreaves)** | **60.0 (56.8–63.2)** | **0.520** | **35.6** | **23.5** |
+| A | laboratory data only | 35.9 (30.3–41.8) | 0.240 | 16.3 | 9.3 |
+| B | + NASIS morphology | 56.8 (53.0–60.6) | 0.476 | 23.0 | 15.2 |
+| C | + inference from designations | 56.5 (52.7–60.5) | 0.472 | 23.0 | 15.2 |
+| F | C + recorded regimes (oracle) | 61.3 (58.2–64.5) | 0.534 | 43.6 | 29.6 |
+| G | C + PRISM regimes (Thornthwaite) | 58.5 (55.1–62.0) | 0.498 | 34.6 | 22.9 |
+| **H** | **C + PRISM regimes (Hargreaves)** | **60.0 (56.8–63.2)** | **0.520** | **35.8** | **23.7** |
 | S | 13 SOLUS-type properties + PRISM regimes | 9.9 (8.1–12.0) | 0.002 | – | – |
 | Z12 | everything the key reads, plus estimates | 59.9 (56.8–63.0) | 0.518 | – | – |
 
@@ -104,6 +104,8 @@ Rows in italics are the factorial runs added after the pre-submission review (Se
 | whole MLRAs (primary) | 55.5 | 52.4 | −3.10 (−4.99 to −1.46) | +0.194 (0.140 to 0.256) |
 | ten regions | 46.4 | 43.5 | −2.90 (−6.80 to +0.31) | +0.268 (0.185 to 0.355) |
 | whole MLRAs, exact probabilities | 55.5 | 54.0 | −1.46 (−3.29 to +0.15) | +0.081 (0.034 to 0.139) |
+| ten regions, exact | 46.4 | 44.6 | −1.87 (−5.43 to +0.78) | +0.138 (0.073 to 0.205) |
+| random folds, exact | 68.6 | 64.4 | −4.19 (−5.62 to −2.91) | +0.166 (0.125 to 0.222) |
 | version 5.2 MLRA polygons, exact | 56.9 | 54.8 | −2.05 (−4.32 to −0.15) | +0.098 (0.059 to 0.147) |
 
 All tables of the article are in [`01_manuscript/tables/`](01_manuscript/tables) as CSV.

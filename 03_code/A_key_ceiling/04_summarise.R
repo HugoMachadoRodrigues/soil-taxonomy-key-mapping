@@ -10,6 +10,8 @@ fs <- list.files(res, "^kssl_scenarios.*\\.csv$", full.names = TRUE)
 d  <- unique(rbindlist(lapply(fs, fread, colClasses = list(character = "pedon_key"))),
              by = c("scenario", "pedon_key"))
 norm <- function(x) tolower(trimws(x))
+# a pedon counts at a level if it has a recorded class there; a missing prediction is wrong
+lv <- function(r, p) { v <- !is.na(r) & r != ""; ifelse(v, !is.na(p) & p != "" & r == p, NA) }
 d[, `:=`(ref_order = norm(ref_order), pred_order = norm(pred_order),
          ref_suborder = norm(ref_suborder), pred_suborder = norm(pred_suborder),
          ref_gg = norm(ref_gg), pred_gg = norm(pred_gg))]
@@ -51,8 +53,8 @@ acc <- d[, {
        order_ci = ci(sum(ok, na.rm = TRUE), sum(!is.na(ok))),
        order_balacc = round(100 * balacc(ref_order, pred_order), 1),
        order_kappa = round(kappa(ref_order, pred_order), 3),
-       suborder_acc = round(100 * mean(ref_suborder == pred_suborder, na.rm = TRUE), 1),
-       gg_acc = round(100 * mean(ref_gg == pred_gg, na.rm = TRUE), 1))
+       suborder_acc = round(100 * mean(lv(ref_suborder, pred_suborder), na.rm = TRUE), 1),
+       gg_acc = round(100 * mean(lv(ref_gg, pred_gg), na.rm = TRUE), 1))
 }, by = scenario][order(scenario)]
 nir <- d[scenario == "A", round(100 * max(table(ref_order)) / .N, 1)]
 cat("\nNo-information rate (majority order):", nir, "%\n\n")

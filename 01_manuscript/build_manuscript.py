@@ -258,7 +258,7 @@ def table5():
     for r in rows("table5_direct_vs_hybrid.csv"):
         d_acc = "\u2013" if not r["acc_diff"] else f"{num(r['acc_diff'], 2)} [{num(r['acc_lo'], 2)},\u00a0{num(r['acc_hi'], 2)}]"
         d_ll = "\u2013" if not r["ll_diff"] else f"{num(r['ll_diff'], 3)} [{num(r['ll_lo'], 3)},\u00a0{num(r['ll_hi'], 3)}]"
-        scheme = {"whole MLRAs": "Whole MLRAs", "ten regions": "Ten regions", "random": "Random"}[r["scheme"]]
+        scheme = {"whole MLRAs": "Whole MLRAs", "ten regions": "Ten regions", "random": "Random", "MLRA polygons v5.2": "MLRA polygons v5.2"}[r["scheme"]]
         body.append([scheme, r["model"].capitalize(), num(r["order_acc"], 1),
                      num(r["kappa"], 3), num(r["mean_recall"], 1), num(r["log_loss"], 3), d_acc, d_ll])
     cap = ("Direct against hybrid prediction of the soil order on held-out pedons (primary run v3: 12,660 pedons in "
@@ -268,8 +268,10 @@ def table5():
            "0.001; lower is better. Difference: hybrid minus direct, paired, with its 95 % interval from the "
            "bootstrap of whole MLRAs (of the ten regions for the regional validation); a negative accuracy "
            "difference and a positive log-loss difference favour the direct model. Random folds are grouped by "
-           "location. The hybrid probabilities come from 25 draws, as fixed in the design; the exact probabilities "
-           "and the version 5.2 MLRA polygons are in Sect. 3.7.")
+           "location. Hybrid rows without a label take their probabilities from 25 draws, as fixed in the design "
+           "(the planned analysis); rows marked exact sum over the diagnostic states instead (added after the "
+           "results, Sect. 3.7). MLRA polygons v5.2: folds and bootstrap units from the current MLRA polygons "
+           "that contain the pedons, instead of the recorded codes; exact probabilities only.")
     return pipe_table(["Validation", "Model", "Accuracy (%)", "\u03ba", "Mean recall (%)", "Log loss",
                        "Accuracy difference (points)", "Log-loss difference"],
                       body, [11, 17, 8, 7, 8, 7, 18, 18], cap, 5, "LLRRRRRR")

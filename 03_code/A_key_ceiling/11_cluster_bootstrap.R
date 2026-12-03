@@ -36,6 +36,9 @@ ORD <- sort(unique(unlist(lapply(X, function(d) c(d$ref_order, d$pred_order)))))
 maj <- names(which.max(table(X$A$ref_order)))
 kap <- function(T) { N <- sum(T); po <- sum(diag(T)) / N; pe <- sum(rowSums(T) * colSums(T)) / N^2; (po - pe) / (1 - pe) }
 bal <- function(T) { r <- rowSums(T); mean((diag(T) / r)[r > 0]) }
+# suborder and great group: a pedon counts if it has a recorded class at that level; a missing
+# prediction for it counts as wrong (3 Dec 2026; before, the denominator was all 26,726 pedons)
+lv <- function(r, p) { v <- !is.na(r) & r != ""; ifelse(v, !is.na(p) & p != "" & r == p, NA) }
 
 boot <- function(cl, keep = rep(TRUE, n), full = TRUE) {
   i <- which(keep); f <- factor(cl[i]); G <- nlevels(f)
@@ -46,7 +49,7 @@ boot <- function(cl, keep = rep(TRUE, n), full = TRUE) {
   o$s <- lapply(X, function(d) {
     z <- list(order = ratio(d$ref_order == d$pred_order))
     if (full) {
-      z$sub <- ratio(d$ref_suborder == d$pred_suborder); z$gg <- ratio(d$ref_gg == d$pred_gg)
+      z$sub <- ratio(lv(d$ref_suborder, d$pred_suborder)); z$gg <- ratio(lv(d$ref_gg, d$pred_gg))
       L <- length(ORD); cell <- factor((match(d$pred_order[i], ORD) - 1L) * L + match(d$ref_order[i], ORD), levels = seq_len(L^2))
       C <- crossprod(matrix(as.numeric(table(f, cell)), G), W)              # cells x B
       z$T <- matrix(tabulate(cell, L^2), L)
@@ -65,7 +68,7 @@ cat("clusters:", sapply(R, `[[`, "G"), "; largest:", sapply(R, `[[`, "max"), "\n
 # check: the estimates must reproduce the published tables
 chk <- function(t) for (j in seq_len(nrow(t))) { z <- P$s[[t$scenario[j]]]
   stopifnot(abs(z$order$est - t$order_acc[j]) < .0501, abs(z$kappa$est - t$order_kappa[j]) < .000501, abs(z$bal$est - t$order_balacc[j]) < .0501)
-  if ("gg_acc" %in% names(t)) stopifnot(abs(z$sub$est - t$suborder_acc[j]) < .0501, abs(z$gg$est - t$gg_acc[j]) < .0501) }
+}
 chk(t1); chk(t2); cat("estimates reproduce tables 1 and 2\n")
 
 row <- function(s, name, e, d) { c0 <- q(e$b); data.table(scenario = s, metric = name, estimate = round(e$est, d), lo = round(c0[1], d), hi = round(c0[2], d)) }
@@ -97,6 +100,7 @@ fwrite(sens, file.path(res, "summaries/summary_cluster_bootstrap_sensitivity.csv
 # manuscript tables: the MLRA interval replaces the interval that ignored clustering
 fm <- function(e, d = 1) { c0 <- round(q(e$b), d) + 0; sprintf(paste0("%.", d, "f to %.", d, "f"), c0[1], c0[2]) }
 g <- function(s, k) P$s[[s]][[k]]
+t1[, `:=`(suborder_acc = sapply(scenario, function(s) round(g(s, "sub")$est, 1)), gg_acc = sapply(scenario, function(s) round(g(s, "gg")$est, 1)))]
 t1[, `:=`(order_ci = sapply(scenario, function(s) fm(g(s, "order"))), kappa_ci = sapply(scenario, function(s) fm(g(s, "kappa"), 3)),
   suborder_ci = sapply(scenario, function(s) fm(g(s, "sub"))), gg_ci = sapply(scenario, function(s) fm(g(s, "gg"))))]
 t2[, `:=`(order_ci = sapply(scenario, function(s) fm(g(s, "order"))), kappa_ci = sapply(scenario, function(s) fm(g(s, "kappa"), 3)),

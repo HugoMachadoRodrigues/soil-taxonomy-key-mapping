@@ -23,8 +23,10 @@ f <- factor(filled); G <- nlevels(f); stopifnot(G == 260)
 set.seed(20261201); W <- rmultinom(B, G, rep(1 / G, G))
 ratio <- function(ok) { a <- rowsum(as.numeric(!is.na(ok)), f)[, 1]; b <- rowsum(as.numeric(ok %in% TRUE), f)[, 1]
   list(est = 100 * sum(b) / sum(a), b = 100 * colSums(W * b) / colSums(W * a)) }
+# a pedon counts at a level if it has a recorded class there; a missing prediction is wrong (3 Dec 2026)
+lv <- function(r, p) { v <- !is.na(r) & r != ""; ifelse(v, !is.na(p) & p != "" & r == p, NA) }
 acc <- function(s, lev) { d <- X[[s]]; switch(lev, order = ratio(d$ref_order == d$pred_order),
-  suborder = ratio(d$ref_suborder == d$pred_suborder), gg = ratio(d$ref_gg == d$pred_gg)) }
+  suborder = ratio(lv(d$ref_suborder, d$pred_suborder)), gg = ratio(lv(d$ref_gg, d$pred_gg))) }
 # recall of one order: accuracy among the pedons of that reference order
 rec <- function(s, o) { d <- X[[s]]; ok <- ifelse(d$ref_order == o, d$pred_order == o, NA); ratio(ok) }
 q <- function(b) quantile(b, c(.025, .975), names = FALSE)

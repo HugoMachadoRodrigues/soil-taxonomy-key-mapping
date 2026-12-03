@@ -9,10 +9,10 @@ Mollisols were the most frequent order: 27.6 % of the 26,726 pedons (22.0 to 33.
 The NASIS morphology raised accuracy by 20.9 points (B minus A, 17.9 to 24.2), to 56.8 %. Inferring diagnostic horizons from the designations (C) lowered it by 0.24 points (0.12 to 0.35); Table 1 rounds the two accuracies to 56.8 and 56.5 %.
 
 The best attainable scenario, H, adds soil climate regimes derived from PRISM to C. It reached 60.0 % at order level (56.8 to 63.2; Table 1, Fig. 2), with kappa 0.52 (0.48 to 0.55) and balanced accuracy 51.6 %. At lower levels it reached:
-- suborders, 35.6 % (30.2 to 41.7);
-- great groups, 23.5 % (19.0 to 28.7).
+- suborders, 35.8 % (30.4 to 41.8);
+- great groups, 23.7 % (19.1 to 28.8).
 
-With all recorded attributes and the recorded regimes (F), the key matched 61.3 % of orders, 43.3 % of suborders and 29.4 % of great groups.
+With all recorded attributes and the recorded regimes (F), the key matched 61.3 % of orders, 43.6 % of suborders and 29.6 % of great groups.
 
 The suborder and great-group accuracies are over the 26,581 pedons with a recorded suborder and the 26,570 with a recorded great group. In A and B, 1,915 and 1,896 pedons were not placed at these levels and count as wrong. Of the recorded names, 3,198 suborders and 4,264 great groups (16.0 %) are not taxa of the 13th edition, mostly former Borolls, Ochrepts, Orthids and Boralfs, so the key cannot match them. Among pedons whose recorded name is a 13th-edition taxon, H reached 40.7 % at suborder level and 28.2 % at great-group level.
 
@@ -59,7 +59,7 @@ Precision, the share of pedons assigned to an order that belong to it by their r
 
 Scenario S gave the key 13 properties of the kind SOLUS maps, as the pedon's own measurements, plus the climate regimes of H. It is free of prediction error. It placed 9.9 % of pedons in their recorded order (8.1 to 12.0). This was 17.7 points below the majority class (−24.1 to −12.1), and kappa was 0.002 (−0.005 to 0.012), indistinguishable from chance.
 
-The low accuracy came from missing attributes rather than wrong decisions:
+In the trace of the key, the low accuracy came from undecided tests rather than failed ones:
 - In 21,945 pedons (82.1 %) the recorded order was undecided. In a further 1,771 it failed, and in 360 an earlier order passed.
 - Orders that cannot be decided are skipped, so most pedons ran through the key to its last orders. 23,192 pedons (86.8 %) were keyed as Entisols.
 - 2,220 of the 2,650 correct answers were Entisols, 252 Inceptisols and 172 Histosols.
@@ -73,7 +73,7 @@ Among the 21,945 undecided pedons, the attributes most often missing were all on
 - rupture resistance, 10,488;
 - clay films, 9,630.
 
-Scenario S kept the gaps in each pedon's own measurements, so a complete property map might seem to decide more. It would not: 21,862 of the 21,945 undecided pedons (99.6 %) lacked at least one attribute that SOLUS does not map. Only 83 (0.4 %) lacked only attributes SOLUS maps or the climate regimes.
+Scenario S kept the gaps in each pedon's own measurements, so a complete property map might seem to decide more. Most undecided pedons lacked more than that: 21,862 of the 21,945 (99.6 %) lacked at least one attribute that SOLUS does not map, and only 83 (0.4 %) lacked only attributes SOLUS maps or the climate regimes. This co-occurrence is what we observed. We did not test what completing the mapped properties would do, and a first-match key could then take another branch.
 
 In S, 505 of the 507 Vertisols failed rather than stayed undecided. Without records of cracks or slickensides, soilKey reads the cracks criterion of the Vertisols as absent (Sect. 2.2). Counted as undecided, they would raise the undecided share to at most 22,450 pedons (84.0 %). The 82.1 % is therefore a lower bound on the share of pedons for which missing data stopped the key (Fig. 3).
 
@@ -138,10 +138,10 @@ Where the recorded classification names the regime, the PRISM rules agreed with 
 Climate also made the key assign Aridisols too often. In H, Aridisols passed before the recorded order in 761 pedons, against 206 with the recorded regimes (F). These 761 were Alfisols (246), Entisols (201), Mollisols (196) and Inceptisols (118). Recall of the true Aridisols was still 5.6 points lower than in F (−9.6 to −2.8).
 
 Below the order, the regime matters more, because suborders and great groups are named by it:
-- at suborder level, H fell 7.7 points short of F (−9.8 to −5.8), although it gained 12.8 over C (9.2 to 16.0);
-- at great-group level, H fell 5.9 points short of F (−7.6 to −4.4) and gained 8.4 over C (5.8 to 10.7).
+- at suborder level, H fell 7.7 points short of F (−9.9 to −5.8), although it gained 12.8 over C (9.3 to 16.1);
+- at great-group level, H fell 5.9 points short of F (−7.6 to −4.4) and gained 8.4 over C (5.9 to 10.7).
 
-The recorded regimes added 4.8 points over C at order level (3.2 to 6.7), 20.4 at suborder level (17.5 to 23.4) and 14.3 at great-group level (12.3 to 16.3). The climate rules thus recovered about three quarters of the order-level gain, but under two thirds of the suborder gain and three fifths of the great-group gain.
+The recorded regimes added 4.8 points over C at order level (3.2 to 6.7), 20.6 at suborder level (17.6 to 23.6) and 14.3 at great-group level (12.4 to 16.4). The climate rules thus recovered about three quarters of the order-level gain, but under two thirds of the suborder gain and three fifths of the great-group gain.
 
 ## 3.6 Robustness of the key results
 
@@ -163,7 +163,7 @@ Every ablation loss changed by 0.6 points or less (Table 4). The loss from clay 
 *Age of the reference class.* These subsets leave out the 2,715 pedons without a classification date, and their results are point estimates.
 - **Numbers.** Pedons classified since 1990, 1999 and 2014 numbered 16,267, 10,782 and 2,025.
 - **Order level.** H reached 62.6, 61.3 and 64.1 % and Z12 62.1, 60.2 and 61.8 %, against 60.0 and 59.9 % on all pedons. Laboratory data alone fell from 35.9 to 27.3 % since 2014. S stayed between 8.8 and 12.1 %.
-- **Great groups.** The accuracy of H rose from 23.5 to 29.7 % since 2014.
+- **Great groups.** The accuracy of H rose from 23.7 to 29.7 % since 2014.
 - **Ladder.** It was steep in every period, but the size of its steps moved. Among pedons classified since 2014, structure gave 24.9 points and clay films 8.4.
 - **Recall.** Among pedons classified since 1999, recall in H was higher than overall for Spodosols (52 %), Andisols (50 %) and Histosols (79 %).
 
@@ -171,7 +171,7 @@ Every ablation loss changed by 0.6 points or less (Table 4). The loss from clay 
 
 ## 3.7 Direct against hybrid prediction
 
-Table 5 and Fig. 5 give the comparison on 12,660 pedons in 247 MLRAs. Three orders are small: Histosols (154 pedons), Vertisols (269) and Andisols (303). The rule applied to the recorded diagnostics reached 81.8 %, an empirical reference for this rule (Sect. 2.8), and the majority class (Mollisols) was 30.4 %. These pedons are easier for the key than the rest of the panel: scenario H placed 65.7 % of them in their recorded order, against 54.8 % of the other 14,066, although the order shares of the two sets differed by at most 2.8 points (Mollisols, 30.4 against 27.6 %).
+Table 5 and Fig. 5 give the comparison on 12,660 pedons in 247 MLRAs. Three orders are small: Histosols (154 pedons), Vertisols (269) and Andisols (303). The rule applied to the recorded diagnostics reached 81.8 %, an empirical reference for this rule (Sect. 2.8), and the majority class (Mollisols) was 30.4 %. These pedons are easier for the key than the rest of the panel: scenario H placed 65.7 % of them in their recorded order, against 54.8 % of the other 14,066, The order shares of the two sets differed by up to 5.4 points (Mollisols, 30.4 against 25.0 %), but composition does not explain the gap: weighted to the joint shares of the ten orders present in both, H placed 66.3 and 53.3 %.
 
 *Primary comparison.* With ten folds of whole MLRAs, the direct random forest placed 55.5 % of pedons in their recorded order. The chain hybrid placed 52.4 % and the independent hybrid 52.3 %. Chain minus direct was:
 - −3.10 points in accuracy (−4.99 to −1.46);
