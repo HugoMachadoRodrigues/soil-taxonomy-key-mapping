@@ -99,7 +99,7 @@ Kappa rose from 0.002 in S to 0.52 in Z12. Overall, Z12 and H did not differ (�
 - without it, H found no Andisols (41.0 % with it);
 - Histosols fell from 67.5 to 56.2 %, Mollisols from 46.0 to 37.3 % and Spodosols from 32.2 to 26.3 %.
 
-The groups acted on particular orders (Fig. 4 shows S, X and Z12):
+The groups acted on particular orders (Fig. 4 shows S, X, Z12 and H):
 - **Mollisols.** Recall rose from 0 in S to 41 % with structure (W). It stayed near 40 % until Z7, then rose to 48.1 % in Z12 (43.6 to 52.7), most of that with the estimated dry value (Z8), which the mollic epipedon test reads.
 - **Alfisols and Ultisols.** Alfisols rose from 0.1 to 77.0 % and Ultisols from 0 to 57.7 %.
 - **Vertisols, Aridisols, Spodosols and Andisols.** They stayed at zero recall through X:
@@ -113,7 +113,7 @@ The gain of a group depended on when it entered the ladder. Removing each group 
 - **Base saturation and colour, with the estimated dry colour.** Removing them cost the most, 16.0 points (13.2 to 19.2). The matching ladder steps (V and Z8) gave 3.0. Without them, recall fell to zero for Mollisols (from 48.1 %) and Spodosols (from 34.5 %), and to 34.3 % for Aridisols (from 67.9 %). These are the orders whose tests read colour and base saturation, through the mollic epipedon, the spodic horizon and the epipedon test of the Aridisols. In the ladder these attributes entered before structure and clay films, when the key had no diagnostic horizon that needed them. Removed apart (Sect. 2.6), the colour carried nearly all of the loss:
   - without the moist and dry Munsell colour, the key lost 15.5 points (12.6 to 18.7) and again found no Mollisols or Spodosols;
   - without the NH4OAc base saturation, it lost 1.2 points (0.7 to 1.7), mostly in Ultisols (54.4 %) and Mollisols (45.3 %). The base saturation by sum of cations, which Z12 also reads, bounds the NH4OAc value from below where it is 50 % or more, and the Ultisol test reads it directly;
-  - the two losses nearly add up (interaction 0.7 points, 0.4 to 1.1).
+  - the two losses nearly add up: their interaction, 0.7 points (0.4 to 1.1), is small, although its interval excludes zero.
 - **Designations.** Removing them cost 11.9 points (9.8 to 14.2). Aridisols and Spodosols fell to zero, Alfisols to 60.3 % and Ultisols to 41.3 %.
 - **Structure.** Removing it cost 9.9 points (8.4 to 11.6). Inceptisols fell from 60.3 to 10.8 % and Mollisols to 29.5 %.
 - **The Z group.** Removing it cost 2.5 points (1.5 to 3.8): Vertisols and Andisols fell to zero and Ultisols to 42.2 %.
@@ -165,13 +165,13 @@ Every ablation loss changed by 0.6 points or less (Table 4). The loss from clay 
 - **Order level.** H reached 62.6, 61.3 and 64.1 % and Z12 62.1, 60.2 and 61.8 %, against 60.0 and 59.9 % on all pedons. Laboratory data alone fell from 35.9 to 27.3 % since 2014. S stayed between 8.8 and 12.1 %.
 - **Great groups.** The accuracy of H rose from 23.7 to 29.7 % since 2014.
 - **Ladder.** It was steep in every period, but the size of its steps moved. Among pedons classified since 2014, structure gave 24.9 points and clay films 8.4.
-- **Recall.** Among pedons classified since 1999, recall in H was higher than overall for Spodosols (52 %), Andisols (50 %) and Histosols (79 %).
+- **Recall.** Among pedons classified since 1999, recall in H was higher than overall for Spodosols (52 against 32 %), Mollisols (55 against 46 %), Andisols (50 against 41 %) and Histosols (79 against 68 %), and lower for Ultisols (50 against 58 %) and Alfisols (75 against 79 %).
 
 *Reproducibility.* The panel was rebuilt and scenarios A to H and S to Z keyed again, before the glossic correction and before Z2 to Z12 existed. The order of every pedon was the same in A and in S to Z, and differed for one pedon in B to H. The glossic correction changed no order in any scenario; it changed only great groups (Sect. 2.2).
 
 ## 3.7 Direct against hybrid prediction
 
-Table 5 and Fig. 5 give the comparison on 12,660 pedons in 247 MLRAs. Three orders are small: Histosols (154 pedons), Vertisols (269) and Andisols (303). The rule applied to the recorded diagnostics reached 81.8 %, an empirical reference for this rule (Sect. 2.8), and the majority class (Mollisols) was 30.4 %. These pedons are easier for the key than the rest of the panel: scenario H placed 65.7 % of them in their recorded order, against 54.8 % of the other 14,066, The order shares of the two sets differed by up to 5.4 points (Mollisols, 30.4 against 25.0 %), but composition does not explain the gap: weighted to the joint shares of the ten orders present in both, H placed 66.3 and 53.3 %.
+Table 5 and Fig. 5 give the comparison on 12,660 pedons in 247 MLRAs. Three orders are small: Histosols (154 pedons), Vertisols (269) and Andisols (303). The rule applied to the recorded diagnostics reached 81.8 %, an empirical reference for this rule (Sect. 2.8), and the majority class (Mollisols) was 30.4 %. These pedons are easier for the key than the rest of the panel: scenario H placed 65.7 % of them in their recorded order, against 54.8 % of the other 14,066. The order shares of the two sets differed by up to 5.4 points (Mollisols, 30.4 against 25.0 %), but composition does not explain the gap: weighted to the joint shares of the ten orders present in both, H placed 66.3 and 53.3 %.
 
 *Primary comparison.* With ten folds of whole MLRAs, the direct random forest placed 55.5 % of pedons in their recorded order. The chain hybrid placed 52.4 % and the independent hybrid 52.3 %. Chain minus direct was:
 - −3.10 points in accuracy (−4.99 to −1.46);

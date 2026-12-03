@@ -3,7 +3,7 @@
 We ran the Keys to Soil Taxonomy, through soilKey, on 26,726 KSSL pedons of the conterminous United States under nested scenarios of what the key may read. Three conclusions follow.
 
 1. **On measured data the key is limited by missing attributes.** With the laboratory data, the NASIS data that soilKey reads and soil climate regimes from PRISM, it placed 60.0 % of pedons in their recorded order and 23.7 % of those with a recorded great group in it. The attribute most often missing was base saturation. The groups whose removal cost most were:
-   - Munsell colour, 15.5 points (the NH4OAc base saturation alone cost 1.2, as the base saturation by sum of cations stood in for it);
+   - Munsell colour, 15.5 points (the NH4OAc base saturation alone cost 1.2, probably because the base saturation by sum of cations could stand in for it);
    - the horizon designations, 11.9;
    - structure, 9.9.
 

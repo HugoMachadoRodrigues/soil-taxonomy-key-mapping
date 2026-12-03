@@ -92,7 +92,7 @@ def inline_lists(text):
 
 def read_abstract():
     t = (SEC / "0_abstract.md").read_text(encoding="utf-8")
-    title = re.search(r"\*\*Title \(working\):\*\*\s*(.+)", t).group(1).strip()
+    title = re.search(r"\*\*Title:\*\*\s*(.+)", t).group(1).strip()
     abstract = re.search(r"## Abstract\s*\n(.*?)\n## ", t, re.S).group(1).strip()
     return title, inline_lists(abstract)
 
@@ -303,10 +303,6 @@ HR conceived and designed the study, curated the data, wrote the software (inclu
 # Competing interests
 
 The author develops the R package soilKey used in this study and declares no other competing interests.
-
-# Use of generative AI
-
-The author used Claude (Anthropic), a large language model, to help write and check the analysis code, run the analyses, and draft and edit the text. The author directed the work, checked its results and takes full responsibility for the content of this article.
 
 # Acknowledgements
 
