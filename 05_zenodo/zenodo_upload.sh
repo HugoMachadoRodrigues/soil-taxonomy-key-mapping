@@ -5,7 +5,7 @@
 #   ./zenodo_upload.sh create main   new draft of the code-and-results record (after build_zenodo.py)
 #   ./zenodo_upload.sh files main    upload missing or changed files to an existing draft
 #   ./zenodo_upload.sh meta raw      (re)apply the metadata of zenodo_metadata.json
-#   ./zenodo_upload.sh show raw      print the draft's state and reserved DOI
+#   ./zenodo_upload.sh show raw      print the draft's state and reserved DOI (ID=<id> rebuilds a lost state file)
 #   ./zenodo_upload.sh publish raw   publish the draft (irreversible: a published record cannot be deleted)
 # Drafts stay private until published. The personal access token (scopes deposit:write and
 # deposit:actions) is read from ~/.zenodo_token and never printed. State: .zenodo_<record>.json.
@@ -68,11 +68,14 @@ case $cmd in
   files) upload_files;;
   meta) set_meta;;
   show)
-    curl -sf -H @$HF "$API/deposit/depositions/$(j $ST id)" > $ST
+    local sid=${ID:-$(j $ST id)}
+    curl -sf -H @$HF "$API/deposit/depositions/$sid" > /tmp/zenodo_s_$$.json || { echo "show failed for draft $sid"; rm -f /tmp/zenodo_s_$$.json; exit 1; }
+    mv /tmp/zenodo_s_$$.json $ST
     echo "id $(j $ST id), state $(j $ST state), submitted $(j $ST submitted), DOI $(j $ST metadata prereserve_doi doi)"
     curl -sf -H @$HF "$API/deposit/depositions/$(j $ST id)/files" | python3 -c "import json,sys; [print(' ', f['filename'], f['filesize'], f['checksum']) for f in json.load(sys.stdin)]";;
   publish)
-    curl -sf -X POST -H @$HF "$API/deposit/depositions/$(j $ST id)/actions/publish" > $ST
+    curl -sf -X POST -H @$HF "$API/deposit/depositions/$(j $ST id)/actions/publish" > /tmp/zenodo_p_$$.json || { echo "publish failed"; exit 1; }
+    mv /tmp/zenodo_p_$$.json $ST
     echo "published: $(j $ST links html) DOI $(j $ST doi)";;
   *) echo "commands: create, files, show, publish"; exit 1;;
 esac
