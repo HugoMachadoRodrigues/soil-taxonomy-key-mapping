@@ -1,5 +1,20 @@
 contrast,estimate,lo,hi
+C1 S150 - S,0,-0.03,0.02
+C1 S150c - S,0.02,-0.01,0.06
+C1 S150c - S150,0.03,0.01,0.05
+C1 T150p - S,0.01,-0.07,0.09
+C2 H - H_nodiag,3.73,2.84,4.81
+C2 Z12_diag - Z12,1.36,0.99,1.8
+C2 H_nodiag - Z12,-3.61,-4.74,-2.64
+C2 H - Z12_diag,-1.23,-1.81,-0.75
 C2 H - Z12,0.12,-0.44,0.69
 C3 loss designations,11.94,9.75,14.23
 C3 loss clay films,0.31,0.02,0.65
+C3 loss designations and films,28.44,22.7,34.65
+C3 loss films without designations,16.5,11.35,22.77
+C3 interaction designations x films,-16.19,-22.49,-11.06
+C3 loss colour,15.48,12.61,18.7
+C3 loss base saturation,1.17,0.73,1.73
 C3 loss colour and base saturation,15.97,13.2,19.17
+C3 loss colour without base saturation,14.79,12.07,17.86
+C3 interaction colour x base saturation,0.68,0.38,1.08

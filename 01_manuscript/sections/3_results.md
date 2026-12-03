@@ -77,7 +77,7 @@ Scenario S kept the gaps in each pedon's own measurements, so a complete propert
 
 In S, 505 of the 507 Vertisols failed rather than stayed undecided. Without records of cracks or slickensides, soilKey reads the cracks criterion of the Vertisols as absent (Sect. 2.2). Counted as undecided, they would raise the undecided share to at most 22,450 pedons (84.0 %). The 82.1 % is therefore a lower bound on the share of pedons for which missing data stopped the key (Fig. 3).
 
-Resampling the same values to the SOLUS depths (T) changed nothing: 9.9 % (8.1 to 11.9); T minus S was −0.03 points (−0.11 to 0.03). Adding only the laboratory horizon designations to S (U) raised accuracy to 31.3 % (26.6 to 35.9), a gain of 21.4 points (16.4 to 26.6).
+Resampling the same values to the SOLUS depths (T) changed nothing: 9.9 % (8.1 to 11.9); T minus S was −0.03 points (−0.11 to 0.03). Nor did holding S as the SOLUS product holds it. Cutting every horizon at 150 cm (S150) changed accuracy by 0.00 points (−0.03 to 0.02), adding the R and Cr contacts (S150c) by +0.02 (−0.01 to 0.06), and giving the values at the SOLUS point depths as layers (T150p) by +0.01 (−0.07 to 0.09). The undecided share stayed between 81.2 and 82.9 %. Adding only the laboratory horizon designations to S (U) raised accuracy to 31.3 % (26.6 to 35.9), a gain of 21.4 points (16.4 to 26.6).
 
 ## 3.4 What each attribute group is worth
 
@@ -95,7 +95,9 @@ The other steps were smaller:
 - dry Munsell value estimated from the moist one (Z8): +2.4 (1.5 to 3.3);
 - the remaining estimates, Z9 to Z12: +0.5 (0.3 to 1.0).
 
-Kappa rose from 0.002 in S to 0.52 in Z12. Overall, Z12 and H did not differ (−0.1 points, −0.7 to 0.4), but they differed by order. The NASIS diagnostic features that H reads gave it more Andisols (41.0 against 30.5 %) and Histosols (67.5 against 57.2 %).
+Kappa rose from 0.002 in S to 0.52 in Z12. Overall, Z12 and H did not differ (−0.1 points, −0.7 to 0.4), but two differences cancel in this. Switching off the lookup of the NASIS diagnostic features in H (H_nodiag) lowered accuracy by 3.7 points (2.8 to 4.8), to 56.3 %. Switching it on in Z12 (Z12_diag) raised accuracy by 1.4 points (1.0 to 1.8), to 61.2 %. With the lookup the same in both, H fell short of Z12 by 3.6 points without it (2.6 to 4.7) and by 1.2 with it (0.8 to 1.8), which reflects the other differences between the two configurations (Sect. 2.3). The lookup can act only on the 14,285 pedons with recorded diagnostic features. It changed the order of 1,489 pedons in H, 1,155 to their recorded order and 157 away from it, mostly in orders whose tests need rarely measured data:
+- without it, H found no Andisols (41.0 % with it);
+- Histosols fell from 67.5 to 56.2 %, Mollisols from 46.0 to 37.3 % and Spodosols from 32.2 to 26.3 %.
 
 The groups acted on particular orders (Fig. 4 shows S, X and Z12):
 - **Mollisols.** Recall rose from 0 in S to 41 % with structure (W). It stayed near 40 % until Z7, then rose to 48.1 % in Z12 (43.6 to 52.7), most of that with the estimated dry value (Z8), which the mollic epipedon test reads.
@@ -108,13 +110,16 @@ The groups acted on particular orders (Fig. 4 shows S, X and Z12):
 - **Entisols and Inceptisols.** They gave pedons up to other orders as those became reachable. Entisols fell from 88.9 % in S to 49.3 % in X and recovered to 67.6 % in Z12. Inceptisols rose from 8 % in S to 77 % with structure (W), then fell to 60 % in Z12.
 
 The gain of a group depended on when it entered the ladder. Removing each group from Z12 on its own gave a different ranking (Table 4):
-- **Base saturation and colour, with the estimated dry colour.** Removing them cost the most, 16.0 points (13.2 to 19.2). The matching ladder steps (V and Z8) gave 3.0. Without them, recall fell to zero for Mollisols (from 48.1 %) and Spodosols (from 34.5 %), and to 34.3 % for Aridisols (from 67.9 %). These are the orders whose tests read colour and base saturation, through the mollic epipedon, the spodic horizon and the epipedon test of the Aridisols. In the ladder these attributes entered before structure and clay films, when the key had no diagnostic horizon that needed them.
+- **Base saturation and colour, with the estimated dry colour.** Removing them cost the most, 16.0 points (13.2 to 19.2). The matching ladder steps (V and Z8) gave 3.0. Without them, recall fell to zero for Mollisols (from 48.1 %) and Spodosols (from 34.5 %), and to 34.3 % for Aridisols (from 67.9 %). These are the orders whose tests read colour and base saturation, through the mollic epipedon, the spodic horizon and the epipedon test of the Aridisols. In the ladder these attributes entered before structure and clay films, when the key had no diagnostic horizon that needed them. Removed apart (Sect. 2.6), the colour carried nearly all of the loss:
+  - without the moist and dry Munsell colour, the key lost 15.5 points (12.6 to 18.7) and again found no Mollisols or Spodosols;
+  - without the NH4OAc base saturation, it lost 1.2 points (0.7 to 1.7), mostly in Ultisols (54.4 %) and Mollisols (45.3 %). The base saturation by sum of cations, which Z12 also reads, bounds the NH4OAc value from below where it is 50 % or more, and the Ultisol test reads it directly;
+  - the two losses nearly add up (interaction 0.7 points, 0.4 to 1.1).
 - **Designations.** Removing them cost 11.9 points (9.8 to 14.2). Aridisols and Spodosols fell to zero, Alfisols to 60.3 % and Ultisols to 41.3 %.
 - **Structure.** Removing it cost 9.9 points (8.4 to 11.6). Inceptisols fell from 60.3 to 10.8 % and Mollisols to 29.5 %.
 - **The Z group.** Removing it cost 2.5 points (1.5 to 3.8): Vertisols and Andisols fell to zero and Ultisols to 42.2 %.
 - **The estimated dry colour on its own.** Removing it cost 2.4 (1.5 to 3.3), mostly through Mollisols (38.7 %).
 - **Exchangeable sodium.** Removing it cost 1.1 points (0.1 to 2.3), through Ultisols (42.1 %).
-- **Clay films.** Removing them cost only 0.3 points (0.02 to 0.65), against a ladder gain of 16.7. Recall of Alfisols fell from 77.0 to 74.5 % and of Ultisols from 57.7 to 56.5 %. With the designations present, the key found Alfisols and Ultisols nearly as often without the films.
+- **Clay films.** Removing them cost only 0.3 points (0.02 to 0.65), against a ladder gain of 16.7. Recall of Alfisols fell from 77.0 to 74.5 % and of Ultisols from 57.7 to 56.5 %. With the designations present, the key found Alfisols and Ultisols nearly as often without the films. Without the designations, removing the films cost 16.5 points (11.4 to 22.8), close to their gain on the ladder. Removing both cost 28.4 points (22.7 to 34.7), far more than the 12.3 points of the two removed one at a time (interaction −16.2, −22.5 to −11.1). Without either, the key found 3.7 % of Alfisols and 6.4 % of Ultisols, and keyed most of the rest as Inceptisols. It recognises the argillic horizon from clay films or from a Bt designation, and either one suffices.
 
 For the ablation, a pedon whose input a removal did not change kept its Z12 result. On 60 pedons this shortcut gave the same classes as a full run.
 

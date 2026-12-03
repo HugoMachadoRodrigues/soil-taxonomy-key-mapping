@@ -11,11 +11,11 @@ We keyed 26,726 pedons of the US soil characterization database with the R packa
 With all laboratory and field data and soil climate regimes from PRISM, the key placed 60.0 % of pedons in their recorded order (95 % interval 56.8 to 63.2) and 23.5 % in their great group. Missing attributes were the largest single cause of error.
 
 With only 13 properties of the kind the SOLUS maps provide, taken as each pedon's own measurements, accuracy fell to 9.9 %. This is below the 27.6 % of the majority class: the key could not decide the recorded order in 82 % of pedons, nearly always for want of attributes that SOLUS does not map. Giving back the missing groups one at a time raised accuracy by 50 points. Removing them one at a time from the full set showed what costs most:
-- base saturation with colour, 16.0 points;
+- Munsell colour, 15.5 points (16.0 with NH4OAc base saturation, which alone cost 1.2);
 - horizon designations, 11.9;
 - structure, 9.9.
 
-Clay films cost 0.3 points once designations were present.
+Clay films cost 0.3 points once designations were present, and 16.5 without them.
 
 We also predicted the diagnostic features from 1 km covariates and applied an order rule. In ten folds of whole MLRAs this hybrid placed 52.4 % of pedons, against 55.5 % for a random forest that predicted the order directly (difference −3.1 points, −5.0 to −1.5); with exact instead of simulated probabilities the difference was −1.5 points (−3.3 to 0.2). The hybrid recalled more Andisols and had a similar balanced accuracy, but its log loss was worse under every validation, and it did not win under the rule fixed before the run.
 

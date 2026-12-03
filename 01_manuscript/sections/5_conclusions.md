@@ -3,11 +3,11 @@
 We ran the Keys to Soil Taxonomy, through soilKey, on 26,726 KSSL pedons of the conterminous United States under nested scenarios of what the key may read. Three conclusions follow.
 
 1. **On measured data the key is limited by missing attributes.** With all laboratory and NASIS data and soil climate regimes from PRISM, it placed 60.0 % of pedons in their recorded order and 23.5 % in their great group. The attribute most often missing was base saturation. The groups whose removal cost most were:
-   - base saturation with Munsell colour, 16.0 points;
+   - Munsell colour, 15.5 points (the NH4OAc base saturation alone cost 1.2, as the base saturation by sum of cations stood in for it);
    - the horizon designations, 11.9;
    - structure, 9.9.
 
-   Clay films cost 0.3 points once the designations were present.
+   Clay films cost 0.3 points once the designations were present, and 16.5 without them. Of the 60.0 %, 3.7 points came from the diagnostic features recorded by the describer.
 
 2. **Thirteen properties of the kind national maps hold do not let the key run, even without prediction error.** With only these properties, measured in the pedon, accuracy was 9.9 %, below the 27.6 % of the majority class. For 82 % of pedons the recorded order could not be decided, and 99.6 % of those lacked an attribute that SOLUS does not map at all. For a key to run, maps would need to hold base saturation, colour, structure and some record of the horizon sequence. Climate can supply the regimes at order level at a small cost (1.3 points), but less well below it.
 

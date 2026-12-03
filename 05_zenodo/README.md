@@ -42,6 +42,8 @@ Data dictionary and sources: `02_data/README.md`. Step-by-step instructions for 
 | Fig. 5 | `03_code/B_direct_vs_hybrid/04_figure5.R` | `01_manuscript/figures/fig5_*`, `04_results/B_direct_vs_hybrid/fig5_*.csv` |
 | Diagnostic skill (Sect. 3.5) | `03_code/B_direct_vs_hybrid/05_diagnostic_skill.R` | `diagnostic_skill.csv` |
 | Coordinate sensitivity | `12b_coordinate_flags.R`, `14_coordinate_sensitivity.R` | `02_data/derived/coordinate_flags.csv`, `summaries/summary_coordinate_sensitivity*.csv` |
+| Checks of Sect. 3.1 to 3.7 and 4.4 added after the pre-submission review (abstention, denominators, regimes, obsolete names, label isolation, Vertisol cracks, S as SOLUS holds it, the diagnostic lookup, 2 × 2 factorials) | `run_review_chunks.sh`, `run_label_isolation.sh`, `17_review_checks.R`, `17b_obsolete_names.R`, `19_vertisol_cracks.R`, `20_review_runs_summary.R` | `04_results/A_key_ceiling/review_runs/`, `summaries/review_*.csv` |
+| Exact probabilities and version 5.2 MLRA polygons in the direct-against-hybrid test (Sect. 3.7) | `03_code/B_direct_vs_hybrid/07_exact_chain.R` to `10_review_summary.R` | `04_results/B_direct_vs_hybrid/folds_exact/`, `folds_v52/`, `review_testB_*.csv` |
 
 ## How to reproduce
 

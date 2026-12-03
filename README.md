@@ -28,7 +28,8 @@ We asked four questions on 26,726 pedons of the USDA-NRCS soil characterization 
 
 - **On measured data the key is limited by missing attributes.** With all laboratory and NASIS data and soil climate regimes from PRISM (scenario H), the key placed **60.0 %** of pedons in their recorded order (95 % interval 56.8 to 63.2, bootstrap of whole MLRAs) and 23.5 % in their great group. An undecided recorded order, for want of data, was the most frequent category of disagreement (47.9 %).
 - **Thirteen SOLUS-type properties do not let the key decide.** Given only those properties, as each pedon's own measurements, the key placed **9.9 %** of pedons in their recorded order, below the 27.6 % of the majority class: in 82 % of pedons the recorded order could not be decided, and 99.6 % of those lacked an attribute that SOLUS does not map at all.
-- **What the key reads first is what maps lack.** Removing one group at a time from the full set cost 16.0 points for base saturation with Munsell colour, 11.9 for horizon designations and 9.9 for structure; clay films cost 0.3 once the designations were present.
+- **What the key reads first is what maps lack.** Removing one group at a time from the full set cost 15.5 points for Munsell colour (16.0 with NH4OAc base saturation, which alone cost 1.2), 11.9 for horizon designations and 9.9 for structure. Clay films cost 0.3 once the designations were present, 16.5 without them; removing both cost 28.4, since the key reads the argillic horizon from either.
+- **Some of the accuracy rests on the describer's interpretations.** Switching off the lookup of the NASIS diagnostic features lowered scenario H by 3.7 points (to 56.3 %) and removed all its Andisols. Holding the SOLUS-type properties to 150 cm, with contacts or at the SOLUS point depths changed scenario S by at most 0.03 points.
 - **Predicting the diagnostics did not beat predicting the order.** With whole MLRAs left out, the hybrid placed 52.4 % of pedons against 55.5 % for a random forest that predicted the order directly (−3.1 points, −5.0 to −1.5), the analysis fixed before the run. With exact probabilities instead of 25 simulated draws the accuracy gap shrank to −1.5 points (−3.3 to +0.2), and log loss still favoured the direct model.
 
 ## Figures
@@ -89,6 +90,11 @@ Share of the pedons of each recorded order that the key places in that order, wi
 | dry colour estimated from moist | 57.5 | 2.4 (1.5–3.3) |
 | exchangeable Na and ESP | 58.8 | 1.1 (0.1–2.3) |
 | clay films | 59.6 | 0.3 (0.02–0.65) |
+| *Munsell colour alone* | 44.4 | 15.5 (12.6–18.7) |
+| *NH4OAc base saturation alone* | 58.7 | 1.2 (0.7–1.7) |
+| *designations and clay films together* | 31.5 | 28.4 (22.7–34.7) |
+
+Rows in italics are the factorial runs added after the pre-submission review (Sect. 3.4 of the article, `04_results/A_key_ceiling/summaries/review_runs_contrasts.csv`).
 
 **Direct against hybrid prediction** (Table 5; 12,660 pedons in 247 MLRAs; hybrid minus direct, paired)
 

@@ -31,6 +31,15 @@ EXCLUDE = {
     "04_results/B_direct_vs_hybrid/v2_unofficial_covariates/test_data_v2.rds",
 }
 SKIP_NAMES = {".DS_Store"}
+# intermediate run folders (their merged results are kept) and the blind check, which is
+# the authors' hand keying in progress, not a result of the article
+EXCLUDE_PREFIX = (
+    "04_results/A_key_ceiling/ablation/chunks/",
+    "04_results/A_key_ceiling/review_runs/chunks/",
+    "04_results/A_key_ceiling/review_runs/S_c03/",
+    "04_results/A_key_ceiling/review_runs/label_isolation/c0",
+    "04_results/A_key_ceiling/blind_check/",
+)
 
 
 def sha256(path):
@@ -50,7 +59,7 @@ def files():
         paths = [p] if p.is_file() else sorted(q for q in p.rglob("*"))
         for q in paths:
             rel = q.relative_to(ROOT).as_posix()
-            if q.name in SKIP_NAMES or rel in EXCLUDE or q.is_dir():
+            if q.name in SKIP_NAMES or rel in EXCLUDE or rel.startswith(EXCLUDE_PREFIX) or q.is_dir():
                 continue
             src = q.resolve()  # follows symlinks
             if not src.is_file():

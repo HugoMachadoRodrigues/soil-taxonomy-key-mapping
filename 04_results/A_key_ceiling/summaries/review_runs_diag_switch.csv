@@ -1,0 +1,25 @@
+order,pedons,changed,gained,lost,run
+all,26726,1489,1155,157,H vs H_nodiag
+mollisols,7368,724,654,18,H vs H_nodiag
+inceptisols,3246,205,113,76,H vs H_nodiag
+andisols,476,200,195,0,H vs H_nodiag
+alfisols,6421,108,60,38,H vs H_nodiag
+spodosols,1197,99,72,1,H vs H_nodiag
+ultisols,3007,48,14,12,H vs H_nodiag
+histosols,320,36,36,0,H vs H_nodiag
+vertisols,507,28,9,0,H vs H_nodiag
+aridisols,1683,27,2,2,H vs H_nodiag
+entisols,2498,14,0,10,H vs H_nodiag
+gelisols,3,0,0,0,H vs H_nodiag
+all,26726,607,446,83,Z12_diag vs Z12
+mollisols,7368,195,147,13,Z12_diag vs Z12
+inceptisols,3246,92,47,39,Z12_diag vs Z12
+spodosols,1197,84,68,1,Z12_diag vs Z12
+andisols,476,81,80,0,Z12_diag vs Z12
+alfisols,6421,72,56,14,Z12_diag vs Z12
+histosols,320,33,33,0,Z12_diag vs Z12
+ultisols,3007,32,12,9,Z12_diag vs Z12
+entisols,2498,10,0,7,Z12_diag vs Z12
+vertisols,507,7,3,0,Z12_diag vs Z12
+aridisols,1683,1,0,0,Z12_diag vs Z12
+gelisols,3,0,0,0,Z12_diag vs Z12
