@@ -2,7 +2,7 @@
 
 Version of 2026-12-02. **[DONE]** = number computed; **[RUNNING]** = test in progress; **[TODO]** = not done.
 
-The full text is in `sections/`; the assembled manuscript is `manuscript.docx` in the Copernicus Word template (with `.pdf` from LibreOffice and a plain `manuscript.md`), rebuilt by `python3 build_manuscript.py`. This outline keeps the plan and the notes behind the text.
+The full text is in `sections/`; the assembled manuscript is `manuscript.docx` for Environmental Research Communications (IOP free format; `.pdf` from LibreOffice and a plain `manuscript.md`), rebuilt by `python3 build_manuscript.py`. This outline keeps the plan and the notes behind the text.
 
 ## Working title
 
@@ -139,7 +139,7 @@ Full text: `sections/4_discussion.md` (draft of 2 Dec 2026): 4.1 what limits the
 
 ## 5. Conclusions
 
-Full text: `sections/5_conclusions.md` (draft of 2 Dec 2026). Abstract and Copernicus short summary: `sections/0_abstract.md`.
+Full text: `sections/5_conclusions.md` (draft of 2 Dec 2026). Abstract (at most 300 words) and keywords: `sections/0_abstract.md`.
 
 ## Tables
 

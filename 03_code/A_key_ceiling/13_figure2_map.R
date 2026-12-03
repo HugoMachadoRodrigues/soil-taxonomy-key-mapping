@@ -24,6 +24,6 @@ g <- ggplot() + geom_sf(data = st, fill = land, colour = NA) + geom_sf(data = H,
   guides(fill = guide_colourbar(title.position = "top", barwidth = unit(55, "mm"), barheight = unit(2.2, "mm"))) +
   theme_paper() + theme(axis.text = element_blank(), axis.title = element_blank(), panel.grid = element_blank(),
     panel.spacing = unit(4, "mm"), legend.position = "bottom", legend.margin = margin(0, 0, 0, 0), legend.title = element_text(hjust = .5))
-save_fig(g, "fig2_pedon_map", 17, 7.0)
+save_fig(g, "pedon_map", 17, 7.0)
 cat("hexagons:", nrow(cnt[panel == A]), nrow(cnt[panel == Bn]), " max:", max(cnt$N), " median (a):", median(cnt[panel == A]$N), "\n")
 cat("hexagons holding half of the pedons (a):", cnt[panel == A][order(-N)][, which(cumsum(N) >= sum(N) / 2)[1]], "\n")

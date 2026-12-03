@@ -2,7 +2,7 @@
 
 **What soil maps lack to run Soil Taxonomy across the conterminous United States**
 
-Code, derived data, results, figures and manuscript source of an article in preparation for *SOIL* (Copernicus).
+Code, derived data, results, figures and manuscript source of an article in preparation for *Environmental Research Communications* (IOP Publishing).
 
 | | |
 |---|---|
@@ -37,39 +37,75 @@ We asked four questions on 26,726 pedons of the USDA-NRCS soil characterization 
 
 ### Figure 1. Design of the study
 
-![The two parts of the study, from the data to the outcome](01_manuscript/figures/fig1_study_design.png)
+![Design of the study](01_manuscript/figures/study_design.png)
 
 (a) Each pedon is keyed under scenarios that differ only in what the key may read, and the trace of the key tells what became of the recorded order. (b) The order is predicted directly, or eight diagnostics are predicted and keyed, and both are scored on held-out pedons.
 
 ### Figure 2. The pedons
 
-![Pedons per 60 km hexagon in the analysis of the key and in the direct-vs-hybrid test](01_manuscript/figures/fig2_pedon_map.png)
+![The pedons](01_manuscript/figures/pedon_map.png)
 
 Pedons per 60 km hexagon (log scale) in (a) the analysis of the key and (b) the direct-vs-hybrid test, with MLRA boundaries (version 5.2).
 
 ### Figure 3. The attribute ladder
 
-![Order accuracy as attribute groups are given back one at a time](01_manuscript/figures/fig3_attribute_ladder.png)
+![The attribute ladder](01_manuscript/figures/attribute_ladder.png)
 
 From the SOLUS-type properties (S, 9.9 %) to everything the key reads (Z12, 59.9 %): the paired gain of each group of attributes, with 95 % intervals from a bootstrap of whole MLRAs, against the majority class and the agreement of two soil scientists.
 
 ### Figure 4. What the key does with each recorded order
 
-![Outcome of the key by recorded order in four scenarios](01_manuscript/figures/fig4_key_outcomes.png)
+![What the key does with each recorded order](01_manuscript/figures/key_outcomes.png)
 
 For the pedons of each recorded order: correct (with the 95 % interval of the recall), another order passed first, the recorded order failed its criteria, or it could not be decided for want of data.
 
-### Figure 5. Agreement between experts
+### Figure 5. Order assigned against order recorded
 
-![Agreement between two expert classifications and between the key and each](01_manuscript/figures/fig5_expert_agreement.png)
+![Order assigned against order recorded](01_manuscript/figures/confusion_H.png)
+
+Confusion matrix of scenario H, with the recall and the precision of each order.
+
+### Figure 6. What the undecided pedons lack
+
+![What the undecided pedons lack](01_manuscript/figures/missing_attributes.png)
+
+The attributes most often missing where the recorded order could not be decided, in scenarios S and H, by whether SOLUS maps them.
+
+### Figure 7. Recall of each order along the ladder
+
+![Recall of each order along the ladder](01_manuscript/figures/recall_ladder.png)
+
+Each order appears only when the attributes its test reads are given back.
+
+### Figure 8. What each group is worth when removed
+
+![What each group is worth when removed](01_manuscript/figures/ablation.png)
+
+(a) Loss of accuracy when each group is removed from Z12, against its gain on the ladder. (b) Change in the recall of each order.
+
+### Figure 9. Soil climate regimes from PRISM
+
+![Soil climate regimes from PRISM](01_manuscript/figures/regimes.png)
+
+Moisture and temperature regimes from the PRISM rules against the recorded regimes.
+
+### Figure 10. Agreement between experts
+
+![Agreement between experts](01_manuscript/figures/expert_agreement.png)
 
 (a) Two soil scientists agree on 86 to 87 % of orders; the key agrees with either of them on 64 to 67 %. (b) Where the two disagree, the key mostly gives the order of the second, usually later, classification.
 
-### Figure 6. Hybrid against direct prediction
+### Figure 11. Hybrid against direct prediction
 
-![Hybrid minus direct accuracy by MLRA and overall](01_manuscript/figures/fig6_direct_vs_hybrid.png)
+![Hybrid against direct prediction](01_manuscript/figures/direct_vs_hybrid.png)
 
 (a) Accuracy of the classifier-chain hybrid minus the direct random forest in each MLRA left out whole. (b) Overall differences with 95 % intervals under every validation, with planned (25 draws) and exact probabilities.
+
+### Figure 12. Where the hybrid route loses
+
+![Where the hybrid route loses](01_manuscript/figures/diagnostic_skill.png)
+
+(a) Skill (AUC) of each predicted diagnostic under the three validations. (b) Recall of each order, hybrid minus direct.
 
 ## Tables
 
@@ -86,7 +122,7 @@ For the pedons of each recorded order: correct (with the 95 % interval of the re
 | S | 13 SOLUS-type properties + PRISM regimes | 9.9 (8.1–12.0) | 0.002 | – | – |
 | Z12 | everything the key reads, plus estimates | 59.9 (56.8–63.0) | 0.518 | – | – |
 
-**What each group is worth when removed from Z12** (Table 4; loss in percentage points, paired 95 % interval)
+**What each group is worth when removed from Z12** (figure 8; loss in percentage points, paired 95 % interval)
 
 | Group removed | Order without it (%) | Loss |
 |---|---:|---:|
@@ -101,9 +137,9 @@ For the pedons of each recorded order: correct (with the 95 % interval of the re
 | *NH4OAc base saturation alone* | 58.7 | 1.2 (0.7–1.7) |
 | *designations and clay films together* | 31.5 | 28.4 (22.7–34.7) |
 
-Rows in italics are the factorial runs added after the pre-submission review (Sect. 3.4 of the article, `04_results/A_key_ceiling/summaries/review_runs_contrasts.csv`).
+Rows in italics are the factorial runs added after the pre-submission review (section 3.4 of the article, `04_results/A_key_ceiling/summaries/review_runs_contrasts.csv`).
 
-**Direct against hybrid prediction** (Table 5; 12,660 pedons in 247 MLRAs; hybrid minus direct, paired)
+**Direct against hybrid prediction** (table 3; 12,660 pedons in 247 MLRAs; hybrid minus direct, paired)
 
 | Validation | Direct (%) | Hybrid, chain (%) | Accuracy difference | Log-loss difference |
 |---|---:|---:|---:|---:|
@@ -128,7 +164,7 @@ All tables of the article are in [`01_manuscript/tables/`](01_manuscript/tables)
 | 4 Discussion | [`4_discussion.md`](01_manuscript/sections/4_discussion.md) |
 | 5 Conclusions | [`5_conclusions.md`](01_manuscript/sections/5_conclusions.md) |
 
-`01_manuscript/build_manuscript.py` assembles the sections, tables and figures into `manuscript.md` and the Copernicus Word file; citations are keys of [`references.bib`](01_manuscript/references/references.bib), and of [`data_records.json`](01_manuscript/references/data_records.json) for the two Zenodo records.
+`01_manuscript/build_manuscript.py` assembles the sections, tables and figures into `manuscript.md` and the Word and PDF files for submission (12 pt, 1.5 spacing, A4); citations are keys of [`references.bib`](01_manuscript/references/references.bib), and of [`data_records.json`](01_manuscript/references/data_records.json) for the two Zenodo records.
 
 ## Repository layout
 

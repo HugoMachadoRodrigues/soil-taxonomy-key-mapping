@@ -85,6 +85,6 @@ pb <- ggplot(long, aes(est, sch, group = grp)) + geom_vline(xintercept = 0, colo
     legend.position = "bottom", legend.justification = "left", legend.location = "plot", panel.spacing.x = unit(6, "mm"),
     strip.text = element_text(margin = margin(2, 0, 4, 0), lineheight = 1.15))
 g <- free(pa) / pb + plot_layout(heights = c(1.35, 1))
-save_fig(g, "fig6_direct_vs_hybrid", 17, 16)
+save_fig(g, "direct_vs_hybrid", 17, 16)
 fwrite(M[, .(mlra_key = mlra, n, chain_minus_direct_pts = round(d, 2), x_5070 = round(x), y_5070 = round(y))], "../../04_results/B_direct_vs_hybrid/fig6_by_mlra.csv")
 fwrite(S[, .(scheme, model, metric, est = round(est, 4), lo = round(lo, 4), hi = round(hi, 4))], "../../04_results/B_direct_vs_hybrid/fig6_intervals.csv")

@@ -66,7 +66,7 @@ p3 <- ggplot(D3) +
   labs(x = "Pedons keyed to their recorded order (26,726 pedons)", y = NULL,
        caption = "Each step adds one group of attributes to the step above. Dark bars: accuracy; blue bars: paired gain in points.\nIn brackets: 95 % interval from a bootstrap of whole MLRAs.") +
   theme_paper() + theme(panel.grid.major.y = element_blank(), plot.margin = margin(2, 12, 2, 64 * 2.835), plot.caption = element_text(hjust = 0, size = 6.5, margin = margin(5, 0, 0, -64 * 2.835)))
-save_fig(p3, "fig3_attribute_ladder", 17, 8.4)
+save_fig(p3, "attribute_ladder", 17, 8.4)
 
 ## per-pedon data and clusters (as in 11_cluster_bootstrap.R) --------------------------------
 sc <- c(S = "S: SOLUS-type properties", X = "X: the ladder up to clay films", Z12 = "Z12: all the key reads", H = "H: full data")
@@ -118,7 +118,7 @@ p4 <- ggplot(d3, aes(pct, olab)) +
   theme_paper() + theme(panel.grid.major.y = element_blank(), panel.spacing.x = unit(6, "mm"), panel.spacing.y = unit(3, "mm"),
     legend.position = "top", legend.justification = "left", legend.location = "plot", legend.margin = margin(0, 0, 2, 0),
     legend.key.size = unit(2.8, "mm"), strip.text = element_text(size = 7.5))
-save_fig(p4, "fig4_key_outcomes", 17, 12.5)
+save_fig(p4, "key_outcomes", 17, 12.5)
 print(dcast(d4, ref_order ~ scenario, value.var = "recall"))
 
 ## Figure 5: agreement between experts ---------------------------------------------------------
@@ -163,4 +163,4 @@ pb <- ggplot(dis, aes(pct, set, fill = k)) +
   theme_paper() + theme(panel.grid.major.y = element_blank(), legend.position = "top", legend.justification = "left", legend.location = "plot",
                         plot.margin = margin(8, 46, 2, 2))
 p5 <- pa / pb + plot_layout(heights = c(2.5, 1))
-save_fig(p5, "fig5_expert_agreement", 17, 11.5)
+save_fig(p5, "expert_agreement", 17, 11.5)

@@ -80,4 +80,4 @@ p <- p + geom_tile(data = O, aes(140.6, y, fill = k), width = 2.6, height = 2.6)
   txt(139, 32.6, g2("ten folds, three ways:<br>random (grouped by location)<br>whole MLRAs left out<br>ten regions left out<br><br>accuracy and log loss of the<br>recorded order; hybrid minus<br>direct, paired"), 6.2) +
   coord_fixed(xlim = c(0, 170), ylim = c(4, 113), expand = FALSE) + theme_void() +
   theme(plot.background = element_rect(fill = paper, colour = NA))
-save_fig(p, "fig1_study_design", 17, 10.9)
+save_fig(p, "study_design", 17, 10.9)

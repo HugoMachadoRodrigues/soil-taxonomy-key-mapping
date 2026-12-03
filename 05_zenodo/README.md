@@ -34,15 +34,16 @@ Data dictionary and sources: `02_data/README.md`. Step-by-step instructions for 
 |---|---|---|
 | Table 1, key ceiling | `03_code/A_key_ceiling/04_summarise.R`, `11_cluster_bootstrap.R` | `04_results/A_key_ceiling/summaries/summary_accuracy.csv`, `summary_cluster_bootstrap*.csv` |
 | Table 2, attribute ladder | same | `summary_cluster_bootstrap_gains.csv` |
-| Table 3, confusion matrix of scenario H | `03_code/A_key_ceiling/16_results_checks.R` | `summary_results_checks_H_confusion.csv`, `summary_results_checks_H_precision.csv` |
-| Table 4, ablation | `run_ablation_chunks.sh`, `15_ablation_summary.R` | `04_results/A_key_ceiling/ablation/`, `summaries/summary_ablation.csv` |
-| Table 5, direct against hybrid | `03_code/B_direct_vs_hybrid/02_test.R`, `03_summary.R`, `06_secondary_tests.R` | `04_results/B_direct_vs_hybrid/summary_v3.txt`, `secondary_tests.csv` |
-| Fig. 1, design of the study | `03_code/fig1_study_design.R` (no data read) | `01_manuscript/figures/fig1_study_design.*` |
-| Fig. 2, pedon map | `03_code/A_key_ceiling/13_figure2_map.R` | `01_manuscript/figures/fig2_pedon_map.*` |
-| Figs. 3 to 5 | `03_code/A_key_ceiling/12_figures.R` (after `21_expert_labels.R`) | `01_manuscript/figures/fig3_*`, `fig4_*`, `fig5_*`, `summaries/summary_recall_cluster_bootstrap.csv` |
-| Fig. 6 | `03_code/B_direct_vs_hybrid/04_figure6.R` | `01_manuscript/figures/fig6_*`, `04_results/B_direct_vs_hybrid/fig6_*.csv` |
+| Fig. 5, confusion matrix of scenario H | `03_code/A_key_ceiling/16_results_checks.R`, `22_detail_figures.R` | `summary_results_checks_H_confusion.csv`, `summary_results_checks_H_precision.csv` |
+| Fig. 8, ablation | `run_ablation_chunks.sh`, `15_ablation_summary.R`, `22_detail_figures.R` | `04_results/A_key_ceiling/ablation/`, `summaries/summary_ablation.csv` |
+| Table 3, direct against hybrid | `03_code/B_direct_vs_hybrid/02_test.R`, `03_summary.R`, `06_secondary_tests.R` | `04_results/B_direct_vs_hybrid/summary_v3.txt`, `secondary_tests.csv` |
+| Fig. 1, design of the study | `03_code/fig1_study_design.R` (no data read) | `01_manuscript/figures/study_design.*` |
+| Fig. 2, pedon map | `03_code/A_key_ceiling/13_figure2_map.R` | `01_manuscript/figures/pedon_map.*` |
+| Figs. 3, 4 and 10 | `03_code/A_key_ceiling/12_figures.R` (after `21_expert_labels.R`) | `01_manuscript/figures/attribute_ladder.*`, `key_outcomes.*`, `expert_agreement.*`, `summaries/summary_recall_cluster_bootstrap.csv` |
+| Figs. 6, 7 and 9 | `03_code/A_key_ceiling/22_detail_figures.R` | `01_manuscript/figures/missing_attributes.*`, `recall_ladder.*`, `regimes.*` |
+| Fig. 11 | `03_code/B_direct_vs_hybrid/04_figure6.R` | `01_manuscript/figures/direct_vs_hybrid.*`, `04_results/B_direct_vs_hybrid/fig6_*.csv` |
 | Look of the figures (inks, validated palette, export) | `03_code/fig_theme.R` | |
-| Diagnostic skill (Sect. 3.5) | `03_code/B_direct_vs_hybrid/05_diagnostic_skill.R` | `diagnostic_skill.csv` |
+| Fig. 12, diagnostic skill (Sect. 3.7) | `03_code/B_direct_vs_hybrid/05_diagnostic_skill.R`, `11_diagnostic_skill_figure.R` | `diagnostic_skill.csv`, `01_manuscript/figures/diagnostic_skill.*` |
 | Coordinate sensitivity | `12b_coordinate_flags.R`, `14_coordinate_sensitivity.R` | `02_data/derived/coordinate_flags.csv`, `summaries/summary_coordinate_sensitivity*.csv` |
 | Checks of Sect. 3.1 to 3.7 and 4.4 added after the pre-submission review (abstention, denominators, regimes, obsolete names, label isolation, Vertisol cracks, S as SOLUS holds it, the diagnostic lookup, 2 × 2 factorials) | `run_review_chunks.sh`, `run_label_isolation.sh`, `17_review_checks.R`, `17b_obsolete_names.R`, `19_vertisol_cracks.R`, `20_review_runs_summary.R` | `04_results/A_key_ceiling/review_runs/`, `summaries/review_*.csv` |
 | Exact probabilities and version 5.2 MLRA polygons in the direct-against-hybrid test (Sect. 3.7) | `03_code/B_direct_vs_hybrid/07_exact_chain.R` to `10_review_summary.R` | `04_results/B_direct_vs_hybrid/folds_exact/`, `folds_v52/`, `review_testB_*.csv` |
