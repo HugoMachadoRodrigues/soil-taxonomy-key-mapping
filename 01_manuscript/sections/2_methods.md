@@ -6,7 +6,7 @@ Citations are keys of `../references/references.bib`.
 
 We used the National Cooperative Soil Survey (NCSS) soil characterization database (KSSL) in its GeoPackage release of 13 January 2023 [kssl_database], linked by pedon identifier to a snapshot of the National Soil Information System (NASIS) morphology of 14 September 2021 [nasis_morph]. Both were frozen copies, because the online versions change. We kept every pedon in the conterminous United States that had coordinates, a link to a NASIS pedon and a recorded soil order: 26,726 pedons (Fig. 1).
 
-The reference class of each pedon is the classification of the sampled pedon recorded in the KSSL (order, suborder and great group), with its date. These classes were assigned by soil scientists over several decades and under several editions of Soil Taxonomy; they are the expert judgement against which the key is scored, not a truth independent of it. We return to their age in Sect. 2.7.
+The reference class of each pedon is the classification of the sampled pedon recorded in the KSSL (order, suborder and great group), with its date. These classes were assigned by soil scientists over several decades and under several editions of Soil Taxonomy; they are the expert judgement against which the key is scored, not a truth independent of it. We return to their age, and to how far two experts agree, in Sect. 2.7.
 
 ## 2.2 The key
 
@@ -110,9 +110,10 @@ The pedons are clustered in space, so binomial intervals are too narrow. Confide
 
 Differences are computed from unrounded accuracies, so they can differ by 0.1 point from the difference of the rounded values.
 
-We checked the conclusions in three ways:
+We checked the conclusions in four ways:
 - **Spatial clusters:** dropping the 2,207 pedons without a recorded MLRA, and using 2° grid blocks (253 clusters) instead of MLRAs.
 - **Coordinates:** dropping 1,203 pedons whose coordinates cannot be right. Of these, 1,190 share two points 15 m apart in Columbia, Missouri, although they carry many different MLRAs, and 13 fall in Canada or offshore.
+- **Agreement between experts:** the KSSL also holds the classification of a pedon as correlated and the classification by the Soil Survey Laboratory, for 15,181 and 8,341 pedons of the panel. For these pedons we measured how often each agrees with the classification as sampled at order level, and scored the key of scenario H against each, with the same MLRA bootstrap. For the pedons recorded as Mollisols that H keyed as Alfisols, we checked whether NASIS records a mollic epipedon.
 - **Age of the reference class:** scoring again on the pedons classified since 1990, 1999 and 2014, when the Andisol order, the second edition of Soil Taxonomy and the 12th edition of the Keys appeared. The key itself was not rerun.
 
 ## 2.8 Direct against hybrid prediction

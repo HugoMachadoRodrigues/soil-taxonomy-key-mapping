@@ -1,0 +1,17 @@
+quantity,n,est,lo,hi
+correlated: experts agree,15181,87,85.34,88.6
+correlated: key = as sampled,15181,59.65,56.43,62.59
+correlated: key = correlated,15181,63.43,60.12,66.55
+correlated: key = correlated minus key = as sampled,15181,3.77,2.72,4.73
+correlated: key = either,15181,66.6,63.37,69.62
+"correlated, experts disagree: key = as sampled",1974,24.37,21.31,28.01
+"correlated, experts disagree: key = correlated",1974,53.39,48.82,57.61
+"correlated, experts disagree: second classification dated later",1830,94.75,,
+laboratory: experts agree,8341,86.1,84.41,87.78
+laboratory: key = as sampled,8341,55.74,52.33,59.14
+laboratory: key = laboratory,8341,60.74,57.6,63.8
+laboratory: key = laboratory minus key = as sampled,8341,5,3.66,6.35
+laboratory: key = either,8341,63.66,60.42,66.73
+"laboratory, experts disagree: key = as sampled",1159,21.05,17.6,25.24
+"laboratory, experts disagree: key = laboratory",1159,57.03,52.27,61.28
+"laboratory, experts disagree: second classification dated later",974,91.38,,

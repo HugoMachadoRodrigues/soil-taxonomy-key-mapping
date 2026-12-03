@@ -160,6 +160,14 @@ Every ladder step and each of the contrasts above kept its sign and whether its 
 
 Every ablation loss changed by 0.6 points or less (Table 4). The loss from clay films became 0.2 points (−0.04 to 0.59), now including zero.
 
+*Agreement between experts.* Where a second expert classification exists, it agreed with the classification as sampled at order level for 87.0 % of pedons as correlated (85.3 to 88.6; 15,181 pedons) and 86.1 % as classified by the laboratory (84.4 to 87.8; 8,341 pedons). The key agreed more often with the second classification than with the reference:
+- with the correlated order, 63.4 % against 59.7 %, a difference of 3.8 points (2.7 to 4.7);
+- with the laboratory order, 60.7 % against 55.7 %, a difference of 5.0 points (3.7 to 6.4).
+
+Where the two experts disagreed, the key gave the second expert's order for 53.4 % of the 1,974 pedons (48.8 to 57.6) and the reference order for 24.4 % (21.3 to 28.0) against the correlated class, and 57.0 % against 21.1 % for the 1,159 pedons with a laboratory class. In 95 % and 91 % of these pedons with both dates, the second classification was the later one. The key agreed with at least one of the two experts for 66.6 % (63.4 to 69.6) and 63.7 % (60.4 to 66.7) of pedons.
+
+Of the 1,613 recorded Mollisols that H keyed as Alfisols, 767 have NASIS diagnostic features, and 681 of these (88.8 %) record a mollic epipedon, against 97.3 % of the recorded Mollisols keyed as Mollisols. The describer recorded a mollic epipedon that the key did not accept.
+
 *Age of the reference class.* These subsets leave out the 2,715 pedons without a classification date, and their results are point estimates.
 - **Numbers.** Pedons classified since 1990, 1999 and 2014 numbered 16,267, 10,782 and 2,025.
 - **Order level.** H reached 62.6, 61.3 and 64.1 % and Z12 62.1, 60.2 and 61.8 %, against 60.0 and 59.9 % on all pedons. Laboratory data alone fell from 35.9 to 27.3 % since 2014. S stayed between 8.8 and 12.1 %.

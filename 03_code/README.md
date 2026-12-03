@@ -37,6 +37,7 @@ Checked on 2026-12-01: 25 pedons of scenario Z12 rerun from this archive alone; 
 | `A_key_ceiling/18_blind_check_sample.R` | stratified sample of 48 pedons for keying by hand, without the answers | `blind_check/` (not in git) |
 | `A_key_ceiling/19_vertisol_cracks.R` | the Vertisol cracks criterion read as absent when nothing is recorded | `summaries/review_vertisol_item3*.csv` |
 | `A_key_ceiling/20_review_runs_summary.R` | paired contrasts of the review runs with the MLRA bootstrap, and the 2 × 2 factorials | `summaries/review_runs_*.csv` |
+| `A_key_ceiling/21_expert_labels.R` | agreement between the classification as sampled, as correlated and by the laboratory, the key scored against each, and the mollic check of the Mollisols keyed as Alfisols | `summaries/expert_labels*.csv`, `02_data/derived/kssl_reference_labels.csv.gz` |
 | `B_direct_vs_hybrid/07_exact_chain.R` | refits the hybrids and sums exactly over the 256 diagnostic states | `folds_exact/` |
 | `B_direct_vs_hybrid/08_mlra_overlay.R` | pedons on the MLRA version 5.2 polygons | `mlra_v52_overlay.csv` |
 | `B_direct_vs_hybrid/09_mlra52_test.R` | whole-MLRA test with folds from the version 5.2 polygons | `folds_v52/` |
