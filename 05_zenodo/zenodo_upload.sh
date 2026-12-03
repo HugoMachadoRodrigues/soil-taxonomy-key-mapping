@@ -82,7 +82,10 @@ case $cmd in
     curl -sf -H @$HF "$draft" > /tmp/zenodo_d_$$.json || { echo "reading the new draft failed"; exit 1; }
     cp $ST ${ST:r}_prev.json; mv /tmp/zenodo_d_$$.json $ST
     for fid in $(curl -sf -H @$HF "$API/deposit/depositions/$(j $ST id)/files" | python3 -c "import json,sys; print(' '.join(f['id'] for f in json.load(sys.stdin)))"); do
-      curl -sf -X DELETE -H @$HF "$API/deposit/depositions/$(j $ST id)/files/$fid" && echo "removed old file $fid"; done
+      curl -sf --retry 3 -X DELETE -H @$HF "$API/deposit/depositions/$(j $ST id)/files/$fid" && echo "removed old file $fid" || echo "could not remove old file $fid"; done
+    # a removal can fail silently on the first try (v1.3 kept the v1.2 zip): check that the draft is empty
+    left=$(curl -sf -H @$HF "$API/deposit/depositions/$(j $ST id)/files" | python3 -c "import json,sys; print(' '.join(f['filename'] for f in json.load(sys.stdin)))")
+    [[ -z $left ]] || { echo "old files still in the draft: $left (remove them before uploading)"; exit 1; }
     set_meta;;
   publish)
     curl -sf -X POST -H @$HF "$API/deposit/depositions/$(j $ST id)/actions/publish" > /tmp/zenodo_p_$$.json || { echo "publish failed"; exit 1; }
