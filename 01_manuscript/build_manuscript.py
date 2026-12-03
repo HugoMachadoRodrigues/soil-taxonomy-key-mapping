@@ -165,7 +165,7 @@ def table1():
            "between scenarios are given in sections 3.1 and 3.5.")
     return pipe_table(["Scenario", "Attributes the key may read", "Order (%)", "Balanced accuracy (%)",
                        "κ", "Suborder (%)", "Great group (%)"],
-                      body, [11, 29, 11, 11, 13, 12, 13], cap, 1, "LLRRRRR")
+                      body, [11, 23, 13, 11, 17, 12, 13], cap, 1, "LLRRRRR")
 
 
 T2_LABEL = {
@@ -205,7 +205,7 @@ def table2():
            "missing. Balanced accuracy, κ and intervals as in table 1.")
     return pipe_table(["Scenario", "Attributes added", "Order (%)", "Gain (points)",
                        "Balanced accuracy (%)", "κ"],
-                      body, [9, 41, 12, 12, 11, 13], cap, 2, "LLRRRR")
+                      body, [11, 35, 13, 13, 11, 17], cap, 2, "LLRRRR")
 
 
 T5_SCHEME = [("random", "Random folds"), ("whole MLRAs", "Whole MLRAs"), ("ten regions", "Ten regions"),
@@ -240,7 +240,7 @@ def table3():
            "instead of the recorded codes; exact probabilities only.")
     return pipe_table(["Model", "Accuracy (%)", "\u03ba", "Mean recall (%)", "Log loss",
                        "Accuracy difference (points)", "Log-loss difference"],
-                      body, [26, 10, 8, 9, 8, 19, 19], cap, 3, "LRRRRRR")
+                      body, [20, 13, 9, 11, 9, 19, 19], cap, 3, "LRRRRRR")
 
 
 # ------------------------------------------------------------- figures ----
