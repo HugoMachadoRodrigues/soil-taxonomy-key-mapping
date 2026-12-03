@@ -6,7 +6,7 @@ Code, derived data, results, figures and manuscript source of an article in prep
 
 | | |
 |---|---|
-| Code and results archive | Zenodo, version 1.1: [10.5281/zenodo.24792084](https://doi.org/10.5281/zenodo.24792084) (published 3 December 2026). Version 1.0, before the review corrections: [10.5281/zenodo.24771768](https://doi.org/10.5281/zenodo.24771768) |
+| Code and results archive | Zenodo, version 1.2: [10.5281/zenodo.24793218](https://doi.org/10.5281/zenodo.24793218) (published 3 December 2026). Earlier versions: 1.1, [10.5281/zenodo.24792084](https://doi.org/10.5281/zenodo.24792084); 1.0, before the review corrections, [10.5281/zenodo.24771768](https://doi.org/10.5281/zenodo.24771768) |
 | Source databases (KSSL 2023, NASIS 2021) | Zenodo, [10.5281/zenodo.24771355](https://doi.org/10.5281/zenodo.24771355) (published 3 December 2026) |
 | Classification software | [soilKey](https://github.com/HugoMachadoRodrigues/soilKey) 0.9.450, with the glossic fix of 0.9.465 (`03_code/package/`) |
 | Licences | code MIT ([LICENSE](LICENSE)); data, results, tables and figures CC BY 4.0 ([LICENSE-data.md](LICENSE-data.md)) |

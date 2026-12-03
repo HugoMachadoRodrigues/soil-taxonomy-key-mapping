@@ -2,7 +2,7 @@
 
 Archive of the article "Can a taxonomic key be mapped? What soil maps lack to run Soil Taxonomy across the conterminous United States" (submitted to SOIL). It holds the code, the exact soilKey source, the derived data and the results behind every table and figure.
 
-Version 1.1, 3 December 2026 (version 1.0 of 2 December 2026 had the earlier suborder and great-group denominators and Table 5 without the exact-probability rows).
+Version 1.2, 3 December 2026: adds the agreement between expert classifications (`21_expert_labels.R`). Version 1.1 corrected the suborder and great-group denominators and Table 5; version 1.0 of 2 December 2026 preceded the review corrections.
 
 ## What the study did
 

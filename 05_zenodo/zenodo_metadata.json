@@ -2,7 +2,7 @@
   "metadata": {
     "upload_type": "dataset",
     "title": "Can a taxonomic key be mapped? Code, derived data and results",
-    "version": "1.1",
+    "version": "1.2",
     "publication_date": "2026-12-03",
     "creators": [
       {
@@ -44,6 +44,6 @@
       }
     ],
     "language": "eng",
-    "notes": "Version 1.1 (3 December 2026) follows a pre-submission review: suborder and great-group accuracies are computed over pedons with a recorded class at that level; Table 5 adds the exact-probability and version 5.2 MLRA polygon runs; the review runs C1 to C3 and their summaries are included."
+    "notes": "Version 1.2 (3 December 2026) adds the agreement between expert classifications (as sampled, as correlated and by the laboratory) as a reference for the key, script 03_code/A_key_ceiling/21_expert_labels.R and its summaries, and the text changes of the final review. Version 1.1 corrected the suborder and great-group denominators and added the exact-probability and version 5.2 MLRA polygon runs to Table 5."
   }
 }
