@@ -296,23 +296,23 @@ The data are public. The KSSL characterization database was used in its GeoPacka
 
 # Author contributions
 
-[To be completed by the authors, using the CRediT roles.]
+HR conceived and designed the study, curated the data, wrote the software (including soilKey), carried out the analyses, made the figures and wrote the manuscript.
 
 # Competing interests
 
-One of the authors (HR) develops the R package soilKey used in this study. [The authors to confirm: the authors declare that they have no other competing interests.]
+The author develops the R package soilKey used in this study and declares no other competing interests.
 
 # Use of generative AI
 
-[To be completed by the authors: Copernicus asks authors to disclose the use of AI tools in preparing the manuscript, the code or the analysis, and to take full responsibility for the content.]
+The author used Claude (Anthropic), a large language model, to help write and check the analysis code, run the analyses, and draft and edit the text. The author directed the work, checked its results and takes full responsibility for the content of this article.
 
 # Acknowledgements
 
-[To be completed by the authors.]
+The author thanks the soil scientists of the USDA-NRCS National Cooperative Soil Survey, who described and sampled the pedons, and the staff of the Kellogg Soil Survey Laboratory, who analysed them and keep the characterization database public. The PRISM Group at Oregon State University provided the climate normals.
 
 # Financial support
 
-[To be completed by the authors.]
+This research received no external funding.
 
 # References
 
@@ -357,7 +357,7 @@ def main():
     yaml = "\n".join([
         "---",
         f"title: \"{title}\"",
-        "author: \"[Authors and affiliations to be added]\"",
+        "author: \"Hugo Rodrigues\"",
         "abstract: |",
         *("  " + l for l in cite(abstract).splitlines()),
         "lang: en-GB",
@@ -369,9 +369,9 @@ def main():
     # captions "Figure 1:" / "Table 1:" in its Caption style.
     front = "\n".join([
         '::: {custom-style="MS title"}', title, ":::", "",
-        '::: {custom-style="Authors"}', "[Authors to be added]", ":::", "",
-        '::: {custom-style="Affiliation"}', "[Affiliations to be added]", ":::", "",
-        '::: {custom-style="Correspondence"}', "Correspondence to: [name] ([e-mail])", ":::", "",
+        '::: {custom-style="Authors"}', "Hugo Rodrigues", ":::", "",
+        '::: {custom-style="Affiliation"}', "University of Florida, IFAS, Range Cattle Research and Education Center, Ona, FL 33865, USA", ":::", "",
+        '::: {custom-style="Correspondence"}', "Correspondence to: Hugo Rodrigues (rodrigues.h@ufl.edu)", ":::", "",
         "**Abstract.** " + cite(abstract), "", ""])
     word_md = front + re.sub(r"\*\*(Table|Figure) (\d)\.\*\* ", r"\1 \2: ", cite(body))
     tmp = ROOT / "manuscript_pandoc.docx"

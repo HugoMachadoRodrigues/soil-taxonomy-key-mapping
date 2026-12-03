@@ -1,6 +1,6 @@
 ---
 title: "Can a taxonomic key be mapped? What soil maps lack to run Soil Taxonomy across the conterminous United States"
-author: "[Authors and affiliations to be added]"
+author: "Hugo Rodrigues"
 abstract: |
   Soil class maps are usually made by learning classes from covariates. They are not derived by a taxonomic key, because national maps hold soil properties and keys also read morphology. We asked how far the Keys to Soil Taxonomy go on measured data, and how far they would go with only what a national property map holds. We keyed 26,726 pedons of the US soil characterization database with the R package soilKey, under nested scenarios of the attributes the key may read. Intervals come from a bootstrap of whole major land resource areas (MLRAs). With all laboratory and field data and soil climate regimes from PRISM, the key placed 60.0 % of pedons in their recorded order (95 % interval 56.8 to 63.2) and 23.5 % in their great group. Missing attributes were the largest single cause of error. With only 13 properties of the kind the SOLUS maps provide, taken as each pedon's own measurements, accuracy fell to 9.9 %. This is below the 27.6 % of the majority class: the key could not decide the recorded order in 82 % of pedons, nearly always for want of attributes that SOLUS does not map. Giving back the missing groups one at a time raised accuracy by 50 points. Removing them one at a time from the full set showed what costs most: Munsell colour, 15.5 points (16.0 with NH4OAc base saturation, which alone cost 1.2); horizon designations, 11.9; and structure, 9.9. Clay films cost 0.3 points once designations were present, and 16.5 without them. We also predicted the diagnostic features from 1 km covariates and applied an order rule. In ten folds of whole MLRAs this hybrid placed 52.4 % of pedons, against 55.5 % for a random forest that predicted the order directly (difference −3.1 points, −5.0 to −1.5); with exact instead of simulated probabilities the difference was −1.5 points (−3.3 to 0.2). The hybrid recalled more Andisols and had a similar balanced accuracy, but its log loss was worse under every validation, and it did not win under the rule fixed before the run. Property maps lack what a key reads first: morphology, the horizon sequence and base saturation.
 lang: en-GB
@@ -665,7 +665,7 @@ Finer covariates, property maps as inputs, joint prediction of several soil vari
 
 *Missing data.* A pedologist records what the classification at hand needs, so attributes are not missing at random. Part of what the error anatomy and scenario S attribute to missing data therefore reflects recording practice as well as the needs of the key. Laboratory methods also changed over the decades the KSSL spans.
 
-*The implementation.* soilKey is developed by one of the authors [@soilkey] and has not been validated independently on classified pedons beyond its own documentation and this work. Any error in its code counts as an error of the key. Its documentation reports development on 865 KSSL pedons and a check on 2,638, taken from the start of the database; their identifiers were not stored. Removing the first 2,638, 5,276 or 10,000 pedons of the panel in database order raised the accuracy of H to 60.5, 61.6 and 63.1 %, so the pedons the package was developed on do not inflate it.
+*The implementation.* soilKey is developed by the author [@soilkey] and has not been validated independently on classified pedons beyond its own documentation and this work. Any error in its code counts as an error of the key. Its documentation reports development on 865 KSSL pedons and a check on 2,638, taken from the start of the database; their identifiers were not stored. Removing the first 2,638, 5,276 or 10,000 pedons of the panel in database order raised the accuracy of H to 60.5, 61.6 and 63.1 %, so the pedons the package was developed on do not inflate it.
 - **Glossic correction.** One such error was found and corrected during this work. It changed great groups but no order.
 - **Attributes treated as absent.** The Vertisol test reads its criterion of cracks that open and close as absent when neither crack width nor slickensides is recorded, which is the case in 26,014 pedons. Read as undecided instead, it would change the order of 4 pedons in H, all to their recorded Vertisols, and would move up to 505 pedons of S from failed to undecided, so the share stopped by missing data in S is a lower bound. Other criteria may be handled the same way; we did not check them all.
 - **Attributes not read.** The loader does not read consistence or effervescence in B to H, so H does not hold every NASIS attribute.
@@ -718,23 +718,23 @@ The data are public. The KSSL characterization database was used in its GeoPacka
 
 # Author contributions
 
-[To be completed by the authors, using the CRediT roles.]
+HR conceived and designed the study, curated the data, wrote the software (including soilKey), carried out the analyses, made the figures and wrote the manuscript.
 
 # Competing interests
 
-One of the authors (HR) develops the R package soilKey used in this study. [The authors to confirm: the authors declare that they have no other competing interests.]
+The author develops the R package soilKey used in this study and declares no other competing interests.
 
 # Use of generative AI
 
-[To be completed by the authors: Copernicus asks authors to disclose the use of AI tools in preparing the manuscript, the code or the analysis, and to take full responsibility for the content.]
+The author used Claude (Anthropic), a large language model, to help write and check the analysis code, run the analyses, and draft and edit the text. The author directed the work, checked its results and takes full responsibility for the content of this article.
 
 # Acknowledgements
 
-[To be completed by the authors.]
+The author thanks the soil scientists of the USDA-NRCS National Cooperative Soil Survey, who described and sampled the pedons, and the staff of the Kellogg Soil Survey Laboratory, who analysed them and keep the characterization database public. The PRISM Group at Oregon State University provided the climate normals.
 
 # Financial support
 
-[To be completed by the authors.]
+This research received no external funding.
 
 # References
 
