@@ -45,3 +45,4 @@ __pycache__/
 # unofficial covariate stack values (not redistributed; see 05_zenodo/build_zenodo.py)
 04_results/B_direct_vs_hybrid/v2_unofficial_covariates/points_v2.rds
 04_results/B_direct_vs_hybrid/v2_unofficial_covariates/test_data_v2.rds
+01_manuscript/cover_letter.*

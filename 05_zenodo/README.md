@@ -1,8 +1,8 @@
 # Can a taxonomic key be mapped? Code, derived data and results
 
-Archive of the article "Can a taxonomic key be mapped? What soil maps lack to run Soil Taxonomy across the conterminous United States" (submitted to SOIL). It holds the code, the exact soilKey source, the derived data and the results behind every table and figure.
+Archive of the article "Can a taxonomic key be mapped? What soil maps lack to run Soil Taxonomy across the conterminous United States" (prepared for Environmental Research Communications). It holds the code, the exact soilKey source, the derived data and the results behind every table and figure.
 
-Version 1.4, 3 December 2026: moves the bar labels of Fig. 4 that the recall intervals covered; no result changed. Version 1.3: redesigned figures and tables (new figures of the study design and of the agreement between experts; figure scripts renumbered; no result changed). Version 1.2 added the agreement between expert classifications (`21_expert_labels.R`). Version 1.1 corrected the suborder and great-group denominators and Table 5; version 1.0 of 2 December 2026 preceded the review corrections.
+Version 1.5, 3 December 2026: six new figures of the detailed results (`03_code/A_key_ceiling/22_detail_figures.R`, `03_code/B_direct_vs_hybrid/11_diagnostic_skill_figure.R`), figure files named without numbers, the confusion and ablation tables replaced by figures, as in the version of the article prepared for Environmental Research Communications; no result changed. Version 1.4: moves the bar labels of Fig. 4 that the recall intervals covered; no result changed. Version 1.3: redesigned figures and tables (new figures of the study design and of the agreement between experts; figure scripts renumbered; no result changed). Version 1.2 added the agreement between expert classifications (`21_expert_labels.R`). Version 1.1 corrected the suborder and great-group denominators and Table 5; version 1.0 of 2 December 2026 preceded the review corrections.
 
 ## What the study did
 
@@ -13,12 +13,12 @@ Version 1.4, 3 December 2026: moves the bar labels of Fig. 4 that the recall int
 
 | Folder | Contents |
 |---|---|
-| `03_code/A_key_ceiling/` | building the pedon panel, keying the scenarios, summaries, bootstrap, ablation, figures 1 to 4 |
-| `03_code/B_direct_vs_hybrid/` | covariates, points, the 30 validation folds, summary, figure 5; `DESIGN.md` is the design fixed before the full run, with its two amendments |
+| `03_code/A_key_ceiling/` | building the pedon panel, keying the scenarios, summaries, bootstrap, ablation, figures 2 to 10 (figure 1 is drawn by `03_code/fig1_study_design.R`) |
+| `03_code/B_direct_vs_hybrid/` | covariates, points, the 30 validation folds, summary, figures 11 and 12; `DESIGN.md` is the design fixed before the full run, with its two amendments |
 | `03_code/package/` | `soilKey-0.9.450.tar.gz` (the version used), `soilKey-0.9.450-glossic.tar.gz` (the same with the glossic-horizon fix) and `glossic.patch` (the fix as a diff) |
 | `02_data/derived/` | flat tables of the pedons, soil climate regimes, point tables of test B, the official 1 km covariate stack |
 | `02_data/prism/` | PRISM 1991–2020 monthly normals used for the soil climate regimes |
-| `02_data/raw/official/MLRA_52_2022/` | MLRA v5.2 boundaries (USDA-NRCS, 2022), drawn in figures 1 and 5 |
+| `02_data/raw/official/MLRA_52_2022/` | MLRA v5.2 boundaries (USDA-NRCS, 2022), drawn in figures 2 and 11 |
 | `04_results/A_key_ceiling/` | per-pedon results of every scenario, key traces, diagnoses, summaries, ablation, glossic rerun, robustness rerun |
 | `04_results/B_direct_vs_hybrid/` | folds, predictions, summaries and logs of the primary run (v3); `v1_with_coordinate_stacks` and `v2_unofficial_covariates` are the earlier runs kept as sensitivity analyses |
 | `04_results/extra_tables/` | further tables, not part of the article |
