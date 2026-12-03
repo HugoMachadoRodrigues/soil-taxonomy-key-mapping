@@ -1,0 +1,42 @@
+{
+  "metadata": {
+    "upload_type": "dataset",
+    "title": "Can a taxonomic key be mapped? Code, derived data and results",
+    "version": "1.0",
+    "publication_date": "2026-12-02",
+    "creators": [
+      {
+        "name": "Rodrigues, Hugo",
+        "orcid": "0000-0002-8070-8126"
+      }
+    ],
+    "description": "<p>Code, the exact soilKey source (0.9.450, with the glossic-horizon fix), derived data and results behind every table and figure of the article “Can a taxonomic key be mapped? What soil maps lack to run Soil Taxonomy across the conterminous United States”.</p><p>26,726 pedons of the USDA-NRCS soil characterization database (KSSL), linked to their NASIS field descriptions, were keyed with soilKey under 27 nested scenarios of what the Keys to Soil Taxonomy may read, from laboratory data alone to all recorded attributes, and from the properties the SOLUS maps hold to everything the key reads. A second test compared a random forest predicting the soil order directly with a hybrid that predicts diagnostic features from 1 km covariates and applies an order rule, under random, whole-MLRA and regional cross-validation (12,660 pedons, 247 MLRAs).</p><p>Code under the MIT licence; derived data, results, tables and figures under CC BY 4.0. The source databases (KSSL GeoPackage of 13 January 2023, NASIS morphological snapshot of 14 September 2021) are public and are not included because of their size; README.md explains how to obtain them and rerun the key.</p>",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "keywords": [
+      "Soil Taxonomy",
+      "soil classification",
+      "digital soil mapping",
+      "pedometrics",
+      "KSSL",
+      "NASIS",
+      "SOLUS",
+      "soilKey",
+      "spatial cross-validation"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "10.32614/cran.package.soilkey",
+        "relation": "requires",
+        "resource_type": "software"
+      },
+      {
+        "identifier": "10.5281/zenodo.24771355",
+        "relation": "isDerivedFrom",
+        "scheme": "doi",
+        "resource_type": "dataset"
+      }
+    ],
+    "language": "eng"
+  }
+}

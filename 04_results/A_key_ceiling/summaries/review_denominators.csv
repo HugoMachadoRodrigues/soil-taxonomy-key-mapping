@@ -1,0 +1,6 @@
+scenario,ref_suborder_n,pred_suborder_missing,suborder_acc_published,suborder_acc_missing_wrong,ref_gg_n,pred_gg_missing,gg_acc_published,gg_acc_missing_wrong,ref_gg_not_in_13th
+A,26581,1915,17.5,16.3,26570,1915,10,9.3,4264
+B,26581,1896,24.8,23,26570,1897,16.4,15.2,4264
+H,26581,0,35.8,35.8,26570,0,23.7,23.7,4264
+S,26581,0,5.2,5.2,26570,0,2.4,2.4,4264
+Z12,26581,0,35.8,35.8,26570,0,22.9,22.9,4264

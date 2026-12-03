@@ -1,0 +1,37 @@
+dropped for coordinates: 821 
+n 12660 MLRAs 247  ceiling acc 0.8181675 
+median within-MLRA sd (km) 95.33783 
+mlra 1 n 1201 470 s acc d 0.526 c 0.458 i 0.461
+mlra 2 n 1011 404 s acc d 0.458 c 0.451 i 0.453
+mlra 3 n 1412 513 s acc d 0.551 c 0.525 i 0.523
+mlra 4 n 2080 485 s acc d 0.514 c 0.496 i 0.479
+mlra 5 n 1126 581 s acc d 0.560 c 0.552 i 0.539
+mlra 6 n 1134 409 s acc d 0.556 c 0.546 i 0.532
+mlra 7 n 851 408 s acc d 0.596 c 0.600 i 0.593
+mlra 8 n 1000 374 s acc d 0.673 c 0.663 i 0.655
+mlra 9 n 1793 473 s acc d 0.530 c 0.463 i 0.463
+mlra 10 n 1052 532 s acc d 0.635 c 0.586 i 0.574
+cluster 1 n 1738 553 s acc d 0.731 c 0.680 i 0.694
+cluster 2 n 1049 523 s acc d 0.562 c 0.536 i 0.535
+cluster 3 n 1131 525 s acc d 0.279 c 0.272 i 0.254
+cluster 4 n 1108 798 s acc d 0.371 c 0.319 i 0.293
+cluster 5 n 1506 969 s acc d 0.331 c 0.362 i 0.374
+cluster 6 n 1054 860 s acc d 0.731 c 0.684 i 0.635
+cluster 7 n 1875 798 s acc d 0.440 c 0.439 i 0.441
+cluster 8 n 769 564 s acc d 0.316 c 0.360 i 0.367
+cluster 9 n 1268 188 s acc d 0.407 c 0.243 i 0.225
+cluster 10 n 1162 287 s acc d 0.353 c 0.343 i 0.334
+dropped for coordinates: 821 
+n 12660 MLRAs 247  ceiling acc 0.8181675 
+median within-MLRA sd (km) 95.33783 
+random 1 n 1266 269 s acc d 0.670 c 0.610 i 0.606
+random 2 n 1273 359 s acc d 0.694 c 0.641 i 0.637
+random 3 n 1252 244 s acc d 0.681 c 0.632 i 0.625
+random 4 n 1289 164 s acc d 0.705 c 0.628 i 0.627
+random 5 n 1286 178 s acc d 0.679 c 0.613 i 0.609
+random 6 n 1261 181 s acc d 0.686 c 0.647 i 0.645
+random 7 n 1237 73 s acc d 0.692 c 0.619 i 0.620
+random 8 n 1290 65 s acc d 0.698 c 0.626 i 0.635
+random 9 n 1263 97 s acc d 0.681 c 0.611 i 0.608
+random 10 n 1243 95 s acc d 0.668 c 0.634 i 0.628
+DONE

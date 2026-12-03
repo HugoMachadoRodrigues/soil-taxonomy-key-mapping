@@ -1,0 +1,25 @@
+test,scheme,contrast,metric,est,lo,hi
+secondary metric,random,chain - direct,kappa,-0.073,-0.09,-0.057
+secondary metric,random,chain - direct,"balanced accuracy, points",-5.684,-8.109,-3.443
+secondary metric,random,indep - direct,kappa,-0.076,-0.092,-0.06
+secondary metric,random,indep - direct,"balanced accuracy, points",-5.826,-8.317,-3.389
+secondary metric,mlra,chain - direct,kappa,-0.038,-0.062,-0.018
+secondary metric,mlra,chain - direct,"balanced accuracy, points",-1.123,-3.336,0.855
+secondary metric,mlra,indep - direct,kappa,-0.038,-0.061,-0.018
+secondary metric,mlra,indep - direct,"balanced accuracy, points",-0.617,-2.735,1.292
+secondary metric,cluster,chain - direct,kappa,-0.026,-0.07,0.018
+secondary metric,cluster,chain - direct,"balanced accuracy, points",2.054,-1.372,6.741
+secondary metric,cluster,indep - direct,kappa,-0.032,-0.076,0.018
+secondary metric,cluster,indep - direct,"balanced accuracy, points",1.633,-1.42,6.16
+extrapolation,mlra minus random,chain - direct,"accuracy, points (> 0: gap narrows)",2.891,0.934,4.753
+extrapolation,mlra minus random,chain - direct,log loss (< 0: gap narrows),-0.062,-0.102,-0.023
+extrapolation,cluster minus random,chain - direct,"accuracy, points (> 0: gap narrows)",3.088,0.134,5.801
+extrapolation,cluster minus random,chain - direct,log loss (< 0: gap narrows),0.012,-0.049,0.087
+extrapolation,cluster minus mlra,chain - direct,"accuracy, points (> 0: gap narrows)",0.197,-2.321,2.754
+extrapolation,cluster minus mlra,chain - direct,log loss (< 0: gap narrows),0.074,0.014,0.142
+extrapolation,mlra minus random,indep - direct,"accuracy, points (> 0: gap narrows)",3.16,1.21,5.056
+extrapolation,mlra minus random,indep - direct,log loss (< 0: gap narrows),-0.063,-0.101,-0.026
+extrapolation,cluster minus random,indep - direct,"accuracy, points (> 0: gap narrows)",2.741,-0.181,5.458
+extrapolation,cluster minus random,indep - direct,log loss (< 0: gap narrows),0.014,-0.048,0.089
+extrapolation,cluster minus mlra,indep - direct,"accuracy, points (> 0: gap narrows)",-0.419,-3.074,2.245
+extrapolation,cluster minus mlra,indep - direct,log loss (< 0: gap narrows),0.077,0.021,0.141

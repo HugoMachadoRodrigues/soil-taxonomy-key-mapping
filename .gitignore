@@ -1,0 +1,47 @@
+# --- large data: archived on Zenodo, not in git -----------------------------
+# source databases (10.5281/zenodo.24771355) and official covariate layers
+02_data/raw/
+# the pedons as soilKey PedonRecord objects (2.9 GB; rebuilt by 01_build_panel.R)
+02_data/panels/
+# PRISM normals and the 1 km covariate stack (in the Zenodo archive, 10.5281/zenodo.24771768)
+02_data/prism/
+02_data/derived/covariates_official_1km.tif
+# Zenodo packages and drafts
+05_zenodo/*.zip
+05_zenodo/*.zip.sha256
+05_zenodo/raw_data_record/*.gz
+05_zenodo/.zenodo_*.json
+
+# --- intermediate run folders (merged results are kept) ----------------------
+04_results/A_key_ceiling/ablation/chunks/
+04_results/A_key_ceiling/review_runs/chunks/
+04_results/A_key_ceiling/review_runs/S_c03/
+04_results/A_key_ceiling/review_runs/label_isolation/c0*/
+**/kssl_climate_regimes.csv
+!02_data/derived/kssl_climate_regimes.csv
+*.log
+!04_results/**/run_*.log
+
+# --- working material that is not part of the article -----------------------
+# internal pre-submission review, literature PDFs, blind check in progress
+01_manuscript/review/
+01_manuscript/references/*.pdf
+04_results/A_key_ceiling/blind_check/
+STATUS.md
+CHECKSUMS.sha256
+# generated documents (rebuilt by 01_manuscript/build_manuscript.py)
+01_manuscript/manuscript.docx
+01_manuscript/manuscript.pdf
+
+# --- system and editor files --------------------------------------------------
+.DS_Store
+.Rhistory
+.RData
+.Rproj.user/
+__pycache__/
+*.tmp
+~$*
+
+# unofficial covariate stack values (not redistributed; see 05_zenodo/build_zenodo.py)
+04_results/B_direct_vs_hybrid/v2_unofficial_covariates/points_v2.rds
+04_results/B_direct_vs_hybrid/v2_unofficial_covariates/test_data_v2.rds

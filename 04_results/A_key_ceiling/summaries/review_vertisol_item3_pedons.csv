@@ -1,0 +1,5 @@
+pedon_key,item1,item2,item3,passed,item3_unrecorded,passed_fixed,passed_fixed_tiebreak,ref_order,pred_order
+25375,TRUE,TRUE,FALSE,FALSE,TRUE,,TRUE,Vertisols,Aridisols
+53318,TRUE,TRUE,FALSE,FALSE,TRUE,,TRUE,Vertisols,Mollisols
+53375,TRUE,TRUE,FALSE,FALSE,TRUE,,TRUE,Vertisols,Alfisols
+72892,,TRUE,FALSE,FALSE,TRUE,,TRUE,Vertisols,Inceptisols

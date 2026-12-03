@@ -1,0 +1,10 @@
+scheme,model,order_acc,kappa,mean_recall,log_loss,acc_diff,acc_lo,acc_hi,ll_diff,ll_lo,ll_hi
+whole MLRAs,direct,55.5,0.442,39.5,1.222,,,,,,
+whole MLRAs,"hybrid, classifier chain",52.4,0.404,38.4,1.416,-3.10,-4.99,-1.46,0.194,0.140,0.256
+whole MLRAs,"hybrid, independent",52.3,0.404,38.9,1.439,-3.14,-4.97,-1.45,0.216,0.167,0.277
+ten regions,direct,46.4,0.313,27.6,1.464,,,,,,
+ten regions,"hybrid, classifier chain",43.5,0.286,29.7,1.732,-2.90,-6.80,0.31,0.268,0.185,0.355
+ten regions,"hybrid, independent",42.9,0.281,29.2,1.758,-3.56,-7.48,-0.17,0.293,0.222,0.377
+random,direct,68.6,0.611,59,0.892,,,,,,
+random,"hybrid, classifier chain",62.6,0.538,53.3,1.148,-5.99,-7.45,-4.70,0.256,0.211,0.314
+random,"hybrid, independent",62.3,0.534,53.2,1.171,-6.30,-7.76,-4.99,0.279,0.233,0.337

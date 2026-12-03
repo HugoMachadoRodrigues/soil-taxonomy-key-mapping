@@ -1,0 +1,20 @@
+contrast,est,lo,hi
+order: B - A,20.89,17.86,24.24
+order: C - B,-0.24,-0.35,-0.12
+order: D - C,0.27,0.09,0.5
+order: E - C,4.5,2.97,6.43
+order: F - E,0.27,0.09,0.5
+order: T - S,-0.03,-0.11,0.03
+order: U - S,21.36,16.43,26.55
+suborder: H - F,-7.69,-9.83,-5.81
+great group: H - F,-5.89,-7.58,-4.4
+suborder: H - C,12.76,9.16,16.03
+great group: H - C,8.36,5.8,10.71
+recall aridisols: H - F,-5.59,-9.63,-2.78
+recall aridisols: H - G,40.52,29.79,52.38
+order: F - C,4.77,3.2,6.7
+suborder: F - C,20.45,17.47,23.4
+great group: F - C,14.26,12.3,16.32
+order: (X - W) - (W - V),0.56,-6.8,8.48
+order accuracy: U,31.27,26.62,35.94
+order accuracy: T,9.88,8.11,11.94

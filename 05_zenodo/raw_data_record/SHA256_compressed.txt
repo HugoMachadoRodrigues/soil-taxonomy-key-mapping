@@ -1,0 +1,2 @@
+1325f82ae71d66d1a58ec8d05c26fee8f39ff2373d459e9a96e22bf1898b5d5d  NASIS_Morphological_09142021.sqlite.gz
+31f7a35fb2146d4066da2b037cf75a2cf50332897d9ef26786781ce1d03b228c  ncss_labdata.gpkg.gz

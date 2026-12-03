@@ -1,0 +1,8 @@
+group,removed,acc_without,loss_pts,lo,hi,pedons_changed,z12,acc_without_clean,loss_pts_clean,lo_clean,hi_clean,pedons_changed_clean,z12_clean,ladder_gain
+bscol,NH4OAc base saturation and Munsell colour (with their estimates),43.92,15.97,13.2,19.17,6311,59.89,42.64,16.56,13.74,19.59,6190,59.2,0.6
+struct,"structure (type, grade, size)",49.96,9.93,8.44,11.6,5823,59.89,49.09,10.11,8.54,11.79,5637,59.2,16.16
+films,clay films,59.58,0.31,0.02,0.65,469,59.89,58.97,0.24,-0.04,0.59,442,59.2,16.72
+na,exchangeable Na and ESP,58.83,1.06,0.1,2.33,1012,59.89,58.12,1.08,0.11,2.5,954,59.2,
+desg,lab horizon designations,47.94,11.94,9.75,14.23,7306,59.89,47.36,11.84,9.51,14.22,7051,59.2,
+zlab,"slickensides, COLE, oxalate Al/Fe/Si, bases and CEC at pH 8.2",57.42,2.47,1.46,3.76,1453,59.89,56.65,2.55,1.51,3.99,1392,59.2,2.25
+dryest,dry colour estimated from moist (Z8-Z10),57.51,2.38,1.51,3.33,1016,59.89,56.73,2.47,1.58,3.5,959,59.2,2.37

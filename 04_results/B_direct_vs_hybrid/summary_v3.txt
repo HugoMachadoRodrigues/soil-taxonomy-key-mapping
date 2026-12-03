@@ -1,0 +1,52 @@
+n 12660 ; majority 30.4 ; ceiling (rule on recorded diagnostics) 81.8 
+
+== random 
+    model   acc kappa   bal logloss
+   <char> <num> <num> <num>   <num>
+1: direct  68.6 0.611  59.0   0.892
+2:  chain  62.6 0.538  53.3   1.148
+3:  indep  62.3 0.534  53.2   1.171
+chain - direct: acc -5.99 pts [-7.45, -4.70]; logloss +0.256 [+0.211, +0.314]; units better in acc 42 of 247
+indep - direct: acc -6.30 pts [-7.76, -4.99]; logloss +0.279 [+0.233, +0.337]; units better in acc 36 of 247
+       Alfisols Andisols Aridisols Entisols Histosols Inceptisols Mollisols
+direct       69       67        84       26        26          55        83
+chain        60       62        82       25        23          49        80
+indep        59       62        82       29        21          45        80
+       Spodosols Ultisols Vertisols
+direct        73       77        32
+chain         73       59        20
+indep         72       61        21
+
+== mlra 
+    model   acc kappa   bal logloss
+   <char> <num> <num> <num>   <num>
+1: direct  55.5 0.442  39.5   1.222
+2:  chain  52.4 0.404  38.4   1.416
+3:  indep  52.3 0.404  38.9   1.439
+chain - direct: acc -3.10 pts [-4.99, -1.46]; logloss +0.194 [+0.140, +0.256]; units better in acc 47 of 247
+indep - direct: acc -3.14 pts [-4.97, -1.45]; logloss +0.216 [+0.167, +0.277]; units better in acc 59 of 247
+       Alfisols Andisols Aridisols Entisols Histosols Inceptisols Mollisols
+direct       62       12        79        9         2          40        75
+chain        53       26        80       12         5          34        76
+indep        53       29        80       17         5          28        77
+       Spodosols Ultisols Vertisols
+direct        55       48        13
+chain         54       38         6
+indep         54       41         6
+
+== cluster 
+    model   acc kappa   bal logloss
+   <char> <num> <num> <num>   <num>
+1: direct  46.4 0.313  27.6   1.464
+2:  chain  43.5 0.286  29.7   1.732
+3:  indep  42.9 0.281  29.2   1.758
+chain - direct: acc -2.90 pts [-6.80, +0.31]; logloss +0.268 [+0.185, +0.355]; units better in acc 5 of 10
+indep - direct: acc -3.56 pts [-7.48, -0.17]; logloss +0.293 [+0.222, +0.377]; units better in acc 3 of 10
+       Alfisols Andisols Aridisols Entisols Histosols Inceptisols Mollisols
+direct       44        4        77        1         0          34        80
+chain        36       12        79        3         5          16        78
+indep        36       10        79        6         5          10        77
+       Spodosols Ultisols Vertisols
+direct        10       25         0
+chain         39       26         3
+indep         40       26         2

@@ -1,0 +1,187 @@
+
+No-information rate (majority order): 27.6 %
+
+    scenario                                    label     n order_acc  order_ci
+      <char>                                   <char> <int>     <num>    <char>
+ 1:        A                                 lab only 26726      35.9 35.3–36.5
+ 2:        B                       + NASIS morphology 26726      56.8 56.2–57.4
+ 3:        C                  + designation inference 26726      56.5 55.9–57.1
+ 4:        D                C + recorded STR (oracle) 26726      56.8 56.2–57.4
+ 5:        E                C + recorded SMR (oracle) 26726      61.0 60.5–61.6
+ 6:        F               C + both recorded (oracle) 26726      61.3 60.7–61.9
+ 7:        G         C + PRISM climate (Thornthwaite) 26726      58.5 57.9–59.1
+ 8:        H           C + PRISM climate (Hargreaves) 26726      60.0 59.4–60.6
+ 9:        S               SOLUS properties + climate 26726       9.9  9.6–10.3
+10:        T                  S at SOLUS depth slices 26726       9.9  9.5–10.2
+11:        U                     S + lab designations 26726      31.3 30.7–31.8
+12:        V             S + base saturation + colour 26726      10.5 10.2–10.9
+13:        W              V + structure + consistence 26726      26.7 26.1–27.2
+14:        X                           W + clay films 26726      43.4 42.8–44.0
+15:        Y       X + exchangeable Na + designations 26726      54.0 53.4–54.6
+16:        Z     Y + slickensides, oxalate, BS by sum 26726      56.3 55.7–56.9
+17:      Z10              Z9 + dry hue taken as moist 26726      59.4 58.8–59.9
+18:      Z11          Z10 + NASIS field texture class 26726      59.8 59.2–60.4
+19:      Z12          Z11 + NASIS field clay estimate 26726      59.9 59.3–60.5
+20:       Z2 Z + phosphate retention + volcanic glass 26726      56.5 55.9–57.1
+21:       Z3   Z2 + pH NaF + field-moist bulk density 26726      56.6 56.0–57.2
+22:       Z4                  Z3 + 0.02-2 mm fraction 26726      56.6 56.0–57.2
+23:       Z5            Z4 + NASIS rupture resistance 26726      56.7 56.1–57.3
+24:       Z6  Z5 + NASIS effervescence + estimated OC 26726      56.8 56.2–57.4
+25:       Z7            Z6 + BS by sum as lower bound 26726      57.0 56.4–57.6
+26:       Z8      Z7 + dry value estimated from moist 26726      59.4 58.8–59.9
+27:       Z9     Z8 + dry chroma estimated from moist 26726      59.4 58.8–59.9
+    scenario                                    label     n order_acc  order_ci
+      <char>                                   <char> <int>     <num>    <char>
+    order_balacc order_kappa suborder_acc gg_acc
+           <num>       <num>        <num>  <num>
+ 1:         26.4       0.240         16.2    9.2
+ 2:         45.5       0.476         22.9   15.1
+ 3:         45.3       0.472         22.9   15.2
+ 4:         45.8       0.475         24.4   16.2
+ 5:         51.8       0.531         41.7   28.2
+ 6:         52.3       0.534         43.3   29.4
+ 7:         48.4       0.498         34.4   22.8
+ 8:         51.6       0.520         35.6   23.5
+ 9:         13.7       0.002          5.2    2.4
+10:         13.6       0.002          5.1    2.3
+11:         23.5       0.181         19.8   12.6
+12:         14.2       0.010          5.7    2.5
+13:         20.7       0.151         11.2    4.6
+14:         28.0       0.322         23.2   14.7
+15:         39.2       0.445         31.9   20.4
+16:         45.5       0.476         33.5   21.3
+17:         49.6       0.512         35.2   22.4
+18:         50.1       0.517         35.5   22.7
+19:         50.1       0.518         35.6   22.7
+20:         47.4       0.479         33.6   21.4
+21:         47.9       0.481         33.6   21.4
+22:         48.2       0.481         33.6   21.4
+23:         48.2       0.482         33.6   21.4
+24:         48.3       0.483         33.7   21.4
+25:         48.3       0.485         33.7   21.5
+26:         49.6       0.512         35.1   22.4
+27:         49.6       0.512         35.2   22.4
+    order_balacc order_kappa suborder_acc gg_acc
+           <num>       <num>        <num>  <num>
+
+Error anatomy (counts):
+Key: <err_class>
+                             err_class     A     B     C     D     E     F
+                                <char> <int> <int> <int> <int> <int> <int>
+1:                             correct  9590 15173 15110 15181 16314 16385
+2:                               other     0     0     0     0     0     0
+3:       preempted by an earlier order  1116  2086  2164  2174  2164  2174
+4:      true order failed its criteria  2389  2949  2950  3002  2950  3002
+5: true order undecided (missing data) 13631  6518  6502  6369  5298  5165
+       G     H     S     T     U     V     W     X     Y     Z   Z10   Z11
+   <int> <int> <int> <int> <int> <int> <int> <int> <int> <int> <int> <int>
+1: 15633 16038  2650  2641  8358  2811  7129 11598 14445 15047 15864 15982
+2:     0     0     0     1     0     0     0     0     0     0     0     0
+3:  2219  2682   360   347   909   363  1679  2021  2277  2525  2797  2821
+4:  3570  2882  1771  1564  1765  3156  3350  3408  3303  2871  3070  3068
+5:  5304  5124 21945 22173 15694 20396 14568  9699  6701  6283  4995  4855
+     Z12    Z2    Z3    Z4    Z5    Z6    Z7    Z8    Z9
+   <int> <int> <int> <int> <int> <int> <int> <int> <int>
+1: 16005 15103 15123 15132 15166 15174 15228 15862 15864
+2:     0     0     0     0     0     0     0     0     0
+3:  2828  2588  2600  2609  2625  2630  2633  2799  2797
+4:  3073  2956  2954  2957  2976  2988  3013  3072  3070
+5:  4820  6079  6049  6028  5959  5934  5852  4993  4995
+
+Top pre-empting orders:
+     scenario                 err_type     N
+       <char>                   <char> <int>
+  1:        A    preempted_by_Ultisols   420
+  2:        A    preempted_by_Alfisols   368
+  3:        A preempted_by_Inceptisols   230
+  4:        A     preempted_by_Oxisols    76
+  5:        B preempted_by_Inceptisols   487
+ ---                                        
+104:       Z8    preempted_by_Alfisols   379
+105:       Z9   preempted_by_Aridisols   766
+106:       Z9    preempted_by_Ultisols   454
+107:       Z9   preempted_by_Mollisols   453
+108:       Z9    preempted_by_Alfisols   379
+
+Most frequent missing attributes blocking the true order:
+     scenario                 attr     N
+       <char>               <char> <int>
+  1:        A  munsell_value_moist 11055
+  2:        A munsell_chroma_moist 11055
+  3:        A       structure_type  9965
+  4:        A    munsell_value_dry  9569
+  5:        A   rupture_resistance  8745
+ ---                                    
+158:       Z9            caco3_pct  2456
+159:       Z9               oc_pct  2133
+160:       Z9 munsell_chroma_moist  1417
+161:       Z9  munsell_value_moist  1390
+162:       Z9   rupture_resistance  1076
+
+Recall per reference order (%):
+      ref_order     n     A     B     C     D     E     F     G     H     S
+         <char> <int> <num> <num> <num> <num> <num> <num> <num> <num> <num>
+ 1:   mollisols  7368     0    46    46    46    46    46    46    46     0
+ 2:    alfisols  6421    81    82    82    82    82    82    82    79     0
+ 3: inceptisols  3246    14    64    62    63    62    63    63    62     8
+ 4:    ultisols  3007    57    58    58    58    58    58    58    58     0
+ 5:    entisols  2498    83    70    69    69    69    69    69    69    89
+ 6:   aridisols  1683     0     0     0     0    72    72    25    66     0
+ 7:   spodosols  1197     0    23    23    28    23    28    32    32     0
+ 8:   vertisols   507     0    49    49    49    49    49    49    49     0
+ 9:    andisols   476     0    41    41    41    41    41    41    41     0
+10:   histosols   320    56    68    68    68    68    68    68    68    54
+11:    gelisols     3     0     0     0     0     0     0     0     0     0
+        T     U     V     W     X     Y     Z   Z10   Z11   Z12    Z2    Z3
+    <num> <num> <num> <num> <num> <num> <num> <num> <num> <num> <num> <num>
+ 1:     0     0     0    41    40    38    37    48    48    48    37    37
+ 2:     0    84     0     0    62    80    78    77    77    77    78    78
+ 3:     7     7     8    77    71    61    60    57    60    60    59    59
+ 4:     0     0     5     5    33    42    58    58    58    58    58    58
+ 5:    89    85    89    50    49    69    69    68    68    68    69    69
+ 6:     0    26     0     0     0    66    66    66    68    68    66    66
+ 7:     0     0     0     0     0    19    26    35    35    35    27    27
+ 8:     0     0     0     0     0     0    49    49    50    50    49    49
+ 9:     0     0     0     0     0     0     0    30    30    30    22    28
+10:    53    56    54    54    54    56    56    57    57    57    57    57
+11:     0     0     0     0     0     0     0     0     0     0     0     0
+       Z4    Z5    Z6    Z7    Z8    Z9
+    <num> <num> <num> <num> <num> <num>
+ 1:    37    38    38    39    48    48
+ 2:    78    78    78    78    77    77
+ 3:    59    58    58    58    57    57
+ 4:    58    58    58    58    58    58
+ 5:    69    69    69    69    68    68
+ 6:    66    66    66    66    66    66
+ 7:    27    27    27    27    35    35
+ 8:    49    49    49    49    49    49
+ 9:    30    30    30    30    30    30
+10:    57    57    57    57    57    57
+11:     0     0     0     0     0     0
+
+SMR climate vs record (aquic excluded): Thornthwaite 74 % | Hargreaves 80.6 % of  18441 
+    record hargreaves     N
+    <char>     <char> <int>
+ 1:   udic       udic  9015
+ 2:  ustic      ustic  2698
+ 3: aridic     aridic  1994
+ 4:  xeric      xeric  1164
+ 5:   udic      ustic   896
+ 6:  ustic     aridic   691
+ 7:  xeric     aridic   553
+ 8:  xeric      ustic   476
+ 9:  xeric       udic   472
+10: aridic      ustic   253
+    record climate     N
+    <char>  <char> <int>
+ 1:   udic    udic  9867
+ 2:  ustic   ustic  2061
+ 3:  ustic    udic  1362
+ 4: aridic   ustic  1316
+ 5:  xeric    udic  1254
+ 6:  xeric   xeric   872
+ 7: aridic  aridic   855
+ 8:  xeric   ustic   483
+ 9:   udic perudic   171
+10: aridic   xeric    73
+STR climate vs record:  75.6 % of  20874 

@@ -1,0 +1,16 @@
+# 5 Conclusions
+
+We ran the Keys to Soil Taxonomy, through soilKey, on 26,726 KSSL pedons of the conterminous United States under nested scenarios of what the key may read. Three conclusions follow.
+
+1. **On measured data the key is limited by missing attributes.** With all laboratory and NASIS data and soil climate regimes from PRISM, it placed 60.0 % of pedons in their recorded order and 23.5 % in their great group. The attribute most often missing was base saturation. The groups whose removal cost most were:
+   - base saturation with Munsell colour, 16.0 points;
+   - the horizon designations, 11.9;
+   - structure, 9.9.
+
+   Clay films cost 0.3 points once the designations were present.
+
+2. **A national property map, even one without prediction error, does not let the key run.** With only what SOLUS maps, accuracy was 9.9 %, below the 27.6 % of the majority class. For 82 % of pedons the true order could not be decided, and 99.6 % of those lacked an attribute that SOLUS does not map at all. For a key to run, maps would need to hold base saturation, colour, structure and some record of the horizon sequence. Climate can supply the regimes at order level at a small cost (1.3 points), but less well below it.
+
+3. **Predicting the diagnostics and applying a rule did not beat predicting the order directly.** With whole MLRAs left out, the hybrid placed 52.4 % of pedons against 55.5 % for the direct model (−3.1 points, −5.0 to −1.5), and it did not win under any validation. The gap narrowed from random to whole-MLRA validation but not further. The most frequent diagnostics were predicted with little skill from 1 km covariates. This was one simplified rule, one learner and one set of covariates, so the route remains open, but it needs better predicted diagnostics before a key can add value to class maps.
+
+The decision trace of a computable key turns each misclassification into a missing attribute or a failed test. That makes the key useful now as a check of recorded classes, and as a guide to what soil surveys should record so that their data can be classified again as the Keys change.

@@ -1,0 +1,13 @@
+scheme,model,metric,est,lo,hi
+random,chain,"Accuracy, points (> 0: hybrid better)",-5.9874,-7.4481,-4.6985
+random,chain,Log loss (< 0: hybrid better),0.2559,0.211,0.3135
+random,indep,"Accuracy, points (> 0: hybrid better)",-6.3033,-7.7617,-4.9924
+random,indep,Log loss (< 0: hybrid better),0.279,0.233,0.3366
+mlra,chain,"Accuracy, points (> 0: hybrid better)",-3.0964,-4.9938,-1.4584
+mlra,chain,Log loss (< 0: hybrid better),0.1939,0.1401,0.2564
+mlra,indep,"Accuracy, points (> 0: hybrid better)",-3.1438,-4.9737,-1.4494
+mlra,indep,Log loss (< 0: hybrid better),0.2165,0.1674,0.2768
+cluster,chain,"Accuracy, points (> 0: hybrid better)",-2.8989,-6.7992,0.3066
+cluster,chain,Log loss (< 0: hybrid better),0.2677,0.1848,0.3553
+cluster,indep,"Accuracy, points (> 0: hybrid better)",-3.5624,-7.4762,-0.171
+cluster,indep,Log loss (< 0: hybrid better),0.2933,0.2216,0.3771

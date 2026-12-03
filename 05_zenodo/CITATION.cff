@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this archive, please cite the article and the archive."
+title: "Can a taxonomic key be mapped? Code, derived data and results"
+version: "1.0"
+date-released: 2026-12-02
+type: dataset
+authors:
+  - family-names: Rodrigues
+    given-names: Hugo
+    orcid: "https://orcid.org/0000-0002-8070-8126"
+license:
+  - MIT
+  - CC-BY-4.0
+keywords:
+  - Soil Taxonomy
+  - soil classification
+  - digital soil mapping
+  - pedometrics
+  - KSSL
+  - NASIS
+  - SOLUS
+  - soilKey
+  - spatial cross-validation
+abstract: >-
+  Code, the exact soilKey source, derived data and results of a study that ran
+  the Keys to Soil Taxonomy on 26,726 pedons of the US soil characterization
+  database under nested scenarios of the attributes the key may read, and
+  compared a hybrid route (predicted diagnostics plus an order rule) with
+  direct prediction of the soil order under random, whole-MLRA and regional
+  cross-validation.

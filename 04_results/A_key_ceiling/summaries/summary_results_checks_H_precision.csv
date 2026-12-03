@@ -1,0 +1,13 @@
+pred_order,assigned,correct,precision
+alfisols,8307,5047,60.8
+inceptisols,4855,1998,41.2
+entisols,4076,1716,42.1
+mollisols,3858,3387,87.8
+ultisols,2278,1735,76.2
+aridisols,1900,1110,58.4
+spodosols,443,386,87.1
+vertisols,370,248,67
+andisols,323,195,60.4
+histosols,239,216,90.4
+oxisols,76,0,0
+gelisols,1,0,0

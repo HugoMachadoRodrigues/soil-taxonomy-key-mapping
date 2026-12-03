@@ -1,0 +1,41 @@
+{
+  "metadata": {
+    "upload_type": "dataset",
+    "title": "Can a taxonomic key be mapped? Frozen source databases (KSSL 2023 and NASIS 2021)",
+    "version": "1.0",
+    "publication_date": "2026-12-02",
+    "creators": [
+      {
+        "name": "Soil Survey Staff",
+        "affiliation": "USDA Natural Resources Conservation Service"
+      }
+    ],
+    "description": "<p>Frozen copies of the two USDA-NRCS source databases used in the article “Can a taxonomic key be mapped? What soil maps lack to run Soil Taxonomy across the conterminous United States”: the National Cooperative Soil Survey soil characterization database (KSSL) in its GeoPackage release of 13 January 2023, and the NASIS pedon morphology snapshot of 14 September 2021 (the “Companion Pedon (Morphological) Data” of the NCSS Lab Data Mart). Both are public downloads of USDA-NRCS; they are redeposited here because the online versions change. Both are updated online over time; these copies let the key be run again on exactly the data of the article. The files are unchanged and only gzip-compressed; SHA-256 checksums of the packed and unpacked files are included.</p><p>The data were produced by the Soil Survey Staff, USDA Natural Resources Conservation Service, and are in the public domain in the United States; they are deposited under CC0 1.0. Code, derived data and results of the article are in the companion record.</p>",
+    "access_right": "open",
+    "license": "cc0-1.0",
+    "keywords": [
+      "KSSL",
+      "NASIS",
+      "soil characterization",
+      "pedon",
+      "Soil Taxonomy",
+      "NCSS"
+    ],
+    "language": "eng",
+    "contributors": [
+      {
+        "name": "Rodrigues, Hugo",
+        "orcid": "0000-0002-8070-8126",
+        "type": "DataCurator"
+      }
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "10.5281/zenodo.24771768",
+        "relation": "isSourceOf",
+        "scheme": "doi",
+        "resource_type": "dataset"
+      }
+    ]
+  }
+}

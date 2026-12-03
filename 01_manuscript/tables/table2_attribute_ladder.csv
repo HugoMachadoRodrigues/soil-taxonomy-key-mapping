@@ -1,0 +1,18 @@
+scenario,label,order_acc,order_ci,gain_pts,gain_ci,order_balacc,order_kappa,kappa_ci
+S,SOLUS properties + climate,9.9,8.1 to 12.0,,,13.7,0.002,-0.005 to 0.012
+V,S + base saturation + colour,10.5,8.7 to 12.6,0.6,0.1 to 1.3,14.2,0.01,0.001 to 0.021
+W,V + structure (consistence empty),26.7,23.4 to 30.2,16.2,13.3 to 19.3,20.7,0.151,0.127 to 0.176
+X,W + clay films,43.4,39.7 to 47.0,16.7,11.7 to 22.8,28,0.322,0.284 to 0.356
+Y,X + exchangeable Na + designations,54,50.4 to 57.7,10.7,8.7 to 12.6,39.2,0.445,0.407 to 0.479
+Z,"Y + slickensides, oxalate, BS by sum",56.3,52.7 to 59.9,2.3,1.3 to 3.5,45.5,0.476,0.437 to 0.512
+Z2,Z + phosphate retention + volcanic glass,56.5,53.0 to 60.0,0.2,0.0 to 0.5,47.4,0.479,0.441 to 0.514
+Z3,Z2 + pH NaF + field-moist bulk density,56.6,53.1 to 60.0,0.1,0.0 to 0.2,47.9,0.481,0.443 to 0.515
+Z4,Z3 + 0.02-2 mm fraction,56.6,53.2 to 60.0,0,0.0 to 0.1,48.2,0.481,0.443 to 0.515
+Z5,Z4 + NASIS rupture resistance,56.7,53.3 to 60.1,0.1,0.1 to 0.2,48.2,0.482,0.444 to 0.516
+Z6,Z5 + NASIS effervescence + estimated OC,56.8,53.3 to 60.2,0,0.0 to 0.1,48.3,0.483,0.445 to 0.517
+Z7,Z6 + BS by sum as lower bound,57,53.6 to 60.4,0.2,0.1 to 0.4,48.3,0.485,0.447 to 0.519
+Z8,Z7 + dry value estimated from moist,59.4,56.2 to 62.6,2.4,1.5 to 3.3,49.6,0.512,0.477 to 0.544
+Z9,Z8 + dry chroma estimated from moist,59.4,56.2 to 62.6,0,0.0 to 0.0,49.6,0.512,0.477 to 0.544
+Z10,Z9 + dry hue taken as moist,59.4,56.2 to 62.6,0,0.0 to 0.0,49.6,0.512,0.477 to 0.544
+Z11,Z10 + NASIS field texture class,59.8,56.7 to 63.0,0.4,0.2 to 0.8,50.1,0.517,0.482 to 0.549
+Z12,Z11 + NASIS field clay estimate,59.9,56.8 to 63.0,0.1,0.0 to 0.2,50.1,0.518,0.483 to 0.549

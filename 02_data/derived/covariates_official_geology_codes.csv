@@ -1,0 +1,34 @@
+lith,code
+Dam,1
+Ice,2
+"Igneous and Metamorphic, undifferentiated",3
+"Igneous and Sedimentary, undifferentiated",4
+"Igneous, intrusive",5
+"Igneous, undifferentiated",6
+"Igneous, volcanic",7
+Melange,8
+"Metamorphic and Sedimentary, undifferentiated",9
+"Metamorphic, amphibolite",10
+"Metamorphic, carbonate",11
+"Metamorphic, gneiss",12
+"Metamorphic, granulite",13
+"Metamorphic, igneous",14
+"Metamorphic, intrusive",15
+"Metamorphic, other",16
+"Metamorphic, schist",17
+"Metamorphic, sedimentary",18
+"Metamorphic, sedimentary clastic",19
+"Metamorphic, serpentinite",20
+"Metamorphic, undifferentiated",21
+"Metamorphic, volcanic",22
+"Sedimentary, carbonate",23
+"Sedimentary, chemical",24
+"Sedimentary, clastic",25
+"Sedimentary, evaporite",26
+"Sedimentary, iron formation, undifferentiated",27
+"Sedimentary, undifferentiated",28
+"Tectonite, undifferentiated",29
+"Unconsolidated and Sedimentary, undifferentiated",30
+"Unconsolidated, undifferentiated",31
+Unknown,32
+Water,33

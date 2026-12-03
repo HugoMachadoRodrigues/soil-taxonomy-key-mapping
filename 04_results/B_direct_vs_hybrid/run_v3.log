@@ -1,0 +1,44 @@
+dropped for coordinates: 821 
+v3: rows and folds of v2; 210 pedons complete only with the official layers are not used
+n 12660 MLRAs 247  ceiling acc 0.8181675 
+median within-MLRA sd (km) 95.33783 
+Growing trees.. Progress: 84%. Estimated remaining time: 5 seconds.
+mlra 1 n 1201 297 s acc d 0.573 c 0.483 i 0.495
+mlra 2 n 1011 225 s acc d 0.457 c 0.433 i 0.433
+mlra 3 n 1412 231 s acc d 0.545 c 0.517 i 0.519
+mlra 4 n 2080 143 s acc d 0.514 c 0.506 i 0.508
+mlra 5 n 1126 128 s acc d 0.580 c 0.559 i 0.554
+exit 0
+DONE
+
+# Per-fold accuracies recomputed from folds/*.rds on 2026-12-02 (the console log above kept only the first five folds)
+cluster_01 n 1738 acc d 0.732 c 0.696 i 0.690
+cluster_02 n 1049 acc d 0.602 c 0.534 i 0.541
+cluster_03 n 1131 acc d 0.298 c 0.304 i 0.271
+cluster_04 n 1108 acc d 0.409 c 0.305 i 0.303
+cluster_05 n 1506 acc d 0.307 c 0.319 i 0.331
+cluster_06 n 1054 acc d 0.771 c 0.721 i 0.690
+cluster_07 n 1875 acc d 0.409 c 0.443 i 0.439
+cluster_08 n 769 acc d 0.316 c 0.345 i 0.358
+cluster_09 n 1268 acc d 0.385 c 0.241 i 0.237
+cluster_10 n 1162 acc d 0.355 c 0.361 i 0.339
+mlra_01 n 1201 acc d 0.573 c 0.483 i 0.495
+mlra_02 n 1011 acc d 0.457 c 0.433 i 0.433
+mlra_03 n 1412 acc d 0.545 c 0.517 i 0.519
+mlra_04 n 2080 acc d 0.514 c 0.506 i 0.508
+mlra_05 n 1126 acc d 0.580 c 0.559 i 0.554
+mlra_06 n 1134 acc d 0.577 c 0.539 i 0.533
+mlra_07 n 851 acc d 0.604 c 0.583 i 0.584
+mlra_08 n 1000 acc d 0.669 c 0.645 i 0.650
+mlra_09 n 1793 acc d 0.515 c 0.466 i 0.465
+mlra_10 n 1052 acc d 0.592 c 0.586 i 0.567
+random_01 n 1266 acc d 0.687 c 0.614 i 0.609
+random_02 n 1273 acc d 0.691 c 0.636 i 0.640
+random_03 n 1252 acc d 0.679 c 0.629 i 0.621
+random_04 n 1289 acc d 0.703 c 0.635 i 0.636
+random_05 n 1286 acc d 0.670 c 0.603 i 0.602
+random_06 n 1261 acc d 0.692 c 0.642 i 0.638
+random_07 n 1237 acc d 0.687 c 0.636 i 0.632
+random_08 n 1290 acc d 0.703 c 0.636 i 0.629
+random_09 n 1263 acc d 0.673 c 0.614 i 0.606
+random_10 n 1243 acc d 0.676 c 0.617 i 0.618
