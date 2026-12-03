@@ -98,10 +98,17 @@ D[, panel := factor(sprintf("%s  (%s %% correct)", sc[scenario], f1(tot[scenario
 d4[, panel := factor(sprintf("%s  (%s %% correct)", sc[scenario], f1(tot[scenario])), levels = levels(D$panel))]
 d3 <- D[, .N, by = .(panel, olab, k)][, pct := 100 * N / sum(N), by = .(panel, olab)]
 OUT <- setNames(unname(CAT[c("blue", "orange", "aqua", "yellow")]), kl)
+# label positions: the middle of each segment, or of the part of it that the recall interval does not cover
+setorder(d3, panel, olab, k); d3[, `:=`(x1 = cumsum(pct), x0 = cumsum(pct) - pct), by = .(panel, olab)]
+d3 <- merge(d3, d4[, .(panel, olab, lo, hi)], by = c("panel", "olab"), all.x = TRUE)
+half <- 3.5   # half the width of a two-digit label, in axis units
+d3[, xl := fifelse(pct >= 15, (x0 + x1) / 2, NA_real_)]
+d3[!is.na(xl) & k != kl[1] & lo < xl + half & hi > xl - half, xl := {
+  fifelse(x1 - pmax(x0, hi + .5) >= 2 * half + 1, (pmax(x0, hi + .5) + x1) / 2,
+          fifelse(pmin(x1, lo - .5) - x0 >= 2 * half + 1, (x0 + pmin(x1, lo - .5)) / 2, NA_real_)) }]
 p4 <- ggplot(d3, aes(pct, olab)) +
   geom_col(aes(fill = k), position = position_stack(reverse = TRUE), width = .74, colour = paper, linewidth = .3) +
-  geom_text(aes(label = ifelse(pct >= 15, sprintf("%.0f", pct), ""), colour = k), position = position_stack(vjust = .5, reverse = TRUE),
-            size = pt(6), family = FONT, show.legend = FALSE) +
+  geom_text(data = d3[!is.na(xl)], aes(x = xl, label = sprintf("%.0f", pct), colour = k), size = pt(6), family = FONT, show.legend = FALSE) +
   geom_errorbar(data = d4[hi - lo > 0], aes(xmin = lo, xmax = hi, y = olab), orientation = "y", width = .4, linewidth = .28, colour = ink, inherit.aes = FALSE) +
   facet_wrap(~panel, nrow = 2) +
   scale_fill_manual(values = OUT, name = NULL) + scale_colour_manual(values = setNames(c(paper, ink, ink, ink), kl)) +
