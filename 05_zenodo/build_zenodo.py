@@ -10,7 +10,7 @@ import zipfile
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent
-NAME = "key_ceiling_soil_taxonomy_v1.5"
+NAME = "key_ceiling_soil_taxonomy_v1.6"
 
 INCLUDE = [
     "03_code",
