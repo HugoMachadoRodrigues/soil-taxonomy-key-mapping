@@ -14,6 +14,8 @@ The best attainable scenario, H, adds soil climate regimes derived from PRISM to
 
 With all recorded attributes and the recorded regimes (F), the key matched 61.3 % of orders, 43.3 % of suborders and 29.4 % of great groups.
 
+The suborder and great-group accuracies are over the 26,581 pedons with a recorded suborder and the 26,570 with a recorded great group. In A and B, 1,915 and 1,896 pedons were not placed at these levels and count as wrong. Of the recorded names, 3,198 suborders and 4,264 great groups (16.0 %) are not taxa of the 13th edition, mostly former Borolls, Ochrepts, Orthids and Boralfs, so the key cannot match them. Among pedons whose recorded name is a 13th-edition taxon, H reached 40.7 % at suborder level and 28.2 % at great-group level.
+
 ## 3.2 Where the key goes wrong
 
 In scenario H, 16,038 pedons (60.0 %) were keyed to their recorded order (Fig. 3). The other 10,688 split three ways:
@@ -28,6 +30,8 @@ An undecided recorded order was thus the most frequent category of the trace: 19
 - organic carbon, 1,452.
 
 A pedon often lacked several of these at once, so the counts overlap and do not add up.
+
+Moving on past an undecided order is what lets the key classify most pedons at all. Had it stopped at the first undecided order, it would have reached a conclusive decision for only 7.1 % of pedons in H, with an accuracy of 71.6 % among them, and for 0.7 % in S. The first undecided order was most often the Andisols, then the Spodosols, whose tests need oxalate extracts, phosphate retention or volcanic glass that few pedons have. Letting undecided Gelisols and Oxisols pass changed the conclusive share by at most 0.3 points.
 
 In number, Mollisols were the most affected order. The Mollisol criteria could not be decided in 2,736 of the 7,368 Mollisols (37.1 %), and base saturation was missing in 1,966 of these. They failed in a further 928. As a share, undecided cases were as common among Spodosols (497 of 1,197, 41.5 %) and Andisols (183 of 476, 38.4 %):
 - the undecided Spodosols mostly lacked oxalate-extractable Al and Fe (464 of 497);
@@ -124,6 +128,8 @@ Potential evapotranspiration by Hargreaves–Samani beat Thornthwaite by 1.5 poi
 - their recall rose by 40.5 points (29.8 to 52.4), from 25 % in G to 66 % in H, worth about 2.6 points of overall accuracy;
 - losses elsewhere offset part of this; for example, Alfisol recall fell from 82 to 79 %.
 
+Where the recorded classification names the regime, the PRISM rules agreed with it for 80.6 % of the 18,441 pedons with a recorded moisture regime other than aquic, and for 75.6 % of the 20,874 with a recorded temperature regime. Two confusions dominate. The rules made 2,726 of the 4,361 recorded frigid pedons cryic, and gave an aridic regime to 691 recorded ustic and 553 recorded xeric pedons. Of the 3,904 pedons with an aquic regime, which climate cannot give, the rules made 2,904 udic.
+
 Climate also made the key assign Aridisols too often. In H, Aridisols passed before the recorded order in 761 pedons, against 206 with the recorded regimes (F). These 761 were Alfisols (246), Entisols (201), Mollisols (196) and Inceptisols (118). Recall of the true Aridisols was still 5.6 points lower than in F (−9.6 to −2.8).
 
 Below the order, the regime matters more, because suborders and great groups are named by it:
@@ -160,9 +166,9 @@ Every ablation loss changed by 0.6 points or less (Table 4). The loss from clay 
 
 ## 3.7 Direct against hybrid prediction
 
-Table 5 and Fig. 5 give the comparison on 12,660 pedons in 247 MLRAs. Three orders are small: Histosols (154 pedons), Vertisols (269) and Andisols (303). The rule applied to the recorded diagnostics reached 81.8 %, and the majority class (Mollisols) was 30.4 %.
+Table 5 and Fig. 5 give the comparison on 12,660 pedons in 247 MLRAs. Three orders are small: Histosols (154 pedons), Vertisols (269) and Andisols (303). The rule applied to the recorded diagnostics reached 81.8 %, an empirical reference for this rule (Sect. 2.8), and the majority class (Mollisols) was 30.4 %. These pedons are easier for the key than the rest of the panel: scenario H placed 65.7 % of them in their recorded order, against 54.8 % of the other 14,066, although the order shares of the two sets differed by at most 2.8 points (Mollisols, 30.4 against 27.6 %).
 
-*Primary comparison.* With each MLRA left out whole, the direct random forest placed 55.5 % of pedons in their recorded order. The chain hybrid placed 52.4 % and the independent hybrid 52.3 %. Chain minus direct was:
+*Primary comparison.* With ten folds of whole MLRAs, the direct random forest placed 55.5 % of pedons in their recorded order. The chain hybrid placed 52.4 % and the independent hybrid 52.3 %. Chain minus direct was:
 - −3.10 points in accuracy (−4.99 to −1.46);
 - +0.194 in log loss (+0.140 to +0.256).
 
@@ -226,6 +232,15 @@ The recall changes follow this pattern only in part:
 - **Losses.** The chain lost recall mostly in orders whose rule reads the weakly predicted argillic-type and Inceptisol-type horizons (Alfisols, Ultisols, Inceptisols) and slickensides (Vertisols).
 - **Gains.** It gained for Andisols, whose rule reads the well-ranked andic properties.
 - **Exception.** It also gained for Andisols with regions left out, where the Brier skill score of andic properties was slightly negative.
+
+*Exact probabilities* (added after the results). Replacing the 25 draws by the exact sum over the diagnostic states raised the accuracy of the hybrid under every validation and narrowed its gap to the direct model:
+- **Whole MLRAs.** The chain placed 54.0 % of pedons, 1.46 points below the direct model (−3.29 to +0.15), an interval that includes zero. Its log loss was still worse (+0.081, +0.034 to +0.139). The independent hybrid gave −1.23 points (−3.30 to +0.51) and +0.105 (0.060 to 0.163); without the smoothing, the chain gave −1.51 points (−3.35 to +0.11).
+- **Ten regions.** −1.87 points (−5.43 to +0.78), log loss +0.138 (0.073 to 0.205).
+- **Random folds.** −4.19 points (−5.62 to −2.91), log loss +0.166 (0.125 to 0.222).
+
+Under whole MLRAs, balanced accuracy was now slightly higher for the chain (+0.7 points, −1.5 to +2.5), and its recall of Andisols rose to 33 % against 12 % for the direct model. The draws had thus overstated the accuracy loss of the hybrid by about half. Under the win rule, the verdict stands: no accuracy interval excluded zero in favour of the hybrid, and its log loss was clearly worse under every validation.
+
+*Current MLRA polygons* (added after the results). The recorded MLRA code matched the version 5.2 polygon that contains the pedon for 72 % of pedons. Of the 214 polygons with pedons, 166 were split across the folds of the historical codes, and 2,219 pedons (17.5 %) lay outside the main fold of their polygon. With folds and bootstrap units made from the polygons, the direct model placed 56.9 % of pedons and the exact chain 54.8 %: −2.05 points (−4.32 to −0.15), log loss +0.098 (0.059 to 0.147). The independent hybrid gave −2.20 points (−4.62 to +0.05).
 
 *Sensitivity.* Neither the covariates nor the pedons at the default coordinate changed the verdict under the win rule:
 - **Unofficial covariates (v2).** With the earlier covariate stack on the same pedons and folds, the direct model reached 55.3 % and the chain 52.4 %. Chain minus direct was −2.85 points (−4.67 to −1.08), log loss +0.194 (+0.143 to +0.253). No overall accuracy moved by more than 0.6 points, but two details did. The chain was more accurate in 60 MLRAs rather than 47. With regions left out, its accuracy interval excluded zero (−2.95, −6.60 to −0.01).

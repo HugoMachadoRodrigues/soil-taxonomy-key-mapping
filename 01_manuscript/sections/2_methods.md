@@ -101,7 +101,7 @@ A pedon whose input a removal did not change keeps its Z12 result. On 60 pedons 
 
 We report:
 - at order level: overall accuracy, Cohen's kappa and balanced accuracy (the mean of the per-order recalls);
-- below it: suborder and great-group accuracy;
+- below it: suborder and great-group accuracy, over all pedons with a recorded class at that level; a pedon the key did not place at that level counts as wrong. Recorded classes were not translated between editions of the Keys, and a pedon entered the panel if it had a recorded order;
 - recall by order.
 
 The no-information rate is the share of the most frequent order (Mollisols, 27.6 %).

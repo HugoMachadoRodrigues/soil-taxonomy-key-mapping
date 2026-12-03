@@ -35,6 +35,12 @@
         "relation": "isDerivedFrom",
         "scheme": "doi",
         "resource_type": "dataset"
+      },
+      {
+        "identifier": "https://github.com/HugoMachadoRodrigues/soil-taxonomy-key-mapping",
+        "relation": "isSupplementedBy",
+        "scheme": "url",
+        "resource_type": "software"
       }
     ],
     "language": "eng"
