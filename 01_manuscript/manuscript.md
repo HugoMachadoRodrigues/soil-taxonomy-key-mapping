@@ -631,7 +631,7 @@ The reference classes are expert judgements made over decades and under several 
 ## 4.2 What a map would need to hold for the key to run
 
 Thirteen properties of the kind SOLUS maps [@nauman2024], measured in each pedon, did not let the key decide: accuracy was below the majority class and kappa near zero. This is a statement about these attributes, not an evaluation of the SOLUS product, whose predictions at fixed depths have their own error and support. Nearly every pedon the key could not decide lacked at least one attribute that SOLUS does not map at all, so completing the mapped properties alone would not have supplied what these pedons lacked; what it would do to agreement was not tested. The direction of other changes cannot be assumed: scored against historical labels, a rule of thresholds can gain or lose agreement when missing data, depth or support change, because each change can open or close a different branch of the key. This is not a weakness of SOLUS. It follows the GlobalSoilMap specification of properties at fixed depths [@arrouays2014; @chen2022], as do POLARIS [@chaney2019] and SoilGrids 2.0 [@poggio2021], and that specification holds neither morphology nor base saturation. Lagacherie notes that many properties users need are still not mapped [@lagacherie2025]. For a taxonomic key, these are, in order of their cost when removed:
-- Munsell colour, with base saturation by some method;
+- Munsell colour, and base saturation by the method each criterion of the Keys names (by sum of cations for the Ultisols, for example);
 - a record of the horizon sequence, which the key reads through the designations;
 - structure.
 
