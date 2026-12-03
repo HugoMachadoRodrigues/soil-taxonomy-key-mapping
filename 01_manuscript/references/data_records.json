@@ -1,0 +1,43 @@
+[
+  {
+    "id": "rodrigues2026archive",
+    "type": "dataset",
+    "author": [
+      {
+        "family": "Rodrigues",
+        "given": "Hugo"
+      }
+    ],
+    "title": "Can a taxonomic key be mapped? Code, derived data and results",
+    "version": "1.0",
+    "archive": "Zenodo",
+    "DOI": "10.5281/zenodo.24771768",
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    }
+  },
+  {
+    "id": "soilsurveystaff2026frozen",
+    "type": "dataset",
+    "author": [
+      {
+        "literal": "Soil Survey Staff"
+      }
+    ],
+    "title": "Can a taxonomic key be mapped? Frozen source databases (KSSL 2023 and NASIS 2021)",
+    "version": "1.0",
+    "archive": "Zenodo",
+    "DOI": "10.5281/zenodo.24771355",
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    }
+  }
+]

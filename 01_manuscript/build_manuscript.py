@@ -8,6 +8,7 @@ Inputs (all in 01_manuscript/):
   tables/table1..4_*.csv                         main tables
   figures/captions.md, figures/fig*.png|pdf      figures and captions
   references/references.bib                      bibliography
+  references/data_records.json                   the two Zenodo records, as CSL-JSON (Copernicus "[dataset]" form)
 
 Outputs (in 01_manuscript/):
   manuscript.md    single Markdown file with pandoc citations [@key]
@@ -21,6 +22,7 @@ The section files stay the source; edit them, not manuscript.md.
 Requires pandoc >= 3 and LibreOffice (soffice) for the PDF.
 """
 import csv
+import json
 import re
 import subprocess
 import sys
@@ -31,8 +33,10 @@ SEC = ROOT / "sections"
 TAB = ROOT / "tables"
 FIG = ROOT / "figures"
 BIB = ROOT / "references" / "references.bib"
+BIBDATA = ROOT / "references" / "data_records.json"   # CSL-JSON: the bib reader cannot set the CSL "archive" variable
 
 BIBKEYS = set(re.findall(r"^@\w+\{([^,\s]+),", BIB.read_text(encoding="utf-8"), re.M))
+BIBKEYS |= {r["id"] for r in json.loads(BIBDATA.read_text(encoding="utf-8"))}
 MINUS = "−"
 
 
@@ -288,7 +292,7 @@ def figures():
 BACK = """
 # Code and data availability
 
-The data are public. The KSSL characterization database was used in its GeoPackage release of 13 January 2023 [kssl_database] and the NASIS morphology in its snapshot of 14 September 2021 [nasis_morph]. The soil climate regimes were derived from the PRISM 1991–2020 normals [prism_normals]. The MLRA boundaries [usdanrcs2022mlra] and the covariate layers of Sect. 2.8 are the published versions cited there. soilKey is on CRAN [soilkey]. The scripts, the source of soilKey 0.9.450 as used (with and without the glossic correction), the design document of the direct-against-hybrid test with its amendments, the derived tables and covariates, the PRISM normals, the per-pedon results and key traces of every scenario, and the tables and figures of this article are archived on Zenodo (https://doi.org/10.5281/zenodo.24771768) [rodrigues2026archive]. The code is under the MIT licence and the data and results under CC BY 4.0. The archive's README shows which script produces each table and figure, and how to key the pedons again from the two source databases. Because the online versions of these databases change, the copies used here are deposited unchanged in a companion record under CC0 (https://doi.org/10.5281/zenodo.24771355) [soilsurveystaff2026frozen].
+The data are public. The KSSL characterization database was used in its GeoPackage release of 13 January 2023 [kssl_database] and the NASIS morphology in its snapshot of 14 September 2021 [nasis_morph]. The soil climate regimes were derived from the PRISM 1991–2020 normals [prism_normals]. The MLRA boundaries [usdanrcs2022mlra] and the covariate layers of Sect. 2.8 are the published versions cited there. soilKey is on CRAN [soilkey]. The scripts, the source of soilKey 0.9.450 as used (with and without the glossic correction), the design document of the direct-against-hybrid test with its amendments, the derived tables and covariates, the PRISM normals, the per-pedon results and key traces of every scenario, and the tables and figures of this article are archived on Zenodo [@rodrigues2026archive, https://doi.org/10.5281/zenodo.24771768]; the same material is kept on GitHub (https://github.com/HugoMachadoRodrigues/soil-taxonomy-key-mapping). The code is under the MIT licence and the data and results under CC BY 4.0. The archive's README shows which script produces each table and figure, and how to key the pedons again from the two source databases. Because the online versions of these databases change, the copies used here are deposited unchanged in a companion record under CC0 [@soilsurveystaff2026frozen, https://doi.org/10.5281/zenodo.24771355].
 
 # Author contributions
 
@@ -372,7 +376,7 @@ def main():
     word_md = front + re.sub(r"\*\*(Table|Figure) (\d)\.\*\* ", r"\1 \2: ", cite(body))
     tmp = ROOT / "manuscript_pandoc.docx"
     subprocess.run(["pandoc", "--from", "markdown+lists_without_preceding_blankline", "--citeproc",
-                    "--bibliography", str(BIB), "--csl", str(CSL), "--resource-path", str(ROOT), "-M", "lang=en-GB", "--reference-doc", str(TEMPLATE), "-o", str(tmp)],
+                    "--bibliography", str(BIB), "--bibliography", str(BIBDATA), "--csl", str(CSL), "--resource-path", str(ROOT), "-M", "lang=en-GB", "--reference-doc", str(TEMPLATE), "-o", str(tmp)],
                    input=word_md, text=True, check=True, cwd=ROOT)
     to_template_styles(tmp, ROOT / "manuscript.docx")
     tmp.unlink()

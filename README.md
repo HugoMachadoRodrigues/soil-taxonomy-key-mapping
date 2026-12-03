@@ -119,7 +119,7 @@ All tables of the article are in [`01_manuscript/tables/`](01_manuscript/tables)
 | 4 Discussion | [`4_discussion.md`](01_manuscript/sections/4_discussion.md) |
 | 5 Conclusions | [`5_conclusions.md`](01_manuscript/sections/5_conclusions.md) |
 
-`01_manuscript/build_manuscript.py` assembles the sections, tables and figures into `manuscript.md` and the Copernicus Word file; citations are keys of [`references.bib`](01_manuscript/references/references.bib).
+`01_manuscript/build_manuscript.py` assembles the sections, tables and figures into `manuscript.md` and the Copernicus Word file; citations are keys of [`references.bib`](01_manuscript/references/references.bib), and of [`data_records.json`](01_manuscript/references/data_records.json) for the two Zenodo records.
 
 ## Repository layout
 
