@@ -17,13 +17,13 @@ stopifnot(cnt[panel == A, sum(N)] == nrow(a), cnt[panel == Bn, sum(N)] == nrow(b
 H <- merge(h, cnt, by = "id")
 H$panel <- factor(H$panel, levels = c(A, Bn))
 g <- ggplot() + geom_sf(data = st, fill = land, colour = NA) + geom_sf(data = H, aes(fill = N), colour = NA) +
-  geom_sf(data = ml, fill = NA, colour = "#9a9a96", linewidth = .06) + geom_sf(data = st, fill = NA, colour = "#4a4a48", linewidth = .18) +
+  geom_sf(data = ml, fill = NA, colour = "#ffffff", linewidth = .12, alpha = .7) + geom_sf(data = st, fill = NA, colour = "#7d7a70", linewidth = .18) +
   facet_wrap(~panel, ncol = 2) + coord_sf(crs = 5070, datum = NA, expand = FALSE) +
-  scale_fill_gradientn(colours = BLUES[-1], transform = "log10", breaks = c(1, 3, 10, 30, 100), limits = c(1, max(cnt$N)),
+  scale_fill_gradientn(colours = SOIL[-1], transform = "log10", breaks = c(1, 3, 10, 30, 100), limits = c(1, max(cnt$N)),
     name = "Pedons per 60 km hexagon (log scale)") +
   guides(fill = guide_colourbar(title.position = "top", barwidth = unit(55, "mm"), barheight = unit(2.2, "mm"))) +
-  theme_paper() + theme(axis.text = element_blank(), axis.title = element_blank(), panel.grid = element_blank(),
-    panel.spacing = unit(4, "mm"), legend.position = "bottom", legend.margin = margin(0, 0, 0, 0), legend.title = element_text(hjust = .5))
+  theme_paper() + theme(axis.text = element_blank(), axis.title = element_blank(), axis.title.x = element_blank(), axis.line.x = element_blank(), panel.grid = element_blank(),
+    panel.spacing = unit(4, "mm"), legend.position = "bottom", legend.justification = "center", legend.margin = margin(0, 0, 0, 0), legend.title = element_text(hjust = .5))
 save_fig(g, "pedon_map", 17, 7.0)
 cat("hexagons:", nrow(cnt[panel == A]), nrow(cnt[panel == Bn]), " max:", max(cnt$N), " median (a):", median(cnt[panel == A]$N), "\n")
 cat("hexagons holding half of the pedons (a):", cnt[panel == A][order(-N)][, which(cumsum(N) >= sum(N) / 2)[1]], "\n")

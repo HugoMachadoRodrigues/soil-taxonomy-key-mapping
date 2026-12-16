@@ -10,27 +10,26 @@ source("../fig_theme.R"); FIGDIR <- "../../01_manuscript/figures"
 res <- "../../04_results"
 
 SCH <- c(random = "Random folds", mlra = "Whole MLRAs left out", cluster = "Ten regions left out")
-SCOL <- c(`Random folds` = CAT[["blue"]], `Whole MLRAs left out` = CAT[["orange"]], `Ten regions left out` = CAT[["aqua"]])
+SCOL <- c(`Random folds` = BLUES[3], `Whole MLRAs left out` = BLUES[5], `Ten regions left out` = BLUES[7])   # farther from training: darker
 DGN <- c(organic = "Organic materials", spodic = "Spodic horizon", andic = "Andic properties", slick = "Slickensides",
          argi = "Argillic-type horizon", mollic = "Mollic epipedon", incep = "Inceptisol-type horizon", low = "Low base saturation")
 
 ## (a) AUC
 D <- fread(file.path(res, "extra_tables/tableS10_diagnostic_skill.csv"))
 stopifnot(setequal(D$diagnostic, names(DGN)), setequal(D$scheme, names(SCH)))
-D[, lab := sprintf("%s (%.1f %%)", DGN[diagnostic], prevalence)]
+D[, lab := sprintf("%s (%.1f%%)", DGN[diagnostic], prevalence)]
 ordd <- D[scheme == "random"][order(auc)]$lab
 D[, `:=`(lab = factor(lab, ordd), sch = factor(SCH[scheme], SCH))]
 pd <- position_dodge(width = .62)
 pa <- ggplot(D, aes(auc, lab, colour = sch, group = factor(sch, rev(SCH)))) +
-  geom_vline(xintercept = .5, colour = "#8f8f8b", linewidth = .35, linetype = "22") +
+  geom_vline(xintercept = .5, colour = ink3, linewidth = .4, linetype = "22") +
   geom_errorbar(aes(xmin = auc_lo, xmax = auc_hi), orientation = "y", width = 0, linewidth = .5, position = pd) +
-  geom_point(size = 1.7, position = pd) +
+  geom_point(size = 1.9, position = pd) +
   scale_colour_manual(values = SCOL, name = NULL) +
   scale_x_continuous(limits = c(.35, 1), breaks = seq(.4, 1, .1), expand = c(0, 0)) +
   labs(title = "(a) Skill of each predicted diagnostic", subtitle = "Prevalence in brackets; dashed line: no skill",
-       x = "Area under the ROC curve, with 95 % interval", y = NULL) +
-  theme_paper() + theme(panel.grid.major.y = element_blank(), legend.position = "bottom", legend.justification = "left",
-                        legend.location = "plot")
+       x = "Area under the ROC curve (95% interval)", y = NULL) +
+  theme_paper() + theme(legend.position = "top")
 
 ## (b) recall, chain minus direct
 R <- fread(file.path(res, "B_direct_vs_hybrid/review_testB_recall.csv"))[run == "draws" & model %in% c("direct", "chain")]

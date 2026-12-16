@@ -6,7 +6,7 @@ Run from anywhere:  python3 01_manuscript/build_manuscript.py
 Inputs (all in 01_manuscript/):
   sections/0_abstract.md ... 5_conclusions.md   text, citations as [key; key]
   tables/table1, table2, table5_*.csv            main tables (table 5 is printed as table 3)
-  figures/captions.md, figures/*.png|pdf         figures and captions
+  figures/captions.md, figures/*.svg|pdf|png     figures (SVG masters) and captions
   references/references.bib                      bibliography
   references/data_records.json                   the two Zenodo records, as CSL-JSON ("[dataset]" form)
 

@@ -4,13 +4,13 @@
 
 **Figure 2.** Pedons per 60 km hexagon (log scale) used (a) to evaluate the key and (b) to compare direct and hybrid prediction. Pedons with impossible coordinates are not drawn.
 
-**Figure 3.** Order accuracy along the attribute ladder, from scenario S to Z12, and in H. Dark bars: accuracy; blue bars: paired gain over the previous step. Bands: majority class and agreement between two expert classifications. Error bars: 95% cluster-bootstrap intervals.
+**Figure 3.** Order accuracy along the attribute ladder, from scenario S to Z12, and in H. Dark bars: accuracy; light bars: paired gain over the previous step. Bands: majority class and agreement between two expert classifications. Error bars: 95% cluster-bootstrap intervals.
 
 **Figure 4.** Outcome of the key for the pedons of each recorded order in scenarios S, X, Z12 and H, by the categories of Equation 14. Error bars: 95% intervals of the recall.
 
 **Figure 5.** Confusion matrix of scenario H: recorded order (rows) against keyed order (columns), with recall (right) and precision (bottom).
 
-**Figure 6.** The ten attributes most often missing among pedons whose recorded order was undecided, in (a) scenario S and (b) scenario H. Blue: not mapped by SOLUS; gray: mapped by SOLUS but not measured in the pedon.
+**Figure 6.** The ten attributes most often missing among pedons whose recorded order was undecided, in (a) scenario S and (b) scenario H. Dark bars: not mapped by SOLUS; light bars: mapped by SOLUS but not measured in the pedon.
 
 **Figure 7.** Recall of each recorded order along the attribute ladder and in H.
 

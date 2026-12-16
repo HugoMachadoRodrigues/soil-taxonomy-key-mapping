@@ -24,7 +24,7 @@ Checked on 2026-12-01: 25 pedons of scenario Z12 rerun from this archive alone; 
 
 ## Figures
 
-`fig_theme.R` sets the look shared by all figures (inks, the categorical palette checked for colour-vision deficiency, PDF and 600 dpi PNG export). `fig1_study_design.R` draws figure 1, the design of the study, without reading data. `A_key_ceiling/22_detail_figures.R` draws figures 5 to 9 (confusion matrix of H, attributes missing in the undecided pedons, recall along the ladder, ablation, climate regimes) from the summaries and extra tables. `B_direct_vs_hybrid/11_diagnostic_skill_figure.R` draws figure 12 (skill of the predicted diagnostics and recall, hybrid minus direct).
+`fig_theme.R` sets the look shared by all figures (inks; the outcome, sequential and diverging palettes, checked for color-vision deficiency with a palette validator; export to an SVG master, rendered to PDF and 600 dpi PNG with rsvg-convert). `fig1_study_design.py` draws figure 1, the design of the study, as hand-written SVG without reading data. `A_key_ceiling/22_detail_figures.R` draws figures 5 to 9 (confusion matrix of H, attributes missing in the undecided pedons, recall along the ladder, ablation, climate regimes) from the summaries and extra tables. `B_direct_vs_hybrid/11_diagnostic_skill_figure.R` draws figure 12 (skill of the predicted diagnostics and recall, hybrid minus direct).
 
 ## B_direct_vs_hybrid
 

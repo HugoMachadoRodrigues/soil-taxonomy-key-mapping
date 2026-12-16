@@ -289,7 +289,7 @@ The best attainable scenario, H, adds soil climate regimes derived from PRISM to
 The suborder and great-group accuracies are over the 26,581 pedons with a recorded suborder and the 26,570 with a recorded great group. In A and B, 1,915 and 1,896 pedons were not placed at these levels and count as wrong. Of the recorded names, 3,198 suborders and 4,264 great groups (16.0%) are not taxa of the 13th edition, mostly former Borolls, Ochrepts, Orthids and Boralfs, so the key cannot match them. Among pedons whose recorded name is a 13th-edition taxon, H reached 40.7% at suborder level and 28.2% at great-group level.
 
 
-![**Figure 3.** Order accuracy along the attribute ladder, from scenario S to Z12, and in H. Dark bars: accuracy; blue bars: paired gain over the previous step. Bands: majority class and agreement between two expert classifications. Error bars: 95% cluster-bootstrap intervals.](figures/attribute_ladder.png)
+![**Figure 3.** Order accuracy along the attribute ladder, from scenario S to Z12, and in H. Dark bars: accuracy; light bars: paired gain over the previous step. Bands: majority class and agreement between two expert classifications. Error bars: 95% cluster-bootstrap intervals.](figures/attribute_ladder.png)
 
 ## 3.2 Where the key goes wrong
 
@@ -310,7 +310,7 @@ Among all 5,124 undecided pedons, the attributes most often missing were base sa
 
 ![**Figure 5.** Confusion matrix of scenario H: recorded order (rows) against keyed order (columns), with recall (right) and precision (bottom).](figures/confusion_H.png)
 
-![**Figure 6.** The ten attributes most often missing among pedons whose recorded order was undecided, in (a) scenario S and (b) scenario H. Blue: not mapped by SOLUS; gray: mapped by SOLUS but not measured in the pedon.](figures/missing_attributes.png)
+![**Figure 6.** The ten attributes most often missing among pedons whose recorded order was undecided, in (a) scenario S and (b) scenario H. Dark bars: not mapped by SOLUS; light bars: mapped by SOLUS but not measured in the pedon.](figures/missing_attributes.png)
 
 ## 3.3 The selected SOLUS properties rarely let the key decide
 
