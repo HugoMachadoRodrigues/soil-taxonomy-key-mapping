@@ -2,160 +2,160 @@
 <defs><marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
 <path d="M 0 0.6 L 7.4 4 L 0 7.4 z" fill="#9d9b93"/></marker></defs>
 <rect width="680" height="396" fill="white"/>
-<text x="0.0" y="14.0" font-size="13.40" fill="#1c1c1a" font-weight="bold" font-style="normal" text-anchor="start">a</text>
-<text x="13.0" y="14.0" font-size="11.99" fill="#1c1c1a" font-weight="bold" font-style="normal" text-anchor="start">The key on measured data</text>
-<text x="0.0" y="27.0" font-size="9.59" fill="#6b6a64" font-weight="normal" font-style="normal" text-anchor="start">26,726 pedons of the KSSL characterization database, each keyed once per scenario</text>
-<text x="0.0" y="50.0" font-size="9.88" fill="#6b6a64" font-weight="bold" font-style="normal" text-anchor="start">1  A pedon and its sources</text>
+<text x="0.0" y="14.0" font-size="14.25" fill="#000000" font-weight="bold" font-style="normal" text-anchor="start">a</text>
+<text x="13.0" y="14.0" font-size="12.84" fill="#000000" font-weight="bold" font-style="normal" text-anchor="start">The key on measured data</text>
+<text x="0.0" y="27.0" font-size="10.44" fill="#000000" font-weight="normal" font-style="normal" text-anchor="start">26,726 pedons of the KSSL characterization database, each keyed once per scenario</text>
+<text x="0.0" y="50.0" font-size="10.72" fill="#000000" font-weight="bold" font-style="normal" text-anchor="start">1  A pedon and its sources</text>
 <rect x="4.0" y="62.0" width="30.0" height="22.0" rx="0" fill="#5b4433" stroke="none" stroke-width="0.6"/>
-<text x="19.0" y="75.6" font-size="9.17" fill="white" font-weight="bold" font-style="normal" text-anchor="middle">A</text>
+<text x="19.0" y="75.6" font-size="10.02" fill="white" font-weight="bold" font-style="normal" text-anchor="middle">A</text>
 <rect x="4.0" y="84.0" width="30.0" height="34.0" rx="0" fill="#9a5b3c" stroke="none" stroke-width="0.6"/>
-<text x="19.0" y="103.6" font-size="9.17" fill="white" font-weight="bold" font-style="normal" text-anchor="middle">Bt</text>
+<text x="19.0" y="103.6" font-size="10.02" fill="white" font-weight="bold" font-style="normal" text-anchor="middle">Bt</text>
 <rect x="4.0" y="118.0" width="30.0" height="18.0" rx="0" fill="#b88a5e" stroke="none" stroke-width="0.6"/>
-<text x="19.0" y="129.6" font-size="9.17" fill="#1c1c1a" font-weight="bold" font-style="normal" text-anchor="middle">BC</text>
+<text x="19.0" y="129.6" font-size="10.02" fill="#000000" font-weight="bold" font-style="normal" text-anchor="middle">BC</text>
 <rect x="4.0" y="136.0" width="30.0" height="22.0" rx="0" fill="#d8c3a0" stroke="none" stroke-width="0.6"/>
-<text x="19.0" y="149.6" font-size="9.17" fill="#1c1c1a" font-weight="bold" font-style="normal" text-anchor="middle">C</text>
+<text x="19.0" y="149.6" font-size="10.02" fill="#000000" font-weight="bold" font-style="normal" text-anchor="middle">C</text>
 <rect x="4.0" y="62.0" width="30.0" height="96.0" rx="0" fill="none" stroke="#6b6a64" stroke-width="0.5"/>
 <line x1="36.0" y1="69.0" x2="43.0" y2="69.0" stroke="#9d9b93" stroke-width="0.6"/>
-<text x="46.0" y="72.0" font-size="9.88" fill="#1c1c1a" font-weight="bold" font-style="normal" text-anchor="start">KSSL laboratory</text>
-<text x="46.0" y="81.5" font-size="9.03" fill="#6b6a64" font-weight="normal" font-style="normal" text-anchor="start">particle size, organic C, pH,</text>
-<text x="46.0" y="92.8" font-size="9.03" fill="#6b6a64" font-weight="normal" font-style="normal" text-anchor="start">CEC, bases, oxalate Al and Fe</text>
+<text x="46.0" y="72.0" font-size="10.72" fill="#000000" font-weight="bold" font-style="normal" text-anchor="start">KSSL laboratory</text>
+<text x="46.0" y="81.5" font-size="9.88" fill="#000000" font-weight="normal" font-style="normal" text-anchor="start">particle size, organic C, pH,</text>
+<text x="46.0" y="92.8" font-size="9.88" fill="#000000" font-weight="normal" font-style="normal" text-anchor="start">CEC, bases, oxalate Al and Fe</text>
 <line x1="36.0" y1="105.0" x2="43.0" y2="105.0" stroke="#9d9b93" stroke-width="0.6"/>
-<text x="46.0" y="108.0" font-size="9.88" fill="#1c1c1a" font-weight="bold" font-style="normal" text-anchor="start">NASIS description</text>
-<text x="46.0" y="117.5" font-size="9.03" fill="#6b6a64" font-weight="normal" font-style="normal" text-anchor="start">Munsell color, structure, clay</text>
-<text x="46.0" y="128.8" font-size="9.03" fill="#6b6a64" font-weight="normal" font-style="normal" text-anchor="start">films, slickensides, horizons</text>
+<text x="46.0" y="108.0" font-size="10.72" fill="#000000" font-weight="bold" font-style="normal" text-anchor="start">NASIS description</text>
+<text x="46.0" y="117.5" font-size="9.88" fill="#000000" font-weight="normal" font-style="normal" text-anchor="start">Munsell color, structure, clay</text>
+<text x="46.0" y="128.8" font-size="9.88" fill="#000000" font-weight="normal" font-style="normal" text-anchor="start">films, slickensides, horizons</text>
 <line x1="36.0" y1="141.0" x2="43.0" y2="141.0" stroke="#9d9b93" stroke-width="0.6"/>
-<text x="46.0" y="144.0" font-size="9.88" fill="#1c1c1a" font-weight="bold" font-style="normal" text-anchor="start">PRISM 1991–2020</text>
-<text x="46.0" y="153.5" font-size="9.03" fill="#6b6a64" font-weight="normal" font-style="normal" text-anchor="start">temperature and moisture</text>
-<text x="46.0" y="164.8" font-size="9.03" fill="#6b6a64" font-weight="normal" font-style="normal" text-anchor="start">regimes from fixed rules</text>
-<text x="180.0" y="50.0" font-size="9.88" fill="#6b6a64" font-weight="bold" font-style="normal" text-anchor="start">2  What the key may read</text>
+<text x="46.0" y="144.0" font-size="10.72" fill="#000000" font-weight="bold" font-style="normal" text-anchor="start">PRISM 1991–2020</text>
+<text x="46.0" y="153.5" font-size="9.88" fill="#000000" font-weight="normal" font-style="normal" text-anchor="start">temperature and moisture</text>
+<text x="46.0" y="164.8" font-size="9.88" fill="#000000" font-weight="normal" font-style="normal" text-anchor="start">regimes from fixed rules</text>
+<text x="180.0" y="50.0" font-size="10.72" fill="#000000" font-weight="bold" font-style="normal" text-anchor="start">2  What the key may read</text>
 <rect x="206.0" y="62.0" width="0.0" height="8.2" rx="0" fill="#dfe8f3" stroke="none" stroke-width="0.6"/>
-<rect x="206.0" y="62.0" width="19.8" height="8.2" rx="0" fill="#1f4a7a" stroke="none" stroke-width="0.6"/>
-<text x="202.0" y="68.4" font-size="9.17" fill="#1c1c1a" font-weight="bold" font-style="normal" text-anchor="end">S</text>
-<text x="268.6" y="68.4" font-size="8.89" fill="#6b6a64" font-weight="normal" font-style="normal" text-anchor="start">13 SOLUS-type properties</text>
-<rect x="206.0" y="74.8" width="19.8" height="8.2" rx="0" fill="#dfe8f3" stroke="none" stroke-width="0.6"/>
-<rect x="225.8" y="74.8" width="3.6" height="8.2" rx="0" fill="#7ea6d6" stroke="none" stroke-width="0.6"/>
-<text x="202.0" y="81.2" font-size="9.17" fill="#1c1c1a" font-weight="bold" font-style="normal" text-anchor="end">V</text>
-<text x="268.6" y="81.2" font-size="8.89" fill="#6b6a64" font-weight="normal" font-style="normal" text-anchor="start">+ base saturation, color</text>
-<rect x="206.0" y="87.6" width="23.4" height="8.2" rx="0" fill="#dfe8f3" stroke="none" stroke-width="0.6"/>
-<rect x="229.4" y="87.6" width="7.2" height="8.2" rx="0" fill="#7ea6d6" stroke="none" stroke-width="0.6"/>
-<text x="202.0" y="94.0" font-size="9.17" fill="#1c1c1a" font-weight="bold" font-style="normal" text-anchor="end">W</text>
-<text x="268.6" y="94.0" font-size="8.89" fill="#6b6a64" font-weight="normal" font-style="normal" text-anchor="start">+ structure</text>
-<rect x="206.0" y="100.4" width="30.6" height="8.2" rx="0" fill="#dfe8f3" stroke="none" stroke-width="0.6"/>
-<rect x="236.6" y="100.4" width="7.2" height="8.2" rx="0" fill="#7ea6d6" stroke="none" stroke-width="0.6"/>
-<text x="202.0" y="106.8" font-size="9.17" fill="#1c1c1a" font-weight="bold" font-style="normal" text-anchor="end">X</text>
-<text x="268.6" y="106.8" font-size="8.89" fill="#6b6a64" font-weight="normal" font-style="normal" text-anchor="start">+ clay films</text>
-<rect x="206.0" y="113.2" width="37.8" height="8.2" rx="0" fill="#dfe8f3" stroke="none" stroke-width="0.6"/>
-<rect x="243.8" y="113.2" width="7.2" height="8.2" rx="0" fill="#7ea6d6" stroke="none" stroke-width="0.6"/>
-<text x="202.0" y="119.6" font-size="9.17" fill="#1c1c1a" font-weight="bold" font-style="normal" text-anchor="end">Y</text>
-<text x="268.6" y="119.6" font-size="8.89" fill="#6b6a64" font-weight="normal" font-style="normal" text-anchor="start">+ Na, designations</text>
-<rect x="206.0" y="126.0" width="45.0" height="8.2" rx="0" fill="#dfe8f3" stroke="none" stroke-width="0.6"/>
-<rect x="251.0" y="126.0" width="12.6" height="8.2" rx="0" fill="#7ea6d6" stroke="none" stroke-width="0.6"/>
-<text x="202.0" y="132.4" font-size="9.17" fill="#1c1c1a" font-weight="bold" font-style="normal" text-anchor="end">Z–Z12</text>
-<text x="268.6" y="132.4" font-size="8.89" fill="#6b6a64" font-weight="normal" font-style="normal" text-anchor="start">+ all the rest</text>
-<text x="180.0" y="146.8" font-size="8.75" fill="#6b6a64" font-weight="normal" font-style="normal" text-anchor="start">Nested: each scenario adds one group</text>
-<text x="180.0" y="157.7" font-size="8.75" fill="#6b6a64" font-weight="normal" font-style="normal" text-anchor="start">of attributes to the one before. A–H:</text>
-<text x="180.0" y="168.7" font-size="8.75" fill="#6b6a64" font-weight="normal" font-style="normal" text-anchor="start">all measured data, with regimes recorded</text>
-<text x="180.0" y="179.6" font-size="8.75" fill="#6b6a64" font-weight="normal" font-style="normal" text-anchor="start">(D–F) or derived from climate (G, H).</text>
-<text x="382.0" y="50.0" font-size="9.88" fill="#6b6a64" font-weight="bold" font-style="normal" text-anchor="start">3  The key: first match</text>
+<rect x="206.0" y="62.0" width="17.6" height="8.2" rx="0" fill="#1f4a7a" stroke="none" stroke-width="0.6"/>
+<text x="202.0" y="68.4" font-size="10.02" fill="#000000" font-weight="bold" font-style="normal" text-anchor="end">S</text>
+<text x="262.2" y="68.4" font-size="9.74" fill="#000000" font-weight="normal" font-style="normal" text-anchor="start">13 SOLUS properties</text>
+<rect x="206.0" y="74.8" width="17.6" height="8.2" rx="0" fill="#dfe8f3" stroke="none" stroke-width="0.6"/>
+<rect x="223.6" y="74.8" width="3.2" height="8.2" rx="0" fill="#7ea6d6" stroke="none" stroke-width="0.6"/>
+<text x="202.0" y="81.2" font-size="10.02" fill="#000000" font-weight="bold" font-style="normal" text-anchor="end">V</text>
+<text x="262.2" y="81.2" font-size="9.74" fill="#000000" font-weight="normal" font-style="normal" text-anchor="start">+ base saturation, color</text>
+<rect x="206.0" y="87.6" width="20.8" height="8.2" rx="0" fill="#dfe8f3" stroke="none" stroke-width="0.6"/>
+<rect x="226.8" y="87.6" width="6.4" height="8.2" rx="0" fill="#7ea6d6" stroke="none" stroke-width="0.6"/>
+<text x="202.0" y="94.0" font-size="10.02" fill="#000000" font-weight="bold" font-style="normal" text-anchor="end">W</text>
+<text x="262.2" y="94.0" font-size="9.74" fill="#000000" font-weight="normal" font-style="normal" text-anchor="start">+ structure</text>
+<rect x="206.0" y="100.4" width="27.2" height="8.2" rx="0" fill="#dfe8f3" stroke="none" stroke-width="0.6"/>
+<rect x="233.2" y="100.4" width="6.4" height="8.2" rx="0" fill="#7ea6d6" stroke="none" stroke-width="0.6"/>
+<text x="202.0" y="106.8" font-size="10.02" fill="#000000" font-weight="bold" font-style="normal" text-anchor="end">X</text>
+<text x="262.2" y="106.8" font-size="9.74" fill="#000000" font-weight="normal" font-style="normal" text-anchor="start">+ clay films</text>
+<rect x="206.0" y="113.2" width="33.6" height="8.2" rx="0" fill="#dfe8f3" stroke="none" stroke-width="0.6"/>
+<rect x="239.6" y="113.2" width="6.4" height="8.2" rx="0" fill="#7ea6d6" stroke="none" stroke-width="0.6"/>
+<text x="202.0" y="119.6" font-size="10.02" fill="#000000" font-weight="bold" font-style="normal" text-anchor="end">Y</text>
+<text x="262.2" y="119.6" font-size="9.74" fill="#000000" font-weight="normal" font-style="normal" text-anchor="start">+ Na, designations</text>
+<rect x="206.0" y="126.0" width="40.0" height="8.2" rx="0" fill="#dfe8f3" stroke="none" stroke-width="0.6"/>
+<rect x="246.0" y="126.0" width="11.2" height="8.2" rx="0" fill="#7ea6d6" stroke="none" stroke-width="0.6"/>
+<text x="202.0" y="132.4" font-size="10.02" fill="#000000" font-weight="bold" font-style="normal" text-anchor="end">Z–Z12</text>
+<text x="262.2" y="132.4" font-size="9.74" fill="#000000" font-weight="normal" font-style="normal" text-anchor="start">+ all the rest</text>
+<text x="180.0" y="146.8" font-size="9.59" fill="#000000" font-weight="normal" font-style="normal" text-anchor="start">Nested: each scenario adds one group</text>
+<text x="180.0" y="157.7" font-size="9.59" fill="#000000" font-weight="normal" font-style="normal" text-anchor="start">of attributes to the one before. A–H:</text>
+<text x="180.0" y="168.7" font-size="9.59" fill="#000000" font-weight="normal" font-style="normal" text-anchor="start">all measured data, with regimes recorded</text>
+<text x="180.0" y="179.6" font-size="9.59" fill="#000000" font-weight="normal" font-style="normal" text-anchor="start">(D–F) or derived from climate (G, H).</text>
+<text x="382.0" y="50.0" font-size="10.72" fill="#000000" font-weight="bold" font-style="normal" text-anchor="start">3  The key: first match</text>
 <line x1="387.0" y1="63.0" x2="387.0" y2="139.8" stroke="#d9d6cd" stroke-width="1.4"/>
 <line x1="384.4" y1="60.4" x2="389.6" y2="65.6" stroke="#6b6a64" stroke-width="1.1"/>
 <line x1="384.4" y1="65.6" x2="389.6" y2="60.4" stroke="#6b6a64" stroke-width="1.1"/>
-<text x="396.0" y="65.4" font-size="9.31" fill="#6b6a64" font-weight="normal" font-style="normal" text-anchor="start">Gelisols</text>
+<text x="396.0" y="65.4" font-size="10.16" fill="#000000" font-weight="normal" font-style="normal" text-anchor="start">Gelisols</text>
 <line x1="384.4" y1="70.0" x2="389.6" y2="75.2" stroke="#6b6a64" stroke-width="1.1"/>
 <line x1="384.4" y1="75.2" x2="389.6" y2="70.0" stroke="#6b6a64" stroke-width="1.1"/>
-<text x="396.0" y="75.0" font-size="9.31" fill="#6b6a64" font-weight="normal" font-style="normal" text-anchor="start">Histosols</text>
+<text x="396.0" y="75.0" font-size="10.16" fill="#000000" font-weight="normal" font-style="normal" text-anchor="start">Histosols</text>
 <line x1="384.4" y1="79.6" x2="389.6" y2="84.8" stroke="#6b6a64" stroke-width="1.1"/>
 <line x1="384.4" y1="84.8" x2="389.6" y2="79.6" stroke="#6b6a64" stroke-width="1.1"/>
-<text x="396.0" y="84.6" font-size="9.31" fill="#6b6a64" font-weight="normal" font-style="normal" text-anchor="start">Spodosols</text>
+<text x="396.0" y="84.6" font-size="10.16" fill="#000000" font-weight="normal" font-style="normal" text-anchor="start">Spodosols</text>
 <circle cx="387.0" cy="91.8" r="2.9" fill="white" stroke="#c9b04a" stroke-width="1.3"/>
-<text x="387.0" y="94.0" font-size="7.34" fill="#8c7a2a" font-weight="bold" font-style="normal" text-anchor="middle">?</text>
-<text x="396.0" y="94.2" font-size="9.31" fill="#6b6a64" font-weight="normal" font-style="normal" text-anchor="start">Andisols</text>
+<text x="387.0" y="94.0" font-size="8.18" fill="#8c7a2a" font-weight="bold" font-style="normal" text-anchor="middle">?</text>
+<text x="396.0" y="94.2" font-size="10.16" fill="#000000" font-weight="normal" font-style="normal" text-anchor="start">Andisols</text>
 <line x1="384.4" y1="98.8" x2="389.6" y2="104.0" stroke="#6b6a64" stroke-width="1.1"/>
 <line x1="384.4" y1="104.0" x2="389.6" y2="98.8" stroke="#6b6a64" stroke-width="1.1"/>
-<text x="396.0" y="103.8" font-size="9.31" fill="#6b6a64" font-weight="normal" font-style="normal" text-anchor="start">Oxisols</text>
+<text x="396.0" y="103.8" font-size="10.16" fill="#000000" font-weight="normal" font-style="normal" text-anchor="start">Oxisols</text>
 <line x1="384.4" y1="108.4" x2="389.6" y2="113.6" stroke="#6b6a64" stroke-width="1.1"/>
 <line x1="384.4" y1="113.6" x2="389.6" y2="108.4" stroke="#6b6a64" stroke-width="1.1"/>
-<text x="396.0" y="113.4" font-size="9.31" fill="#6b6a64" font-weight="normal" font-style="normal" text-anchor="start">Vertisols</text>
+<text x="396.0" y="113.4" font-size="10.16" fill="#000000" font-weight="normal" font-style="normal" text-anchor="start">Vertisols</text>
 <line x1="384.4" y1="118.0" x2="389.6" y2="123.2" stroke="#6b6a64" stroke-width="1.1"/>
 <line x1="384.4" y1="123.2" x2="389.6" y2="118.0" stroke="#6b6a64" stroke-width="1.1"/>
-<text x="396.0" y="123.0" font-size="9.31" fill="#6b6a64" font-weight="normal" font-style="normal" text-anchor="start">Aridisols</text>
+<text x="396.0" y="123.0" font-size="10.16" fill="#000000" font-weight="normal" font-style="normal" text-anchor="start">Aridisols</text>
 <line x1="384.4" y1="127.6" x2="389.6" y2="132.8" stroke="#6b6a64" stroke-width="1.1"/>
 <line x1="384.4" y1="132.8" x2="389.6" y2="127.6" stroke="#6b6a64" stroke-width="1.1"/>
-<text x="396.0" y="132.6" font-size="9.31" fill="#6b6a64" font-weight="normal" font-style="normal" text-anchor="start">Ultisols</text>
+<text x="396.0" y="132.6" font-size="10.16" fill="#000000" font-weight="normal" font-style="normal" text-anchor="start">Ultisols</text>
 <circle cx="387.0" cy="139.8" r="3.2" fill="#2f6db5" stroke="none" stroke-width="0.6"/>
-<text x="396.0" y="142.2" font-size="9.31" fill="#1c1c1a" font-weight="bold" font-style="normal" text-anchor="start">Mollisols</text>
+<text x="396.0" y="142.2" font-size="10.16" fill="#000000" font-weight="bold" font-style="normal" text-anchor="start">Mollisols</text>
 <circle cx="387.0" cy="149.4" r="1.3" fill="#d9d6cd" stroke="none" stroke-width="0.6"/>
-<text x="396.0" y="151.8" font-size="9.31" fill="#9d9b93" font-weight="normal" font-style="normal" text-anchor="start">Alfisols</text>
+<text x="396.0" y="151.8" font-size="10.16" fill="#000000" font-weight="normal" font-style="normal" text-anchor="start">Alfisols</text>
 <circle cx="387.0" cy="159.0" r="1.3" fill="#d9d6cd" stroke="none" stroke-width="0.6"/>
-<text x="396.0" y="161.4" font-size="9.31" fill="#9d9b93" font-weight="normal" font-style="normal" text-anchor="start">Inceptisols</text>
+<text x="396.0" y="161.4" font-size="10.16" fill="#000000" font-weight="normal" font-style="normal" text-anchor="start">Inceptisols</text>
 <circle cx="387.0" cy="168.6" r="1.3" fill="#d9d6cd" stroke="none" stroke-width="0.6"/>
-<text x="396.0" y="171.0" font-size="9.31" fill="#9d9b93" font-weight="normal" font-style="normal" text-anchor="start">Entisols</text>
-<text x="444.0" y="94.2" font-size="8.47" fill="#8c7a2a" font-weight="normal" font-style="italic" text-anchor="start">undecided: go on</text>
-<text x="444.0" y="142.2" font-size="8.47" fill="#2f6db5" font-weight="bold" font-style="normal" text-anchor="start">passes: assigned</text>
-<text x="444.0" y="161.4" font-size="8.47" fill="#9d9b93" font-weight="normal" font-style="italic" text-anchor="start">not tested</text>
+<text x="396.0" y="171.0" font-size="10.16" fill="#000000" font-weight="normal" font-style="normal" text-anchor="start">Entisols</text>
+<text x="448.0" y="94.2" font-size="9.31" fill="#8c7a2a" font-weight="normal" font-style="italic" text-anchor="start">undecided: go on</text>
+<text x="446.0" y="142.2" font-size="9.31" fill="#2f6db5" font-weight="bold" font-style="normal" text-anchor="start">passes: assigned</text>
+<text x="450.0" y="161.4" font-size="9.31" fill="#000000" font-weight="normal" font-style="italic" text-anchor="start">not tested</text>
 <circle cx="387.0" cy="181.2" r="3.2" fill="#2f6db5" stroke="none" stroke-width="0.6"/>
-<text x="393.0" y="183.5" font-size="8.47" fill="#6b6a64" font-weight="normal" font-style="normal" text-anchor="start">pass</text>
+<text x="393.0" y="183.5" font-size="9.31" fill="#000000" font-weight="normal" font-style="normal" text-anchor="start">pass</text>
 <line x1="418.4" y1="178.6" x2="423.6" y2="183.8" stroke="#6b6a64" stroke-width="1.1"/>
 <line x1="418.4" y1="183.8" x2="423.6" y2="178.6" stroke="#6b6a64" stroke-width="1.1"/>
-<text x="427.0" y="183.5" font-size="8.47" fill="#6b6a64" font-weight="normal" font-style="normal" text-anchor="start">fail</text>
+<text x="427.0" y="183.5" font-size="9.31" fill="#000000" font-weight="normal" font-style="normal" text-anchor="start">fail</text>
 <circle cx="455.0" cy="181.2" r="2.9" fill="white" stroke="#c9b04a" stroke-width="1.3"/>
-<text x="455.0" y="183.4" font-size="7.34" fill="#8c7a2a" font-weight="bold" font-style="normal" text-anchor="middle">?</text>
-<text x="461.0" y="183.5" font-size="8.47" fill="#6b6a64" font-weight="normal" font-style="normal" text-anchor="start">undecided</text>
-<text x="528.0" y="50.0" font-size="9.88" fill="#6b6a64" font-weight="bold" font-style="normal" text-anchor="start">4  Against the record</text>
-<text x="528.0" y="64.0" font-size="9.03" fill="#6b6a64" font-weight="normal" font-style="normal" text-anchor="start">The trace says where the path</text>
-<text x="528.0" y="75.3" font-size="9.03" fill="#6b6a64" font-weight="normal" font-style="normal" text-anchor="start">left the recorded order (Eq. 14):</text>
+<text x="455.0" y="183.4" font-size="8.18" fill="#8c7a2a" font-weight="bold" font-style="normal" text-anchor="middle">?</text>
+<text x="461.0" y="183.5" font-size="9.31" fill="#000000" font-weight="normal" font-style="normal" text-anchor="start">undecided</text>
+<text x="528.0" y="50.0" font-size="10.72" fill="#000000" font-weight="bold" font-style="normal" text-anchor="start">4  Against the record</text>
+<text x="528.0" y="64.0" font-size="9.88" fill="#000000" font-weight="normal" font-style="normal" text-anchor="start">The trace says where the path</text>
+<text x="528.0" y="75.3" font-size="9.88" fill="#000000" font-weight="normal" font-style="normal" text-anchor="start">left the recorded order (Eq. 14):</text>
 <rect x="528.0" y="85.0" width="11.0" height="11.0" rx="1.5" fill="#2f6db5" stroke="none" stroke-width="0.6"/>
-<text x="544.0" y="93.6" font-size="9.45" fill="#1c1c1a" font-weight="normal" font-style="normal" text-anchor="start">keyed to the recorded order</text>
+<text x="544.0" y="93.6" font-size="10.30" fill="#000000" font-weight="normal" font-style="normal" text-anchor="start">keyed to the recorded order</text>
 <rect x="528.0" y="102.0" width="11.0" height="11.0" rx="1.5" fill="#e0913a" stroke="none" stroke-width="0.6"/>
-<text x="544.0" y="110.6" font-size="9.45" fill="#1c1c1a" font-weight="normal" font-style="normal" text-anchor="start">another order passed first</text>
+<text x="544.0" y="110.6" font-size="10.30" fill="#000000" font-weight="normal" font-style="normal" text-anchor="start">another order passed first</text>
 <rect x="528.0" y="119.0" width="11.0" height="11.0" rx="1.5" fill="#b8453a" stroke="none" stroke-width="0.6"/>
-<text x="544.0" y="127.6" font-size="9.45" fill="#1c1c1a" font-weight="normal" font-style="normal" text-anchor="start">recorded order failed</text>
+<text x="544.0" y="127.6" font-size="10.30" fill="#000000" font-weight="normal" font-style="normal" text-anchor="start">recorded order failed</text>
 <rect x="528.0" y="136.0" width="11.0" height="11.0" rx="1.5" fill="#c9b04a" stroke="none" stroke-width="0.6"/>
-<text x="544.0" y="144.6" font-size="9.45" fill="#1c1c1a" font-weight="normal" font-style="normal" text-anchor="start">recorded order undecided</text>
-<text x="528.0" y="168.0" font-size="9.03" fill="#6b6a64" font-weight="normal" font-style="normal" text-anchor="start">Scored as accuracy, kappa and</text>
-<text x="528.0" y="179.3" font-size="9.03" fill="#6b6a64" font-weight="normal" font-style="normal" text-anchor="start">recall, with 95% intervals from</text>
-<text x="528.0" y="190.6" font-size="9.03" fill="#6b6a64" font-weight="normal" font-style="normal" text-anchor="start">a bootstrap of whole MLRAs.</text>
+<text x="544.0" y="144.6" font-size="10.30" fill="#000000" font-weight="normal" font-style="normal" text-anchor="start">recorded order undecided</text>
+<text x="528.0" y="168.0" font-size="9.88" fill="#000000" font-weight="normal" font-style="normal" text-anchor="start">Scored as accuracy, kappa and</text>
+<text x="528.0" y="179.3" font-size="9.88" fill="#000000" font-weight="normal" font-style="normal" text-anchor="start">recall, with 95% intervals from</text>
+<text x="528.0" y="190.6" font-size="9.88" fill="#000000" font-weight="normal" font-style="normal" text-anchor="start">a bootstrap of whole MLRAs.</text>
 <line x1="164.0" y1="47.5" x2="175.0" y2="47.5" stroke="#9d9b93" stroke-width="0.8" marker-end="url(#arr)"/>
 <line x1="366.0" y1="47.5" x2="377.0" y2="47.5" stroke="#9d9b93" stroke-width="0.8" marker-end="url(#arr)"/>
 <line x1="512.0" y1="47.5" x2="523.0" y2="47.5" stroke="#9d9b93" stroke-width="0.8" marker-end="url(#arr)"/>
 <line x1="0.0" y1="212.0" x2="680.0" y2="212.0" stroke="#d9d6cd" stroke-width="0.6"/>
-<text x="0.0" y="226.0" font-size="13.40" fill="#1c1c1a" font-weight="bold" font-style="normal" text-anchor="start">b</text>
-<text x="13.0" y="226.0" font-size="11.99" fill="#1c1c1a" font-weight="bold" font-style="normal" text-anchor="start">Mapping the order: direct or through the diagnostics?</text>
-<text x="0.0" y="239.0" font-size="9.59" fill="#6b6a64" font-weight="normal" font-style="normal" text-anchor="start">12,660 pedons with recorded diagnostic features in 247 MLRAs; models fitted on nine folds, scored on the tenth</text>
-<text x="0.0" y="262.0" font-size="9.88" fill="#6b6a64" font-weight="bold" font-style="normal" text-anchor="start">Covariates, 1 km grid</text>
-<text x="0.0" y="276.0" font-size="9.17" fill="#1c1c1a" font-weight="normal" font-style="normal" text-anchor="start"><tspan font-weight="bold">climate</tspan>  PRISM normals, aridity</text>
-<text x="0.0" y="289.0" font-size="9.17" fill="#1c1c1a" font-weight="normal" font-style="normal" text-anchor="start"><tspan font-weight="bold">relief</tspan>  GMTED2010, terrain</text>
-<text x="0.0" y="302.0" font-size="9.17" fill="#1c1c1a" font-weight="normal" font-style="normal" text-anchor="start"><tspan font-weight="bold">vegetation</tspan>  MODIS EVI</text>
-<text x="0.0" y="315.1" font-size="9.17" fill="#1c1c1a" font-weight="normal" font-style="normal" text-anchor="start"><tspan font-weight="bold">geology</tspan>  SGMC lithology</text>
-<text x="0.0" y="328.1" font-size="9.17" fill="#1c1c1a" font-weight="normal" font-style="normal" text-anchor="start"><tspan font-weight="bold">land cover</tspan>  Annual NLCD</text>
-<text x="0.0" y="350.0" font-size="8.61" fill="#6b6a64" font-weight="normal" font-style="italic" text-anchor="start">SOLUS and SSURGO not used:</text>
-<text x="0.0" y="359.0" font-size="8.61" fill="#6b6a64" font-weight="normal" font-style="italic" text-anchor="start">they were made with these pedons</text>
-<text x="150.0" y="254.0" font-size="9.88" fill="#6b6a64" font-weight="bold" font-style="normal" text-anchor="start">Direct</text>
+<text x="0.0" y="226.0" font-size="14.25" fill="#000000" font-weight="bold" font-style="normal" text-anchor="start">b</text>
+<text x="13.0" y="226.0" font-size="12.84" fill="#000000" font-weight="bold" font-style="normal" text-anchor="start">Mapping the order: direct or through the diagnostics?</text>
+<text x="0.0" y="239.0" font-size="10.44" fill="#000000" font-weight="normal" font-style="normal" text-anchor="start">12,660 pedons with recorded diagnostic features in 247 MLRAs; models fitted on nine folds, scored on the tenth</text>
+<text x="0.0" y="262.0" font-size="10.72" fill="#000000" font-weight="bold" font-style="normal" text-anchor="start">Covariates, 1 km grid</text>
+<text x="0.0" y="276.0" font-size="10.02" fill="#000000" font-weight="normal" font-style="normal" text-anchor="start"><tspan font-weight="bold">climate</tspan>  PRISM normals, aridity</text>
+<text x="0.0" y="289.0" font-size="10.02" fill="#000000" font-weight="normal" font-style="normal" text-anchor="start"><tspan font-weight="bold">relief</tspan>  GMTED2010, terrain</text>
+<text x="0.0" y="302.0" font-size="10.02" fill="#000000" font-weight="normal" font-style="normal" text-anchor="start"><tspan font-weight="bold">vegetation</tspan>  MODIS EVI</text>
+<text x="0.0" y="315.1" font-size="10.02" fill="#000000" font-weight="normal" font-style="normal" text-anchor="start"><tspan font-weight="bold">geology</tspan>  SGMC lithology</text>
+<text x="0.0" y="328.1" font-size="10.02" fill="#000000" font-weight="normal" font-style="normal" text-anchor="start"><tspan font-weight="bold">land cover</tspan>  Annual NLCD</text>
+<text x="0.0" y="350.0" font-size="9.45" fill="#000000" font-weight="normal" font-style="italic" text-anchor="start">SOLUS and SSURGO not used:</text>
+<text x="0.0" y="359.0" font-size="9.45" fill="#000000" font-weight="normal" font-style="italic" text-anchor="start">they were made with these pedons</text>
+<text x="150.0" y="254.0" font-size="10.72" fill="#000000" font-weight="bold" font-style="normal" text-anchor="start">Direct</text>
 <rect x="150.0" y="258.0" width="166.0" height="30.0" rx="3" fill="white" stroke="#d9d6cd" stroke-width="0.7"/>
 <rect x="150.0" y="258.0" width="2.4" height="30.0" rx="0" fill="#6b6a64" stroke="none" stroke-width="0.6"/>
-<text x="158.0" y="269.0" font-size="9.88" fill="#1c1c1a" font-weight="bold" font-style="normal" text-anchor="start">Random forest</text>
-<text x="158.0" y="279.0" font-size="8.89" fill="#6b6a64" font-weight="normal" font-style="normal" text-anchor="start">order probabilities p̂(c | z)</text>
-<text x="150.0" y="304.0" font-size="9.88" fill="#2f6db5" font-weight="bold" font-style="normal" text-anchor="start">Hybrid</text>
+<text x="158.0" y="269.0" font-size="10.72" fill="#000000" font-weight="bold" font-style="normal" text-anchor="start">Random forest</text>
+<text x="158.0" y="279.0" font-size="9.74" fill="#000000" font-weight="normal" font-style="normal" text-anchor="start">order probabilities p̂(c | z)</text>
+<text x="150.0" y="304.0" font-size="10.72" fill="#2f6db5" font-weight="bold" font-style="normal" text-anchor="start">Hybrid</text>
 <rect x="150.0" y="308.0" width="166.0" height="62.0" rx="3" fill="white" stroke="#d9d6cd" stroke-width="0.7"/>
 <rect x="150.0" y="308.0" width="2.4" height="62.0" rx="0" fill="#2f6db5" stroke="none" stroke-width="0.6"/>
-<text x="158.0" y="319.0" font-size="9.88" fill="#1c1c1a" font-weight="bold" font-style="normal" text-anchor="start">Eight binary forests</text>
-<text x="158.0" y="329.0" font-size="8.89" fill="#6b6a64" font-weight="normal" font-style="normal" text-anchor="start">organic, spodic, andic, slickensides,</text>
-<text x="158.0" y="340.1" font-size="8.89" fill="#6b6a64" font-weight="normal" font-style="normal" text-anchor="start">argillic-type, mollic, Inceptisol-</text>
-<text x="158.0" y="351.2" font-size="8.89" fill="#6b6a64" font-weight="normal" font-style="normal" text-anchor="start">type, low base saturation; in a</text>
-<text x="158.0" y="362.3" font-size="8.89" fill="#6b6a64" font-weight="normal" font-style="normal" text-anchor="start">chain or independent</text>
+<text x="158.0" y="319.0" font-size="10.72" fill="#000000" font-weight="bold" font-style="normal" text-anchor="start">Eight binary forests</text>
+<text x="158.0" y="329.0" font-size="9.74" fill="#000000" font-weight="normal" font-style="normal" text-anchor="start">organic, spodic, andic, slickensides,</text>
+<text x="158.0" y="340.1" font-size="9.74" fill="#000000" font-weight="normal" font-style="normal" text-anchor="start">argillic-type, mollic, Inceptisol-</text>
+<text x="158.0" y="351.2" font-size="9.74" fill="#000000" font-weight="normal" font-style="normal" text-anchor="start">type, low base saturation; in a</text>
+<text x="158.0" y="362.3" font-size="9.74" fill="#000000" font-weight="normal" font-style="normal" text-anchor="start">chain or independent</text>
 <rect x="332.0" y="308.0" width="142.0" height="62.0" rx="3" fill="white" stroke="#d9d6cd" stroke-width="0.7"/>
 <rect x="332.0" y="308.0" width="2.4" height="62.0" rx="0" fill="#2f6db5" stroke="none" stroke-width="0.6"/>
-<text x="340.0" y="319.0" font-size="9.88" fill="#1c1c1a" font-weight="bold" font-style="normal" text-anchor="start">First-match rule ρ(d, α)</text>
-<text x="340.0" y="329.0" font-size="8.89" fill="#6b6a64" font-weight="normal" font-style="normal" text-anchor="start">organic → Histosols</text>
-<text x="340.0" y="340.1" font-size="8.89" fill="#6b6a64" font-weight="normal" font-style="normal" text-anchor="start">spodic → Spodosols</text>
-<text x="340.0" y="351.2" font-size="8.89" fill="#6b6a64" font-weight="normal" font-style="normal" text-anchor="start">…</text>
-<text x="340.0" y="362.3" font-size="8.89" fill="#6b6a64" font-weight="normal" font-style="normal" text-anchor="start">otherwise → Entisols</text>
+<text x="340.0" y="319.0" font-size="10.72" fill="#000000" font-weight="bold" font-style="normal" text-anchor="start">First-match rule ρ(d, α)</text>
+<text x="340.0" y="329.0" font-size="9.74" fill="#000000" font-weight="normal" font-style="normal" text-anchor="start">organic → Histosols</text>
+<text x="340.0" y="340.1" font-size="9.74" fill="#000000" font-weight="normal" font-style="normal" text-anchor="start">spodic → Spodosols</text>
+<text x="340.0" y="351.2" font-size="9.74" fill="#000000" font-weight="normal" font-style="normal" text-anchor="start">…</text>
+<text x="340.0" y="362.3" font-size="9.74" fill="#000000" font-weight="normal" font-style="normal" text-anchor="start">otherwise → Entisols</text>
 <line x1="317.0" y1="339.0" x2="330.0" y2="339.0" stroke="#9d9b93" stroke-width="0.8" marker-end="url(#arr)"/>
 <path d="M 132 306 C 140 306, 136 273, 148 273" fill="none" stroke="#9d9b93" stroke-width="0.8" marker-end="url(#arr)"/>
 <path d="M 132 306 C 140 306, 136 339, 148 339" fill="none" stroke="#9d9b93" stroke-width="0.8" marker-end="url(#arr)"/>
-<text x="332.0" y="381.0" font-size="8.61" fill="#6b6a64" font-weight="normal" font-style="normal" text-anchor="start">probabilities from 25 draws (Eq. 22)</text>
-<text x="332.0" y="390.0" font-size="8.61" fill="#6b6a64" font-weight="normal" font-style="normal" text-anchor="start">or summed over 256 states (Eq. 27)</text>
-<text x="494.0" y="262.0" font-size="9.88" fill="#6b6a64" font-weight="bold" font-style="normal" text-anchor="start">Scored on held-out pedons</text>
+<text x="332.0" y="381.0" font-size="9.45" fill="#000000" font-weight="normal" font-style="normal" text-anchor="start">probabilities from 25 draws (Eq. 22)</text>
+<text x="332.0" y="390.0" font-size="9.45" fill="#000000" font-weight="normal" font-style="normal" text-anchor="start">or summed over 256 states (Eq. 27)</text>
+<text x="494.0" y="262.0" font-size="10.72" fill="#000000" font-weight="bold" font-style="normal" text-anchor="start">Scored on held-out pedons</text>
 <rect x="494.0" y="272.0" width="52.0" height="38.0" rx="0" fill="#f4f2ed" stroke="none" stroke-width="0.6"/>
 <circle cx="511.5" cy="279.1" r="1.1" fill="#b7b2a5" stroke="none" stroke-width="0.6"/>
 <circle cx="499.5" cy="292.2" r="1.1" fill="#b7b2a5" stroke="none" stroke-width="0.6"/>
@@ -227,8 +227,8 @@
 <circle cx="527.7" cy="304.9" r="1.1" fill="#b7b2a5" stroke="none" stroke-width="0.6"/>
 <circle cx="532.0" cy="290.3" r="1.1" fill="#b7b2a5" stroke="none" stroke-width="0.6"/>
 <circle cx="533.9" cy="285.3" r="1.1" fill="#b7b2a5" stroke="none" stroke-width="0.6"/>
-<text x="520.0" y="320.0" font-size="9.03" fill="#1c1c1a" font-weight="bold" font-style="normal" text-anchor="middle">random</text>
-<text x="520.0" y="328.5" font-size="8.32" fill="#6b6a64" font-weight="normal" font-style="normal" text-anchor="middle">by location</text>
+<text x="520.0" y="320.0" font-size="9.88" fill="#000000" font-weight="bold" font-style="normal" text-anchor="middle">random</text>
+<text x="520.0" y="328.5" font-size="9.17" fill="#000000" font-weight="normal" font-style="normal" text-anchor="middle">by location</text>
 <rect x="556.0" y="272.0" width="52.0" height="38.0" rx="0" fill="#f4f2ed" stroke="none" stroke-width="0.6"/>
 <rect x="556.4" y="272.4" width="7.9" height="8.7" rx="0" fill="#d8d3c7" stroke="none" stroke-width="0.6"/>
 <rect x="556.4" y="281.9" width="7.9" height="8.7" rx="0" fill="#e2ded4" stroke="none" stroke-width="0.6"/>
@@ -254,19 +254,19 @@
 <rect x="599.7" y="281.9" width="7.9" height="8.7" rx="0" fill="#c9c3b5" stroke="none" stroke-width="0.6"/>
 <rect x="599.7" y="291.4" width="7.9" height="8.7" rx="0" fill="#d8d3c7" stroke="none" stroke-width="0.6"/>
 <rect x="599.7" y="300.9" width="7.9" height="8.7" rx="0" fill="#e2ded4" stroke="none" stroke-width="0.6"/>
-<text x="582.0" y="320.0" font-size="9.03" fill="#1c1c1a" font-weight="bold" font-style="normal" text-anchor="middle">whole MLRAs</text>
-<text x="582.0" y="328.5" font-size="8.32" fill="#6b6a64" font-weight="normal" font-style="normal" text-anchor="middle">by MLRA</text>
+<text x="582.0" y="320.0" font-size="9.88" fill="#000000" font-weight="bold" font-style="normal" text-anchor="middle">whole MLRAs</text>
+<text x="582.0" y="328.5" font-size="9.17" fill="#000000" font-weight="normal" font-style="normal" text-anchor="middle">by MLRA</text>
 <rect x="618.0" y="272.0" width="52.0" height="38.0" rx="0" fill="#f4f2ed" stroke="none" stroke-width="0.6"/>
 <rect x="618.0" y="272.0" width="19.8" height="20.9" rx="0" fill="#c9c3b5" stroke="none" stroke-width="0.6"/>
 <rect x="637.8" y="272.0" width="32.2" height="17.1" rx="0" fill="#d8d3c7" stroke="none" stroke-width="0.6"/>
 <rect x="618.0" y="292.9" width="28.6" height="17.1" rx="0" fill="#2f6db5" stroke="none" stroke-width="0.6"/>
 <rect x="646.6" y="289.1" width="23.4" height="20.9" rx="0" fill="#e2ded4" stroke="none" stroke-width="0.6"/>
-<text x="644.0" y="320.0" font-size="9.03" fill="#1c1c1a" font-weight="bold" font-style="normal" text-anchor="middle">ten regions</text>
-<text x="644.0" y="328.5" font-size="8.32" fill="#6b6a64" font-weight="normal" font-style="normal" text-anchor="middle">by k-means</text>
-<text x="494.0" y="346.0" font-size="8.89" fill="#6b6a64" font-weight="normal" font-style="normal" text-anchor="start">Hybrid minus direct: Δ accuracy and</text>
-<text x="494.0" y="357.1" font-size="8.89" fill="#6b6a64" font-weight="normal" font-style="normal" text-anchor="start">Δ log loss, paired, with a cluster</text>
-<text x="494.0" y="368.2" font-size="8.89" fill="#6b6a64" font-weight="normal" font-style="normal" text-anchor="start">bootstrap; the win rule (Eq. 26) was</text>
-<text x="494.0" y="379.3" font-size="8.89" fill="#6b6a64" font-weight="normal" font-style="normal" text-anchor="start">fixed before the run.</text>
+<text x="644.0" y="320.0" font-size="9.88" fill="#000000" font-weight="bold" font-style="normal" text-anchor="middle">ten regions</text>
+<text x="644.0" y="328.5" font-size="9.17" fill="#000000" font-weight="normal" font-style="normal" text-anchor="middle">by k-means</text>
+<text x="494.0" y="346.0" font-size="9.74" fill="#000000" font-weight="normal" font-style="normal" text-anchor="start">Hybrid minus direct: Δ accuracy and</text>
+<text x="494.0" y="357.1" font-size="9.74" fill="#000000" font-weight="normal" font-style="normal" text-anchor="start">Δ log loss, paired, with a cluster</text>
+<text x="494.0" y="368.2" font-size="9.74" fill="#000000" font-weight="normal" font-style="normal" text-anchor="start">bootstrap; the win rule (Eq. 26) was</text>
+<text x="494.0" y="379.3" font-size="9.74" fill="#000000" font-weight="normal" font-style="normal" text-anchor="start">fixed before the run.</text>
 <path d="M 318 273 L 464 273 L 464 292 L 486 292" fill="none" stroke="#9d9b93" stroke-width="0.8" marker-end="url(#arr)"/>
 <path d="M 476 339 L 464 339 L 464 292 L 486 292" fill="none" stroke="#9d9b93" stroke-width="0.8" marker-end="url(#arr)"/>
 </svg>

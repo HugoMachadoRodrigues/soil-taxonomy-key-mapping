@@ -16,7 +16,7 @@ double-anonymous review):
   manuscript.docx  anonymous manuscript: title, Core Ideas, abstract, plain language summary,
                    abbreviations, text with tables and figures at first mention, data availability,
                    generative AI declaration, references. US Letter, 1 inch margins, 12 pt,
-                   double spaced, continuous line numbers and page numbers; the paragraph styles
+                   1.15 line spacing, continuous line numbers and page numbers; the paragraph styles
                    come from template/Copernicus_Word_template.docx, reset at build time. APA 7
                    author-year citations and references (template/apa.csl, pandoc citeproc)
   manuscript.pdf   PDF of the Word file (LibreOffice)
@@ -388,8 +388,8 @@ STYLE_MAP = {"BodyText": "", "FirstParagraph": "", "Compact": "", "Bibliography"
 
 
 def make_reference(src, dst):
-    """Reference docx for SSSAJ: the template's styles with Normal at 12 pt, double spaced and left
-    aligned, captions at 11 pt and not bold, US Letter with 1 inch margins, continuous line numbers
+    """Reference docx for SSSAJ: the template's styles with Normal at 12 pt, 1.15 line spacing, 6 pt after each
+    paragraph and justified, captions at 11 pt and not bold, US Letter with 1 inch margins, continuous line numbers
     and the template's page-number footer; US English."""
     import zipfile
     zin = zipfile.ZipFile(src)
@@ -401,17 +401,18 @@ def make_reference(src, dst):
         m = re.search(rf'<w:style [^>]*w:styleId="{sid}".*?</w:style>', sty, re.S)
         sty = sty[:m.start()] + f(m.group(0)) + sty[m.end():]
     patch("Normal", lambda x: x.replace('<w:szCs w:val="24"/>', '<w:sz w:val="24"/><w:szCs w:val="24"/>')
-          .replace('<w:spacing w:line="360" w:lineRule="auto"/><w:jc w:val="both"/>', '<w:spacing w:line="480" w:lineRule="auto"/><w:jc w:val="left"/>'))
-    patch("Caption", lambda x: x.replace("<w:b/><w:bCs/>", "").replace('w:val="18"', 'w:val="22"')
-          .replace('w:line="240"', 'w:before="120" w:line="480"'))
+          .replace('<w:spacing w:line="360" w:lineRule="auto"/><w:jc w:val="both"/>', '<w:spacing w:after="120" w:line="276" w:lineRule="auto"/><w:jc w:val="both"/>'))
+    patch("Caption", lambda x: x.replace("<w:b/><w:bCs/>", "").replace('w:val="18"', 'w:val="20"')
+          .replace('w:after="200" w:line="240"', 'w:before="60" w:after="160" w:line="240"'))
     for sid, sz in (("Heading1", 28), ("Heading2", 24), ("Heading3", 24)):
         patch(sid, lambda x, sz=sz: re.sub(r'<w:szCs w:val="\d+"/>', f'<w:sz w:val="{sz}"/><w:szCs w:val="{sz}"/>', x))
+        patch(sid, lambda x: re.sub(r'<w:spacing w:before="\d+" w:after="\d+"', '<w:spacing w:before="240" w:after="80"', x))
     sty = sty.replace('w:val="en-GB" w:eastAsia="en-GB"', 'w:val="en-US" w:eastAsia="en-US"')
     doc = re.sub(r'<w:pgSz [^>]*/>', '<w:pgSz w:w="12240" w:h="15840"/>', doc)
     doc = re.sub(r'<w:pgMar [^>]*/>', '<w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440" '
                  'w:header="720" w:footer="720" w:gutter="0"/>', doc)
     doc = re.sub(r'<w:lnNumType [^>]*/>', '<w:lnNumType w:countBy="1" w:distance="360" w:restart="continuous"/>', doc)
-    assert 'w:countBy="1"' in doc and 'w:h="15840"' in doc and 'w:line="480"' in sty
+    assert 'w:countBy="1"' in doc and 'w:h="15840"' in doc and 'w:line="276"' in sty
     with zipfile.ZipFile(dst, "w", zipfile.ZIP_DEFLATED) as zout:
         for item in zin.infolist():
             data = {"word/styles.xml": sty, "word/document.xml": doc}.get(item.filename)

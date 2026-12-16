@@ -24,17 +24,17 @@ steps <- data.table(
 steps[, `:=`(g = sapply(k, function(x) gain(x)$gain_pts), glo = sapply(k, function(x) gain(x)$lo), ghi = sapply(k, function(x) gain(x)$hi),
              end = sapply(to, function(x) acc(x)$estimate))]
 steps[, start := end - g]
-rowlab <- function(code, what) sprintf("<b>%s</b> <span style='color:%s'>+ %s</span>", code, ink2, what)
+rowlab <- function(code, what) sprintf("<b>%s</b> <span style='color:%s'>+ %s</span>", code, ink, what)
 D3 <- rbind(
-  data.table(row = sprintf("<b>S</b> <span style='color:%s'>13 properties of the kind SOLUS maps</span>", ink2), type = "level",
+  data.table(row = sprintf("<b>S</b> <span style='color:%s'>13 properties of the kind SOLUS maps</span>", ink), type = "level",
              start = 0, end = acc("S")$estimate, lo = acc("S")$lo, hi = acc("S")$hi,
              lab = sprintf("**%s** %s", f1(acc("S")$estimate), ci1(acc("S")$lo, acc("S")$hi))),
   steps[, .(row = rowlab(code, what), type = "gain", start, end, lo = NA_real_, hi = NA_real_,
             lab = sprintf("**+%s** %s", f1(g), ci1(glo, ghi)))],
-  data.table(row = sprintf("<b>Z12</b> <span style='color:%s'>everything the key reads, and the estimates</span>", ink2), type = "level",
+  data.table(row = sprintf("<b>Z12</b> <span style='color:%s'>everything the key reads, and the estimates</span>", ink), type = "level",
              start = 0, end = acc("Z12")$estimate, lo = acc("Z12")$lo, hi = acc("Z12")$hi,
              lab = sprintf("**%s** %s", f1(acc("Z12")$estimate), ci1(acc("Z12")$lo, acc("Z12")$hi))),
-  data.table(row = sprintf("<b>H</b> <span style='color:%s'>full data as the soilKey loader reads it</span>", ink2), type = "level",
+  data.table(row = sprintf("<b>H</b> <span style='color:%s'>full data as the soilKey loader reads it</span>", ink), type = "level",
              start = 0, end = acc("H")$estimate, lo = acc("H")$lo, hi = acc("H")$hi,
              lab = sprintf("**%s** %s", f1(acc("H")$estimate), ci1(acc("H")$lo, acc("H")$hi))))
 D3[, y := as.numeric(rev(seq_len(.N)))]; D3[row %like% "<b>Z12</b>|<b>H</b>", y := y - .5]
@@ -46,27 +46,27 @@ yr <- c(.3, max(D3$y) + 1.7)
 p3 <- ggplot(D3) +
   annotate("rect", xmin = mj$lo, xmax = mj$hi, ymin = yr[1], ymax = yr[2] - .55, fill = band) +
   annotate("segment", x = mj$estimate, xend = mj$estimate, y = yr[1], yend = yr[2] - .55, colour = ink3, linewidth = .35, linetype = "22") +
-  annotate("text", x = mj$estimate, y = yr[2] - .2, label = sprintf("always guess Mollisols  %s%%", f1(mj$estimate)),
-           size = pt(6.3), family = FONT, colour = ink2, hjust = .5) +
+  annotate("text", x = mj$estimate, y = yr[2] - .45, label = sprintf("always guess\nMollisols %s%%", f1(mj$estimate)),
+           size = pt(7.3), family = FONT, colour = ink, hjust = .5, vjust = 0, lineheight = .95) +
   annotate("rect", xmin = min(ex$lo), xmax = max(ex$hi), ymin = yr[1], ymax = yr[2] - .55, fill = "#f3ebe2") +
   annotate("segment", x = range(ex$est), xend = range(ex$est), y = yr[1], yend = yr[2] - .55, colour = EXPERT, linewidth = .35) +
-  annotate("text", x = max(ex$hi), y = yr[2] - .2, label = sprintf("two soil scientists agree  %s–%s%%", f1(min(ex$est)), f1(max(ex$est))),
-           size = pt(6.3), family = FONT, colour = ink2, hjust = 1) +
+  annotate("text", x = max(ex$hi), y = yr[2] - .45, label = sprintf("two soil scientists\nagree %s–%s%%", f1(min(ex$est)), f1(max(ex$est))),
+           size = pt(7.3), family = FONT, colour = ink, hjust = .75, vjust = 0, lineheight = .95) +
   geom_segment(data = conn, aes(x = x, xend = x, y = y0 - .3, yend = y1 + .3), colour = axisc, linewidth = .3, linetype = "21") +
   geom_rect(aes(xmin = start, xmax = end, ymin = y - .3, ymax = y + .3, fill = type)) +
   geom_errorbar(data = D3[type == "level"], aes(xmin = lo, xmax = hi, y = y), orientation = "y", width = .28, linewidth = .35, colour = ink) +
-  geom_richtext(data = D3, aes(x = -1.5, y = y, label = as.character(row)), hjust = 1, size = pt(6.8), family = FONT, colour = ink,
+  geom_richtext(data = D3, aes(x = -1.5, y = y, label = as.character(row)), hjust = 1, size = pt(7.8), family = FONT, colour = ink,
                 fill = NA, label.colour = NA, label.padding = unit(0, "mm")) +
-  geom_richtext(data = glab, aes(x = x + 1, y = y, label = lab), hjust = 0, size = pt(6.6), family = FONT, colour = ink,
+  geom_richtext(data = glab, aes(x = x + 1, y = y, label = lab), hjust = 0, size = pt(7.6), family = FONT, colour = ink,
                 fill = NA, label.colour = NA, label.padding = unit(0, "mm")) +
   scale_fill_manual(values = c(level = ACC, gain = GAIN), guide = "none") +
   scale_y_continuous(breaks = NULL, expand = c(0, 0)) +
   scale_x_continuous(breaks = seq(0, 100, 20), expand = c(0, 0), labels = function(x) paste0(x, "%")) +
   coord_cartesian(xlim = c(0, 100), ylim = yr, clip = "off") +
   labs(x = "Pedons keyed to their recorded order (26,726 pedons)", y = NULL,
-       caption = "Each row adds one group of attributes to the row above. Dark bars: accuracy; light bars: paired gain (points). Brackets: 95% interval, bootstrap of whole MLRAs.") +
-  theme_paper() + theme(axis.line.x = element_blank(), plot.margin = margin(2, 12, 2, 64 * 2.835), plot.caption = element_text(hjust = 0, size = 6.5, margin = margin(5, 0, 0, -64 * 2.835)))
-save_fig(p3, "attribute_ladder", 17, 8.4)
+       caption = "Each row adds one group of attributes to the row above. Dark bars: accuracy; light bars: paired gain (points).\nBrackets: 95% interval, bootstrap of whole MLRAs.") +
+  theme_paper() + theme(axis.line.x = element_blank(), plot.margin = margin(16, 12, 2, 76 * 2.835), plot.caption = element_text(hjust = 0, size = 7.5, lineheight = 1.15, margin = margin(5, 0, 0, -76 * 2.835)))
+save_fig(p3, "attribute_ladder", 17, 9.4)
 
 ## per-pedon data and clusters (as in 11_cluster_bootstrap.R) --------------------------------
 sc <- c(S = "S  SOLUS-type properties", X = "X  ladder up to clay films", Z12 = "Z12  everything the key reads", H = "H  full data, climate regimes")
@@ -108,16 +108,16 @@ d3[!is.na(xl) & k != kl[1] & lo < xl + half & hi > xl - half, xl := {
           fifelse(pmin(x1, lo - .5) - x0 >= 2 * half + 1, (x0 + pmin(x1, lo - .5)) / 2, NA_real_)) }]
 p4 <- ggplot(d3, aes(pct, olab)) +
   geom_col(aes(fill = k), position = position_stack(reverse = TRUE), width = .72, colour = paper, linewidth = .45) +
-  geom_text(data = d3[!is.na(xl)], aes(x = xl, label = sprintf("%.0f", pct), colour = k), size = pt(6), family = FONT, show.legend = FALSE) +
+  geom_text(data = d3[!is.na(xl)], aes(x = xl, label = sprintf("%.0f", pct), colour = k), size = pt(7), family = FONT, show.legend = FALSE) +
   geom_errorbar(data = d4[hi - lo > 0], aes(xmin = lo, xmax = hi, y = olab), orientation = "y", width = .4, linewidth = .28, colour = ink, inherit.aes = FALSE) +
   facet_wrap(~panel, nrow = 2) +
   scale_fill_manual(values = OUT, name = NULL) + scale_colour_manual(values = setNames(c(paper, ink, paper, ink), kl)) +
   scale_x_continuous(breaks = seq(0, 100, 25), expand = expansion(c(0, .01))) +
   guides(fill = guide_legend(nrow = 1, override.aes = list(colour = NA))) +
-  labs(x = "Pedons of each recorded order (%). Labels: shares of 15% or more. Black bar: 95% interval of the recall (bootstrap of whole MLRAs)", y = NULL) +
+  labs(x = "Pedons of each recorded order (%). Labels: shares of 15% or more.\nBlack bar: 95% interval of the recall (bootstrap of whole MLRAs)", y = NULL) +
   theme_paper() + theme(panel.grid.major.y = element_blank(), panel.spacing.x = unit(6, "mm"), panel.spacing.y = unit(3, "mm"),
     legend.position = "top", legend.justification = "left", legend.location = "plot", legend.margin = margin(0, 0, 2, 0),
-    legend.key.size = unit(2.8, "mm"), strip.text = element_text(size = 7.5), axis.line.x = element_blank())
+    legend.key.size = unit(2.8, "mm"), strip.text = element_text(size = 8.5), axis.line.x = element_blank())
 save_fig(p4, "key_outcomes", 17, 12.5)
 print(dcast(d4, ref_order ~ scenario, value.var = "recall"))
 
@@ -138,11 +138,11 @@ A5[, what2 := factor(what2, levels = rev(unique(what2)))]
 pa <- ggplot(A5, aes(est, what2)) +
   geom_errorbar(aes(xmin = lo, xmax = hi), orientation = "y", width = 0, linewidth = .6, colour = ink2) +
   geom_point(aes(fill = who), shape = 21, size = 2.2, colour = paper, stroke = .5) +
-  geom_text(aes(x = hi, label = f1(est)), hjust = -.35, size = pt(6.5), family = FONT, colour = ink) +
+  geom_text(aes(x = hi, label = f1(est)), hjust = -.35, size = pt(7.5), family = FONT, colour = ink) +
   facet_wrap(~set, ncol = 1) + scale_fill_manual(values = c(experts = EXPERT, key = OUTC[["correct"]]), guide = "none") +
   scale_x_continuous(limits = c(40, 100), breaks = seq(40, 100, 20), labels = function(x) paste0(x, "%"), expand = c(0, 0)) +
   labs(title = "(a) How often two classifications give the same order", x = "Same order (95% interval, bootstrap of whole MLRAs)", y = NULL) +
-  theme_paper() + theme(panel.grid.major.y = element_blank(), strip.text = element_text(face = "plain", colour = ink2, size = 7))
+  theme_paper() + theme(panel.grid.major.y = element_blank(), strip.text = element_text(face = "plain", colour = ink, size = 8))
 dis <- rbindlist(lapply(c(correlated = "correlated", laboratory = "laboratory"), function(nm) {
   a <- pick(paste0(nm, ", experts disagree: key = as sampled")); b <- pick(paste0(nm, ", experts disagree: key = ", nm))
   later <- pick(paste0(nm, ", experts disagree: second classification dated later"))$est
@@ -152,9 +152,9 @@ dis <- rbindlist(lapply(c(correlated = "correlated", laboratory = "laboratory"),
 dis[, k := factor(k, levels = c("as sampled", "second classification", "neither"))]
 pb <- ggplot(dis, aes(pct, set, fill = k)) +
   geom_col(position = position_stack(reverse = TRUE), width = .62, colour = paper, linewidth = .3) +
-  geom_text(aes(label = sprintf("%.0f%%", pct), colour = k), position = position_stack(vjust = .5, reverse = TRUE), size = pt(6.5), family = FONT, show.legend = FALSE) +
+  geom_text(aes(label = sprintf("%.0f%%", pct), colour = k), position = position_stack(vjust = .5, reverse = TRUE), size = pt(7.5), family = FONT, show.legend = FALSE) +
   geom_text(data = unique(dis[, .(set, later)]), aes(x = 101, y = set, label = sprintf("second is later\nin %.0f%%", later)), inherit.aes = FALSE,
-            hjust = 0, size = pt(6), family = FONT, colour = ink2, lineheight = .95) +
+            hjust = 0, size = pt(7), family = FONT, colour = ink, lineheight = .95) +
   scale_fill_manual(values = c(`as sampled` = OUTC[["correct"]], `second classification` = EXPERT, neither = "#d6d2c8"), name = "The key gives the order of:") +
   scale_colour_manual(values = c(`as sampled` = paper, `second classification` = paper, neither = ink)) +
   scale_x_continuous(breaks = seq(0, 100, 25), labels = function(x) paste0(x, "%"), expand = c(0, 0)) +

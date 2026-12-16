@@ -47,11 +47,11 @@ pa <- ggplot() + geom_sf(data = st, fill = land, colour = NA) + geom_sf(data = m
   scale_fill_gradient2(low = DIV[["neg"]], mid = DIV[["mid"]], high = DIV[["pos"]], midpoint = 0, limits = c(-40, 40), breaks = c(-40, -20, 0, 20, 40),
     labels = c("−40 or less", "−20", "0", "+20", "+40 or more"), name = "Hybrid minus direct accuracy in the MLRA (points; red: direct better, blue: hybrid better)") +
   scale_size_area(max_size = 5.5, breaks = c(10, 50, 200), name = "Pedons") + coord_sf(crs = 5070, datum = NA) +
-  labs(title = sprintf("(a) Whole MLRAs left out: the hybrid (chain, 25 draws) is better in %d MLRAs, worse in %d and tied in %d", nb[1], nb[2], nb[3])) +
+  labs(title = sprintf("(a) Whole MLRAs left out: hybrid (chain, 25 draws) better in %d MLRAs, worse in %d, tied in %d", nb[1], nb[2], nb[3])) +
   guides(fill = guide_colourbar(order = 1, title.position = "top", barwidth = unit(60, "mm"), barheight = unit(2.2, "mm")),
          size = guide_legend(order = 2, title.position = "top", override.aes = list(fill = "#b9b5aa", colour = paper))) +
   theme_paper() + theme(axis.text = element_blank(), axis.title = element_blank(), axis.title.x = element_blank(), axis.line.x = element_blank(), panel.grid = element_blank(),
-    legend.text = element_text(size = 6.3), legend.title = element_text(size = 6.8), legend.position = "bottom", legend.box.spacing = unit(1, "mm"),
+    legend.text = element_text(size = 7.3), legend.title = element_text(size = 7.8), legend.position = "bottom", legend.box.spacing = unit(1, "mm"),
     legend.spacing.x = unit(8, "mm"), legend.justification = "center", plot.margin = margin(4, 6, 12, 4))
 
 ## (b) intervals, from Table 5

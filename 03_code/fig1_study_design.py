@@ -14,7 +14,7 @@ W, H = 680, 396
 PT = 1.411
 
 FONT = "Helvetica Neue, Helvetica, Arial, sans-serif"
-INK, INK2, INK3, RULE, PALE = "#1c1c1a", "#6b6a64", "#9d9b93", "#d9d6cd", "#f4f2ed"
+INK, INK2, INK3, RULE, PALE = "#000000", "#6b6a64", "#9d9b93", "#d9d6cd", "#f4f2ed"
 OUTC = {"correct": "#2f6db5", "earlier": "#e0913a", "failed": "#b8453a", "undecided": "#c9b04a"}
 ACC, GAIN = "#1f4a7a", "#7ea6d6"
 HORIZON = [("A", "#5b4433", 22), ("Bt", "#9a5b3c", 34), ("BC", "#b88a5e", 18), ("C", "#d8c3a0", 22)]
@@ -28,6 +28,8 @@ def esc(s):
 
 def text(x, y, s, size=7, color=INK, weight="normal", anchor="start", style="normal", spacing=None):
     """One line of text; s may hold <b>..</b>, <i>..</i> and <sub>..</sub> runs."""
+    size += .6                                         # text set larger for print
+    color = INK if color in (INK2, INK3) else color    # all text in black
     ls = f' letter-spacing="{spacing}"' if spacing else ""
     body = esc(s)
     for tag, attr in (("b", 'font-weight="bold"'), ("i", 'font-style="italic"')):
@@ -111,18 +113,18 @@ for title, rows, sy in src:
 # 2. scenarios: nested attribute sets
 X2 = 180
 step_title(X2, Y0, "2  What the key may read")
-ladder = [("S", "13 SOLUS-type properties", 22), ("V", "+ base saturation, color", 4),
+ladder = [("S", "13 SOLUS properties", 22), ("V", "+ base saturation, color", 4),
           ("W", "+ structure", 8), ("X", "+ clay films", 8), ("Y", "+ Na, designations", 8),
           ("Z–Z12", "+ all the rest", 14)]
 by, bx, bh, gap = Y0 + 12, X2 + 26, 8.2, 4.6
 cum = 0
 for i, (code, what, w) in enumerate(ladder):
     y = by + i * (bh + gap)
-    rect(bx, y, cum * .9, bh, "#dfe8f3")
-    rect(bx + cum * .9, y, w * .9, bh, GAIN if i else ACC)
+    rect(bx, y, cum * .8, bh, "#dfe8f3")
+    rect(bx + cum * .8, y, w * .8, bh, GAIN if i else ACC)
     cum += w
     text(bx - 4, y + 6.4, code, 6.5, INK, "bold", "end")
-    text(bx + 64 * .9 + 5, y + 6.4, what, 6.3, INK2)
+    text(bx + 64 * .8 + 5, y + 6.4, what, 6.3, INK2)
 yb = by + len(ladder) * (bh + gap) + 4
 lines(X2, yb + 4, ["Nested: each scenario adds one group", "of attributes to the one before. A–H:",
                    "all measured data, with regimes recorded", "(D–F) or derived from climate (G, H)."], 6.2, INK2, 1.25)
@@ -140,9 +142,9 @@ for i, (o, k) in enumerate(orders):
     glyph(X3 + 5, y, k)
     col = INK if k in ("P",) else (INK2 if k != "-" else INK3)
     text(X3 + 14, y + 2.4, o, 6.6, col, "bold" if k == "P" else "normal")
-text(X3 + 62, oy + 3 * step + 2.4, "undecided: go on", 6, "#8c7a2a", style="italic")
-text(X3 + 62, oy + 8 * step + 2.4, "passes: assigned", 6, OUTC["correct"], "bold")
-text(X3 + 62, oy + 10 * step + 2.4, "not tested", 6, INK3, style="italic")
+text(X3 + 66, oy + 3 * step + 2.4, "undecided: go on", 6, "#8c7a2a", style="italic")
+text(X3 + 64, oy + 8 * step + 2.4, "passes: assigned", 6, OUTC["correct"], "bold")
+text(X3 + 68, oy + 10 * step + 2.4, "not tested", 6, INK3, style="italic")
 # legend of the glyphs
 ly = oy + 12 * step + 3
 for j, (k, lab) in enumerate([("P", "pass"), ("F", "fail"), ("U", "undecided")]):

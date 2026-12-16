@@ -1,13 +1,13 @@
 # Shared look of the figures: inks, palettes, theme and export. Sourced by the figure scripts.
 # Widths: 8.5 cm (one column) or 17 cm (two columns); text set for print at that size:
-# 6.5 pt for notes, 7 pt for ticks, 7.5 pt for labels, 8.5 pt for panel titles.
+# 7.5 pt for notes, 8 pt for ticks and labels, 9.5 pt for panel titles; all text in black.
 # Every figure is written as SVG (the master), and rendered from it to PDF and to PNG at 600 dpi
 # with rsvg-convert, so the three files are identical.
 suppressMessages({library(ggplot2)})
 FONT  <- "Helvetica Neue"
-ink   <- "#1c1c1a"   # primary text
-ink2  <- "#6b6a64"   # secondary text
-ink3  <- "#9d9b93"   # tertiary text, reference lines
+ink   <- "#000000"   # all text
+ink2  <- "#6b6a64"   # secondary marks (not text)
+ink3  <- "#9d9b93"   # reference lines
 gridc <- "#ebe9e3"   # gridlines
 axisc <- "#c9c6bd"   # axis lines
 land  <- "#f3f1ec"   # land fill on maps
@@ -33,11 +33,11 @@ DIV <- c(neg = "#b8453a", mid = "#f1f1ef", pos = "#2f6db5")
 
 pt <- function(x) x / .pt   # text size in points for geom_text
 
-theme_paper <- function(base = 7.5) {
+theme_paper <- function(base = 8.5) {
   theme_minimal(base_size = base, base_family = FONT) +
     theme(text = element_text(colour = ink),
-          axis.text = element_text(colour = ink2, size = base - .5),
-          axis.title = element_text(colour = ink2, size = base - .5),
+          axis.text = element_text(colour = ink, size = base - .5),
+          axis.title = element_text(colour = ink, size = base - .5),
           axis.title.x = element_text(margin = margin(4, 0, 0, 0)),
           axis.ticks = element_blank(),
           axis.line.x = element_line(colour = axisc, linewidth = .3),
@@ -47,11 +47,11 @@ theme_paper <- function(base = 7.5) {
           strip.text = element_text(colour = ink, size = base, hjust = 0, face = "bold", margin = margin(2, 0, 4, 0)),
           plot.title = element_text(colour = ink, size = base + 1, face = "bold", margin = margin(0, 0, 2, 0)),
           plot.title.position = "plot",
-          plot.subtitle = element_text(colour = ink2, size = base - .5, margin = margin(0, 0, 6, 0), lineheight = 1.15),
-          plot.caption = element_text(colour = ink2, size = base - 1, hjust = 0, lineheight = 1.15),
+          plot.subtitle = element_text(colour = ink, size = base - .5, margin = margin(0, 0, 6, 0), lineheight = 1.15),
+          plot.caption = element_text(colour = ink, size = base - 1, hjust = 0, lineheight = 1.15),
           plot.caption.position = "plot",
           plot.tag = element_text(size = base + 1.5, face = "bold", colour = ink),
-          legend.title = element_text(colour = ink2, size = base - .5),
+          legend.title = element_text(colour = ink, size = base - .5),
           legend.text = element_text(colour = ink, size = base - .5),
           legend.key.size = unit(3, "mm"),
           legend.position = "top", legend.justification = "left", legend.location = "plot",

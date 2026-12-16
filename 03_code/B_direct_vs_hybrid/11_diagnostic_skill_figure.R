@@ -42,7 +42,7 @@ SL <- c(random = "Random\nfolds", mlra = "Whole\nMLRAs", cluster = "Ten\nregions
 L[, `:=`(ord = factor(ord, rev(as.character(oo))), sch = factor(SL[scheme], SL), r = round(d))]
 pb <- ggplot(L, aes(sch, ord, fill = pmax(pmin(d, 40), -40))) +
   geom_tile(colour = "white", linewidth = .6) +
-  geom_text(aes(label = ifelse(r == 0, "0", sprintf("%+.0f", r)), colour = I(ifelse(abs(d) >= 25, "white", ink))), size = pt(6.3), family = FONT) +
+  geom_text(aes(label = ifelse(r == 0, "0", sprintf("%+.0f", r)), colour = I(ifelse(abs(d) >= 25, "white", ink))), size = pt(7.3), family = FONT) +
   scale_fill_gradient2(low = DIV[["neg"]], mid = DIV[["mid"]], high = DIV[["pos"]], midpoint = 0, limits = c(-40, 40), guide = "none") +
   scale_x_discrete(position = "top", expand = c(0, 0)) + scale_y_discrete(expand = c(0, 0)) +
   labs(title = "(b) Recall, hybrid minus direct", subtitle = "Percentage points, by validation scheme", x = NULL, y = NULL) +
