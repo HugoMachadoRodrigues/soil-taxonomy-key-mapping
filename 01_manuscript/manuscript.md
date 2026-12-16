@@ -1,5 +1,5 @@
 ---
-title: "Can a taxonomic key be mapped? What soil maps lack to run Soil Taxonomy across the conterminous United States"
+title: "Attributes needed to classify soils with Soil Taxonomy from soil property maps in the conterminous United States"
 lang: en-US
 ---
 # 1 Introduction
