@@ -162,14 +162,8 @@ def table1():
                      f"{num(r['order_kappa'], 3)} {ci(r['kappa_ci'], 3)}",
                      f"{num(r['suborder_acc'], 1)} {ci(r['suborder_ci'], 1)}",
                      f"{num(r['gg_acc'], 1)} {ci(r['gg_ci'], 1)}"])
-    cap = ("The key on measured data: scenarios A to H, 26,726 pedons of the Kellogg Soil Survey Laboratory (KSSL). "
-           "Order, suborder and great group: share of pedons (%) keyed to their recorded class. Balanced accuracy: mean "
-           "of the per-order recalls (%). κ: Cohen's kappa at order level. Below each value, in brackets: 95% percentile "
-           "intervals from a bootstrap of whole major land resource areas (2,000 resamples of 260 areas). NASIS: National "
-           "Soil Information System. PRISM: the 1991–2020 PRISM climate normals, with potential evapotranspiration by "
-           "Thornthwaite or by Hargreaves–Samani. D to F read the regimes from the recorded classification and are "
-           "optimistic (oracle). The majority class (Mollisols) is 27.6% (22.0 to 33.6). Paired differences "
-           "between scenarios are given in sections 3.1 and 3.5.")
+    cap = ("Accuracy of the key on measured data in scenarios A to H (26,726 pedons). "
+           "Brackets: 95% cluster-bootstrap intervals. \u03ba: Cohen's kappa.")
     return pipe_table(["Scenario", "Attributes the key may read", "Order (%)", "Balanced accuracy (%)",
                        "κ", "Suborder (%)", "Great group (%)"],
                       body, [11, 23, 13, 11, 17, 12, 13], cap, 1, "LLRRRRR")
@@ -185,7 +179,8 @@ T2_LABEL = {
 def t2_label(scen, s):
     if scen in T2_LABEL:
         return T2_LABEL[scen]
-    s = s.replace("estimated OC", "KSSL estimated organic carbon")
+    s = s.replace("estimated OC", "KSSL estimated organic carbon").replace("colour", "color")
+    s = s.replace(" (consistence empty)", "")
     return s.replace("0.02-2 mm", "0.02–2 mm").replace("pH NaF", "pH in NaF")
 
 
@@ -197,19 +192,8 @@ def table2():
                      f"{num(r['order_acc'], 1)} {ci(r['order_ci'], 1)}", gain,
                      num(r["order_balacc"], 1),
                      f"{num(r['order_kappa'], 3)} {ci(r['kappa_ci'], 3)}"])
-    cap = ("The attribute ladder: order accuracy as the groups of attributes that the Soil Landscapes of the United "
-           "States (SOLUS) maps do not hold are given back one at a time (26,726 pedons). S reads the properties SOLUS "
-           "maps, as measured in each pedon, and the climate-derived regimes of H; every later scenario adds to the one "
-           "before. COLE: coefficient of linear extensibility; CEC: cation exchange capacity; NASIS: National Soil "
-           "Information System; OC: organic carbon; BS: base saturation; NH4OAc: ammonium acetate at pH 7. Gain: paired difference from the "
-           "previous scenario in percentage points, computed from unrounded accuracies, so it can differ by 0.1 "
-           "from the difference of the rounded ones. All values are measured or recorded in the pedon, so the "
-           "accuracies show what the key does with these attributes known without map error, not map accuracy. Z7 uses base saturation by sum of cations only where "
-           "the NH4OAc value is missing and the sum gives 50% or more. The estimates of Z8 to Z12 apply only where "
-           "the attribute is not recorded: dry Munsell value, moist value + 2 below a moist value of 4 and + 1 from "
-           "4 up; dry chroma, the moist chroma (1 where it is 0); dry hue, the moist hue; the NASIS field texture "
-           "class where clay and sand are not measured; the NASIS field clay estimate where laboratory clay is "
-           "missing. Balanced accuracy, κ and intervals as in Table 1.")
+    cap = ("Order accuracy along the attribute ladder, scenarios S to Z12 (26,726 pedons). "
+           "Gain: paired difference from the previous scenario. Brackets: 95% cluster-bootstrap intervals.")
     return pipe_table(["Scenario", "Attributes added", "Order (%)", "Gain (points)",
                        "Balanced accuracy (%)", "κ"],
                       body, [11, 35, 13, 13, 11, 17], cap, 2, "LLRRRR")
@@ -232,19 +216,9 @@ def table3():
             body.append([T5_MODEL[r["model"]], num(r["order_acc"], 1), num(r["kappa"], 3), num(r["mean_recall"], 1),
                          num(r["log_loss"], 3), d_acc, d_ll])
     assert len(body) == len(allrows) + len(T5_SCHEME)
-    cap = ("Direct against hybrid prediction of the soil order on held-out pedons (primary run v3: 12,660 pedons in "
-           "247 major land resource areas (MLRAs), official covariates; ten folds under each validation), in the order "
-           "of Figure 11. Accuracy: share "
-           "of pedons assigned their recorded order. \u03ba: Cohen's kappa. Mean recall: mean of the per-order recalls "
-           "(balanced accuracy). Log loss: mean negative log probability of the recorded order, with probabilities "
-           "floored at 0.001; lower is better. Difference: hybrid minus direct, paired, with its 95% interval from the "
-           "bootstrap of whole MLRAs (of the ten regions for the regional validation) below it; a negative accuracy "
-           "difference and a positive log-loss difference favor the direct model. Random folds are grouped by location; "
-           "whole MLRAs and ten regions: each fold leaves out whole MLRAs or one region. Chain: classifier chain. Hybrid "
-           "rows without \u201cexact\u201d take their probabilities from 25 draws, as fixed in the design (the planned "
-           "analysis); rows marked exact sum over the diagnostic states instead (added after the results, section 3.7). "
-           "MLRA polygons v5.2: folds and bootstrap units from the current MLRA polygons that contain the pedons, "
-           "instead of the recorded codes; exact probabilities only.")
+    cap = ("Direct and hybrid prediction of the soil order on held-out pedons (12,660 pedons, 247 MLRAs). "
+           "Differences: hybrid minus direct, with 95% cluster-bootstrap intervals. "
+           "Exact: probabilities summed over all diagnostic states (Equation 27); otherwise from 25 draws (Equation 22).")
     return pipe_table(["Model", "Accuracy (%)", "\u03ba", "Mean recall (%)", "Log loss",
                        "Accuracy difference (points)", "Log-loss difference"],
                       body, [20, 13, 9, 11, 9, 19, 19], cap, 3, "LRRRRRR")
