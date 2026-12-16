@@ -202,7 +202,6 @@ which is positive when the forest predicts better than the prevalence alone. The
 
 The analyses ran in R with soilKey 0.9.450 (the fixed copy with the glossic correction released in 0.9.465) [soilkey], data.table, terra and sf for the data, ranger [wright2017ranger] for the random forests and ggplot2 for the figures. The pedons were keyed in nine chunks of about 3,000. Before the glossic correction and before scenarios Z2 to Z12 were added, the panel was rebuilt and scenarios A to H and S to Z were keyed again with version 0.9.450. The order assigned to each pedon was the same in A and in S to Z, and differed for one pedon in B to H; the glossic correction later changed great groups but no order (section 3.6). MLRA boundaries in the figures are those of version 5.2 [usdanrcs2022mlra]; the KSSL records MLRAs of earlier editions, which the bootstrap uses as recorded.
 
-A large language model, Claude (Anthropic), was used in the research process to write and check the analysis code, to run the analyses under the author's direction, and to help search and screen the literature. Every analysis is scripted, and the author checked the code, the outputs and every cited source.
 
 ## 2.10 Literature search
 

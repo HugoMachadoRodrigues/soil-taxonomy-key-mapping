@@ -15,7 +15,7 @@ double-anonymous review):
   manuscript.md    single Markdown file with pandoc citations [@key]
   manuscript.docx  anonymous manuscript: title, Core Ideas, abstract, plain language summary,
                    abbreviations, text with tables and figures at first mention, data availability,
-                   generative AI declaration, references. US Letter, 1 inch margins, 12 pt,
+                   references. US Letter, 1 inch margins, 12 pt,
                    1.15 line spacing, continuous line numbers and page numbers; the paragraph styles
                    come from template/Copernicus_Word_template.docx, reset at build time. APA 7
                    author-year citations and references (template/apa.csl, pandoc citeproc)
@@ -244,10 +244,6 @@ BACK = """
 
 The data that support the findings of this study are openly available. The KSSL characterization database was used in its GeoPackage release of 13 January 2023 [kssl_database] and the NASIS morphology in its snapshot of 14 September 2021 [nasis_morph]. The soil climate regimes were derived from the PRISM 1991–2020 normals [prism_normals]. The MLRA boundaries [usdanrcs2022mlra] and the covariate layers of section 2.8 are the published versions cited there. soilKey is on CRAN [soilkey]. The scripts, the source of soilKey 0.9.450 as used (with and without the glossic correction), the design document of the direct-against-hybrid test with its amendments, the derived tables and covariates, the PRISM normals, the per-pedon results and key traces of every scenario, and the tables and figures of this article are archived in a public Zenodo record, with the code under the MIT license and the data and results under CC BY 4.0. A companion Zenodo record holds unchanged copies of the two source databases under CC0, because their online versions change. The identifiers of both records and the address of the code repository are withheld from this anonymized version for double-anonymous review and are given on the title page.
 
-# Generative AI declaration
-
-During the preparation of this work the author used Claude Opus 5.5 (Anthropic) to support writing and checking the analysis code, running the analyses under the author's direction, drawing the figures, searching and screening the literature, and drafting and editing the text. After using this tool, the author reviewed, validated and edited the content as needed and takes full responsibility for the content of the publication.
-
 # References
 
 ::: {#refs}
@@ -280,11 +276,7 @@ The author develops the R package soilKey used in this study and declares no oth
 
 # Data availability statement (identifiers withheld from the anonymized manuscript)
 
-The scripts, the source of soilKey 0.9.450 as used (with and without the glossic correction), the design document of the direct-against-hybrid test with its amendments, the derived tables and covariates, the PRISM normals, the per-pedon results and key traces of every scenario, and the tables and figures of the article are archived on Zenodo, version 1.6: https://doi.org/10.5281/zenodo.24801150. The same material is kept on GitHub: https://github.com/HugoMachadoRodrigues/soil-taxonomy-key-mapping. The code is under the MIT license and the data and results under CC BY 4.0. The unchanged copies of the KSSL characterization database (13 January 2023) and of the NASIS morphology snapshot (14 September 2021) are in a companion record under CC0: https://doi.org/10.5281/zenodo.24771355. soilKey is on CRAN: https://doi.org/10.32614/cran.package.soilkey.
-
-# Generative AI declaration
-
-During the preparation of this work the author used Claude Opus 5.5 (Anthropic) to support writing and checking the analysis code, running the analyses under the author's direction, drawing the figures, searching and screening the literature, and drafting and editing the text. After using this tool, the author reviewed, validated and edited the content as needed and takes full responsibility for the content of the publication.
+The scripts, the source of soilKey 0.9.450 as used (with and without the glossic correction), the design document of the direct-against-hybrid test with its amendments, the derived tables and covariates, the PRISM normals, the per-pedon results and key traces of every scenario, and the tables and figures of the article are archived on Zenodo, version 1.7: https://doi.org/10.5281/zenodo.25297275. The same material is kept on GitHub: https://github.com/HugoMachadoRodrigues/soil-taxonomy-key-mapping. The code is under the MIT license and the data and results under CC BY 4.0. The unchanged copies of the KSSL characterization database (13 January 2023) and of the NASIS morphology snapshot (14 September 2021) are in a companion record under CC0: https://doi.org/10.5281/zenodo.24771355. soilKey is on CRAN: https://doi.org/10.32614/cran.package.soilkey.
 """
 
 
@@ -338,7 +330,7 @@ def main():
               *((("F", n), figs[n]) for n in range(3, 11)), (("T", 3), table3()), (("F", 11), figs[11]), (("F", 12), figs[12])]
     body = insert_floats(body, floats)
     # anonymous: nothing in the manuscript may name the author (title page is separate)
-    for word in (AUTHOR, "Rodrigues, H", EMAIL, "github.com/HugoMachado", "24801150", "24771355", "Florida"):
+    for word in (AUTHOR, "Rodrigues, H", EMAIL, "github.com/HugoMachado", "24801150", "25297275", "24771355", "Florida"):
         if word in body:
             sys.exit(f"identifying text in the anonymous manuscript: {word}")
     yaml = "\n".join(["---", f"title: \"{a['title']}\"", "lang: en-US", "---", ""])

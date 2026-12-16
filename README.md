@@ -2,11 +2,11 @@
 
 **What soil maps lack to run Soil Taxonomy across the conterminous United States**
 
-Code, derived data, results, figures and manuscript source of an article prepared for the *Soil Science Society of America Journal* (an earlier version was declined without review by *Environmental Research Communications*).
+Code, derived data, results, figures and manuscript source of an article prepared for the *Soil Science Society of America Journal*.
 
 | | |
 |---|---|
-| Code and results archive | Zenodo, version 1.6: [10.5281/zenodo.24801150](https://doi.org/10.5281/zenodo.24801150) (published 3 December 2026). Earlier versions: 1.5, [10.5281/zenodo.24800491](https://doi.org/10.5281/zenodo.24800491); 1.4, [10.5281/zenodo.24797277](https://doi.org/10.5281/zenodo.24797277); 1.3, [10.5281/zenodo.24795417](https://doi.org/10.5281/zenodo.24795417); 1.2, [10.5281/zenodo.24793218](https://doi.org/10.5281/zenodo.24793218); 1.1, [10.5281/zenodo.24792084](https://doi.org/10.5281/zenodo.24792084); 1.0, before the review corrections, [10.5281/zenodo.24771768](https://doi.org/10.5281/zenodo.24771768) |
+| Code and results archive | Zenodo, version 1.7: [10.5281/zenodo.25297275](https://doi.org/10.5281/zenodo.25297275) (published 16 December 2026). Earlier versions: 1.6, [10.5281/zenodo.24801150](https://doi.org/10.5281/zenodo.24801150); 1.5, [10.5281/zenodo.24800491](https://doi.org/10.5281/zenodo.24800491); 1.4, [10.5281/zenodo.24797277](https://doi.org/10.5281/zenodo.24797277); 1.3, [10.5281/zenodo.24795417](https://doi.org/10.5281/zenodo.24795417); 1.2, [10.5281/zenodo.24793218](https://doi.org/10.5281/zenodo.24793218); 1.1, [10.5281/zenodo.24792084](https://doi.org/10.5281/zenodo.24792084); 1.0, before the review corrections, [10.5281/zenodo.24771768](https://doi.org/10.5281/zenodo.24771768) |
 | Source databases (KSSL 2023, NASIS 2021) | Zenodo, [10.5281/zenodo.24771355](https://doi.org/10.5281/zenodo.24771355) (published 3 December 2026) |
 | Classification software | [soilKey](https://github.com/HugoMachadoRodrigues/soilKey) 0.9.450, with the glossic fix of 0.9.465 (`03_code/package/`) |
 | Licences | code MIT ([LICENSE](LICENSE)); data, results, tables and figures CC BY 4.0 ([LICENSE-data.md](LICENSE-data.md)) |

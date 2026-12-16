@@ -2,7 +2,7 @@
 
 Version of 2026-12-02. **[DONE]** = number computed; **[RUNNING]** = test in progress; **[TODO]** = not done.
 
-The full text is in `sections/`; the assembled manuscript is `manuscript.docx` for Environmental Research Communications (IOP free format; `.pdf` from LibreOffice and a plain `manuscript.md`), rebuilt by `python3 build_manuscript.py`. This outline keeps the plan and the notes behind the text.
+The full text is in `sections/`; the assembled manuscript is `manuscript.docx`, anonymized for double-anonymous review (`.pdf` from LibreOffice and a plain `manuscript.md`), rebuilt by `python3 build_manuscript.py`. This outline keeps the plan and the notes behind the text.
 
 ## Working title
 
