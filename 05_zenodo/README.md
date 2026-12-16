@@ -13,7 +13,7 @@ Version 1.6, 3 December 2026: the trace of the key for the 681 recorded Mollisol
 
 | Folder | Contents |
 |---|---|
-| `03_code/A_key_ceiling/` | building the pedon panel, keying the scenarios, summaries, bootstrap, ablation, figures 2 to 10 (figure 1 is drawn by `03_code/fig1_study_design.R`) |
+| `03_code/A_key_ceiling/` | building the pedon panel, keying the scenarios, summaries, bootstrap, ablation, figures 2 to 10 (figure 1 is drawn by `03_code/fig1_study_design.py`) |
 | `03_code/B_direct_vs_hybrid/` | covariates, points, the 30 validation folds, summary, figures 11 and 12; `DESIGN.md` is the design fixed before the full run, with its two amendments |
 | `03_code/package/` | `soilKey-0.9.450.tar.gz` (the version used), `soilKey-0.9.450-glossic.tar.gz` (the same with the glossic-horizon fix) and `glossic.patch` (the fix as a diff) |
 | `02_data/derived/` | flat tables of the pedons, soil climate regimes, point tables of test B, the official 1 km covariate stack |
@@ -37,13 +37,13 @@ Data dictionary and sources: `02_data/README.md`. Step-by-step instructions for 
 | Fig. 5, confusion matrix of scenario H | `03_code/A_key_ceiling/16_results_checks.R`, `22_detail_figures.R` | `summary_results_checks_H_confusion.csv`, `summary_results_checks_H_precision.csv` |
 | Fig. 8, ablation | `run_ablation_chunks.sh`, `15_ablation_summary.R`, `22_detail_figures.R` | `04_results/A_key_ceiling/ablation/`, `summaries/summary_ablation.csv` |
 | Table 3, direct against hybrid | `03_code/B_direct_vs_hybrid/02_test.R`, `03_summary.R`, `06_secondary_tests.R` | `04_results/B_direct_vs_hybrid/summary_v3.txt`, `secondary_tests.csv` |
-| Fig. 1, design of the study | `03_code/fig1_study_design.R` (no data read) | `01_manuscript/figures/study_design.*` |
+| Fig. 1, design of the study | `03_code/fig1_study_design.py` (no data read; SVG written directly) | `01_manuscript/figures/study_design.*` |
 | Fig. 2, pedon map | `03_code/A_key_ceiling/13_figure2_map.R` | `01_manuscript/figures/pedon_map.*` |
 | Figs. 3, 4 and 10 | `03_code/A_key_ceiling/12_figures.R` (after `21_expert_labels.R`) | `01_manuscript/figures/attribute_ladder.*`, `key_outcomes.*`, `expert_agreement.*`, `summaries/summary_recall_cluster_bootstrap.csv` |
 | Trace of the recorded Mollisols with a mollic epipedon keyed as Alfisols (sections 3.6 and 4.4) | `03_code/A_key_ceiling/23_mollic_trace.R` (after `21_expert_labels.R`) | `summaries/expert_labels_mollic_trace.csv` |
 | Figs. 6, 7 and 9 | `03_code/A_key_ceiling/22_detail_figures.R` | `01_manuscript/figures/missing_attributes.*`, `recall_ladder.*`, `regimes.*` |
 | Fig. 11 | `03_code/B_direct_vs_hybrid/04_figure6.R` | `01_manuscript/figures/direct_vs_hybrid.*`, `04_results/B_direct_vs_hybrid/fig6_*.csv` |
-| Look of the figures (inks, validated palette, export) | `03_code/fig_theme.R` | |
+| Look of the figures (black text, validated palettes, SVG master rendered to PDF and PNG) | `03_code/fig_theme.R` | |
 | Fig. 12, diagnostic skill (Sect. 3.7) | `03_code/B_direct_vs_hybrid/05_diagnostic_skill.R`, `11_diagnostic_skill_figure.R` | `diagnostic_skill.csv`, `01_manuscript/figures/diagnostic_skill.*` |
 | Coordinate sensitivity | `12b_coordinate_flags.R`, `14_coordinate_sensitivity.R` | `02_data/derived/coordinate_flags.csv`, `summaries/summary_coordinate_sensitivity*.csv` |
 | Checks of Sect. 3.1 to 3.7 and 4.4 added after the pre-submission review (abstention, denominators, regimes, obsolete names, label isolation, Vertisol cracks, S as SOLUS holds it, the diagnostic lookup, 2 × 2 factorials) | `run_review_chunks.sh`, `run_label_isolation.sh`, `17_review_checks.R`, `17b_obsolete_names.R`, `19_vertisol_cracks.R`, `20_review_runs_summary.R` | `04_results/A_key_ceiling/review_runs/`, `summaries/review_*.csv` |

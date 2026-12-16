@@ -35,6 +35,8 @@ We asked four questions on 26,726 pedons of the USDA-NRCS soil characterization 
 
 ## Figures
 
+All twelve figures share one visual system, set in [`03_code/fig_theme.R`](03_code/fig_theme.R): Helvetica Neue with all text in black (8.5 pt base at print size), one outcome palette for what the key did with the recorded order (keyed to it, another order passed first, failed, undecided), a blue ramp for accuracy and recall, a soil-brown ramp for counts and regimes, and a rust-to-blue diverging scale for hybrid minus direct; the palettes were checked for color-vision deficiency. Figure 1 is a diagram written as SVG by [`03_code/fig1_study_design.py`](03_code/fig1_study_design.py). Every figure is saved as an SVG master in [`01_manuscript/figures/`](01_manuscript/figures) and rendered from it to PDF and 600 dpi PNG with rsvg-convert, so the three files match.
+
 ### Figure 1. Design of the study
 
 ![Design of the study](01_manuscript/figures/study_design.png)
@@ -164,7 +166,7 @@ All tables of the article are in [`01_manuscript/tables/`](01_manuscript/tables)
 | 4 Discussion | [`4_discussion.md`](01_manuscript/sections/4_discussion.md) |
 | 5 Conclusions | [`5_conclusions.md`](01_manuscript/sections/5_conclusions.md) |
 
-`01_manuscript/build_manuscript.py` assembles the sections, tables and figures into `manuscript.md` and the Word and PDF files for submission (12 pt, 1.5 spacing, A4); citations are keys of [`references.bib`](01_manuscript/references/references.bib), and of [`data_records.json`](01_manuscript/references/data_records.json) for the two Zenodo records.
+`01_manuscript/build_manuscript.py` assembles the sections, tables and figures into `manuscript.md` and the anonymous Word and PDF files for double-anonymous review, with a separate title page (12 pt Times New Roman, 1.15 line spacing with 6 pt between paragraphs, justified, continuous line numbers, US Letter; about 56 pages with tables and figures). The 29 equations of the methods, the tables and the figures are all in the body, with no supplementary material; citations are keys of [`references.bib`](01_manuscript/references/references.bib), and of [`data_records.json`](01_manuscript/references/data_records.json) for the two Zenodo records.
 
 ## Repository layout
 
@@ -172,8 +174,9 @@ All tables of the article are in [`01_manuscript/tables/`](01_manuscript/tables)
 |---|---|
 | [`01_manuscript/`](01_manuscript) | sections, tables, figures, references and the build script |
 | [`02_data/`](02_data) | data sources and dictionary ([README](02_data/README.md)); derived flat tables of the pedons, climate regimes and test points |
-| [`03_code/A_key_ceiling/`](03_code/A_key_ceiling) | keying the pedons under every scenario, error anatomy, MLRA bootstrap, ablation, figures 1 to 4 |
-| [`03_code/B_direct_vs_hybrid/`](03_code/B_direct_vs_hybrid) | the direct-vs-hybrid test, its [design, fixed before the full run](03_code/B_direct_vs_hybrid/DESIGN.md), figure 5 |
+| [`03_code/A_key_ceiling/`](03_code/A_key_ceiling) | keying the pedons under every scenario, error anatomy, MLRA bootstrap, ablation, figures 2 to 10 |
+| [`03_code/B_direct_vs_hybrid/`](03_code/B_direct_vs_hybrid) | the direct-vs-hybrid test, its [design, fixed before the full run](03_code/B_direct_vs_hybrid/DESIGN.md), figures 11 and 12 |
+| [`03_code/`](03_code) | `fig_theme.R` (shared look of the figures) and `fig1_study_design.py` (figure 1) |
 | [`03_code/package/`](03_code/package) | the exact soilKey source used, and the glossic patch |
 | [`04_results/`](04_results) | per-pedon results of every scenario, summaries, key traces and fold predictions |
 | [`05_zenodo/`](05_zenodo) | metadata, licences and scripts of the two Zenodo records |
