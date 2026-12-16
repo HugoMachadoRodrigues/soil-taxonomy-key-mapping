@@ -1,4 +1,4 @@
-# Can a taxonomic key be mapped? Code, derived data and results
+# Attributes needed to classify soils with Soil Taxonomy from soil property maps: code, derived data and results
 
 Archive of the article "Attributes needed to classify soils with Soil Taxonomy from soil property maps in the conterminous United States". It holds the code, the exact soilKey source, the derived data and the results behind every table and figure.
 
