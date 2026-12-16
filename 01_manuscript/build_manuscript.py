@@ -276,7 +276,7 @@ The author develops the R package soilKey used in this study and declares no oth
 
 # Data availability statement (identifiers withheld from the anonymized manuscript)
 
-The scripts, the source of soilKey 0.9.450 as used (with and without the glossic correction), the design document of the direct-against-hybrid test with its amendments, the derived tables and covariates, the PRISM normals, the per-pedon results and key traces of every scenario, and the tables and figures of the article are archived on Zenodo, version 1.8: https://doi.org/10.5281/zenodo.25297861. The same material is kept on GitHub: https://github.com/HugoMachadoRodrigues/soil-taxonomy-key-mapping. The code is under the MIT license and the data and results under CC BY 4.0. The unchanged copies of the KSSL characterization database (13 January 2023) and of the NASIS morphology snapshot (14 September 2021) are in a companion record under CC0: https://doi.org/10.5281/zenodo.24771355. soilKey is on CRAN: https://doi.org/10.32614/cran.package.soilkey.
+The scripts, the source of soilKey 0.9.450 as used (with and without the glossic correction), the design document of the direct-against-hybrid test with its amendments, the derived tables and covariates, the PRISM normals, the per-pedon results and key traces of every scenario, and the tables and figures of the article are archived on Zenodo, version 1.8: https://doi.org/10.5281/zenodo.25297861. The same material is kept on GitHub: https://github.com/HugoMachadoRodrigues/soil-taxonomy-key-mapping. The code is under the MIT license and the data and results under CC BY 4.0. The unchanged copies of the KSSL characterization database (13 January 2023) and of the NASIS morphology snapshot (14 September 2021) are in a companion record under CC0: https://doi.org/10.5281/zenodo.25298152. soilKey is on CRAN: https://doi.org/10.32614/cran.package.soilkey.
 """
 
 
@@ -330,7 +330,7 @@ def main():
               *((("F", n), figs[n]) for n in range(3, 11)), (("T", 3), table3()), (("F", 11), figs[11]), (("F", 12), figs[12])]
     body = insert_floats(body, floats)
     # anonymous: nothing in the manuscript may name the author (title page is separate)
-    for word in (AUTHOR, "Rodrigues, H", EMAIL, "github.com/HugoMachado", "24801150", "25297275", "25297861", "24771355", "Florida"):
+    for word in (AUTHOR, "Rodrigues, H", EMAIL, "github.com/HugoMachado", "24801150", "25297275", "25297861", "24771355", "25298152", "Florida"):
         if word in body:
             sys.exit(f"identifying text in the anonymous manuscript: {word}")
     yaml = "\n".join(["---", f"title: \"{a['title']}\"", "lang: en-US", "---", ""])

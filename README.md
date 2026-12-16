@@ -5,7 +5,7 @@ Code, derived data, results, figures and manuscript source of an article prepare
 | | |
 |---|---|
 | Code and results archive | Zenodo, version 1.8: [10.5281/zenodo.25297861](https://doi.org/10.5281/zenodo.25297861) (published 16 December 2026). Earlier versions: 1.7, [10.5281/zenodo.25297275](https://doi.org/10.5281/zenodo.25297275); 1.6, [10.5281/zenodo.24801150](https://doi.org/10.5281/zenodo.24801150); 1.5, [10.5281/zenodo.24800491](https://doi.org/10.5281/zenodo.24800491); 1.4, [10.5281/zenodo.24797277](https://doi.org/10.5281/zenodo.24797277); 1.3, [10.5281/zenodo.24795417](https://doi.org/10.5281/zenodo.24795417); 1.2, [10.5281/zenodo.24793218](https://doi.org/10.5281/zenodo.24793218); 1.1, [10.5281/zenodo.24792084](https://doi.org/10.5281/zenodo.24792084); 1.0, before the review corrections, [10.5281/zenodo.24771768](https://doi.org/10.5281/zenodo.24771768) |
-| Source databases (KSSL 2023, NASIS 2021) | Zenodo, [10.5281/zenodo.24771355](https://doi.org/10.5281/zenodo.24771355) (published 3 December 2026) |
+| Source databases (KSSL 2023, NASIS 2021) | Zenodo, version 1.1: [10.5281/zenodo.25298152](https://doi.org/10.5281/zenodo.25298152) (published 16 December 2026; version 1.0, 3 December 2026: [10.5281/zenodo.24771355](https://doi.org/10.5281/zenodo.24771355)) |
 | Classification software | [soilKey](https://github.com/HugoMachadoRodrigues/soilKey) 0.9.450, with the glossic fix of 0.9.465 (`03_code/package/`) |
 | Licences | code MIT ([LICENSE](LICENSE)); data, results, tables and figures CC BY 4.0 ([LICENSE-data.md](LICENSE-data.md)) |
 
@@ -183,7 +183,7 @@ Not in git because of their size, and archived on Zenodo instead: the source dat
 
 ## Reproducing
 
-1. Get the source databases from the Zenodo record [10.5281/zenodo.24771355](https://doi.org/10.5281/zenodo.24771355), unpack them into `02_data/raw/` and check them against `SHA256_uncompressed.txt`.
+1. Get the source databases from the Zenodo record [10.5281/zenodo.25298152](https://doi.org/10.5281/zenodo.25298152), unpack them into `02_data/raw/` and check them against `SHA256_uncompressed.txt`.
 2. Unpack the package copy: `cd 03_code/package && tar -xzf soilKey-0.9.450-glossic.tar.gz`.
 3. Follow [`03_code/README.md`](03_code/README.md): each script states its inputs, outputs and the folder to run it from. The R version and packages are in [`environment.txt`](environment.txt).
 

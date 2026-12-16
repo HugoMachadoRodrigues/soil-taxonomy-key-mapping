@@ -28,10 +28,10 @@
         "literal": "Soil Survey Staff"
       }
     ],
-    "title": "Can a taxonomic key be mapped? Frozen source databases (KSSL 2023 and NASIS 2021)",
-    "version": "1.0",
+    "title": "Attributes needed to classify soils with Soil Taxonomy from soil property maps: frozen source databases (KSSL 2023 and NASIS 2021)",
+    "version": "1.1",
     "archive": "Zenodo",
-    "DOI": "10.5281/zenodo.24771355",
+    "DOI": "10.5281/zenodo.25298152",
     "issued": {
       "date-parts": [
         [

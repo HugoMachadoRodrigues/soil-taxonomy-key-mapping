@@ -64,7 +64,7 @@ What this archive reproduces on its own:
 - every table, figure and interval of the article, from the per-pedon results in `04_results/A_key_ceiling/per_pedon` and the folds in `04_results/B_direct_vs_hybrid`;
 - the whole direct-against-hybrid test (`02_test.R` onwards), from `02_data/derived/test_data.rds`, `points.rds` and `covariates_official_1km.tif`.
 
-Keying the pedons again (scenarios A to Z12) also needs the two source databases. Because of their size (6.1 GB, 2.1 GB packed) they are deposited unchanged in a companion Zenodo record, "Can a taxonomic key be mapped? Frozen source databases (KSSL 2023 and NASIS 2021)", https://doi.org/10.5281/zenodo.24771355:
+Keying the pedons again (scenarios A to Z12) also needs the two source databases. Because of their size (6.1 GB, 2.1 GB packed) they are deposited unchanged in a companion Zenodo record, "Attributes needed to classify soils with Soil Taxonomy from soil property maps: frozen source databases (KSSL 2023 and NASIS 2021)", https://doi.org/10.5281/zenodo.25298152:
 
 - the KSSL GeoPackage release of 13 January 2023, `ncss_labdata.gpkg`, USDA-NRCS NCSS Lab Data Mart, <https://ncsslabdatamart.sc.egov.usda.gov/>;
 - the NASIS morphological snapshot of 14 September 2021, `NASIS_Morphological_09142021.sqlite`.

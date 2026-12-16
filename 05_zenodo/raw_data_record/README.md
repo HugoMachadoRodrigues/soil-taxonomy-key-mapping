@@ -1,6 +1,6 @@
-# Can a taxonomic key be mapped? Frozen source databases
+# Attributes needed to classify soils with Soil Taxonomy from soil property maps: frozen source databases
 
-Companion record of the archive "Can a taxonomic key be mapped? Code, derived data and results". It holds the two USDA-NRCS source databases exactly as they were used in the article "Attributes needed to classify soils with Soil Taxonomy from soil property maps in the conterminous United States". Both databases are updated online over time, so later releases may give slightly different results.
+Companion record of the archive "Attributes needed to classify soils with Soil Taxonomy from soil property maps: code, derived data and results". It holds the two USDA-NRCS source databases exactly as they were used in the article "Attributes needed to classify soils with Soil Taxonomy from soil property maps in the conterminous United States". Both databases are updated online over time, so later releases may give slightly different results.
 
 Version 1.0, 2 December 2026.
 

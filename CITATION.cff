@@ -10,7 +10,7 @@ identifiers:
     value: 10.5281/zenodo.25297861
     description: "Code, derived data and results (Zenodo)"
   - type: doi
-    value: 10.5281/zenodo.24771355
+    value: 10.5281/zenodo.25298152
     description: "Source databases, KSSL 2023 and NASIS 2021 (Zenodo)"
 authors:
   - family-names: Rodrigues
