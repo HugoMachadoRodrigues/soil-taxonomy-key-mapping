@@ -10,16 +10,19 @@ Inputs (all in 01_manuscript/):
   references/references.bib                      bibliography
   references/data_records.json                   the two Zenodo records, as CSL-JSON ("[dataset]" form)
 
-Outputs (in 01_manuscript/):
+Outputs (in 01_manuscript/), for the Soil Science Society of America Journal (SSSAJ,
+double-anonymous review):
   manuscript.md    single Markdown file with pandoc citations [@key]
-  manuscript.docx  Word file for submission to Environmental Research Communications
-                   (IOP Publishing, free format): 12 pt Times New Roman, 1.5 line
-                   spacing, A4, no line numbers (IOP adds them); the paragraph styles
-                   come from template/Copernicus_Word_template.docx, reset to that
-                   page and type size at build time. Author-year citations and
-                   references (template/copernicus-publications.csl, a Harvard
-                   style, pandoc citeproc)
+  manuscript.docx  anonymous manuscript: title, Core Ideas, abstract, plain language summary,
+                   abbreviations, text with tables and figures at first mention, data availability,
+                   generative AI declaration, references. US Letter, 1 inch margins, 12 pt,
+                   double spaced, continuous line numbers and page numbers; the paragraph styles
+                   come from template/Copernicus_Word_template.docx, reset at build time. APA 7
+                   author-year citations and references (template/apa.csl, pandoc citeproc)
   manuscript.pdf   PDF of the Word file (LibreOffice)
+  title_page.docx  title page uploaded separately: author, affiliation, e-mail, acknowledgments,
+                   funding, conflict of interest, author contributions, full data availability
+  title_page.pdf   PDF of the title page
 
 The section files stay the source; edit them, not manuscript.md.
 Requires pandoc >= 3 and LibreOffice (soffice) for the PDF.
@@ -95,10 +98,14 @@ def inline_lists(text):
 
 def read_abstract():
     t = (SEC / "0_abstract.md").read_text(encoding="utf-8")
+    sec = lambda h: re.search(rf"## {h}\s*\n(.*?)(?:\n## |\Z)", t, re.S).group(1).strip()
     title = re.search(r"\*\*Title:\*\*\s*(.+)", t).group(1).strip()
-    abstract = re.search(r"## Abstract\s*\n(.*?)\n## ", t, re.S).group(1).strip()
-    keywords = re.search(r"## Keywords\s*\n(.*?)(?:\n## |\Z)", t, re.S).group(1).strip()
-    return title, inline_lists(abstract), keywords
+    core = [l[2:].strip() for l in sec("Core Ideas").splitlines() if l.startswith("- ")]
+    assert 3 <= len(core) <= 5 and all(len(c) <= 115 for c in core), "Core Ideas: 3 to 5, at most 115 characters"
+    abstract, pls, abbrev = sec("Abstract"), sec("Plain Language Summary"), sec("Abbreviations")
+    assert len(abstract.split()) <= 250 and "[" not in abstract, "abstract: at most 250 words, no citations"
+    assert len(pls) <= 1000, "plain language summary: at most 1000 characters"
+    return dict(title=title, core=core, abstract=abstract, pls=pls, abbrev=abbrev)
 
 
 # -------------------------------------------------------------- tables ----
@@ -157,11 +164,11 @@ def table1():
                      f"{num(r['gg_acc'], 1)} {ci(r['gg_ci'], 1)}"])
     cap = ("The key on measured data: scenarios A to H, 26,726 pedons of the Kellogg Soil Survey Laboratory (KSSL). "
            "Order, suborder and great group: share of pedons (%) keyed to their recorded class. Balanced accuracy: mean "
-           "of the per-order recalls (%). κ: Cohen's kappa at order level. Below each value, in brackets: 95 % percentile "
+           "of the per-order recalls (%). κ: Cohen's kappa at order level. Below each value, in brackets: 95% percentile "
            "intervals from a bootstrap of whole major land resource areas (2,000 resamples of 260 areas). NASIS: National "
            "Soil Information System. PRISM: the 1991–2020 PRISM climate normals, with potential evapotranspiration by "
            "Thornthwaite or by Hargreaves–Samani. D to F read the regimes from the recorded classification and are "
-           "optimistic (oracle). The majority class (Mollisols) is 27.6 % (22.0 to 33.6). Paired differences "
+           "optimistic (oracle). The majority class (Mollisols) is 27.6% (22.0 to 33.6). Paired differences "
            "between scenarios are given in sections 3.1 and 3.5.")
     return pipe_table(["Scenario", "Attributes the key may read", "Order (%)", "Balanced accuracy (%)",
                        "κ", "Suborder (%)", "Great group (%)"],
@@ -198,11 +205,11 @@ def table2():
            "previous scenario in percentage points, computed from unrounded accuracies, so it can differ by 0.1 "
            "from the difference of the rounded ones. All values are measured or recorded in the pedon, so the "
            "accuracies show what the key does with these attributes known without map error, not map accuracy. Z7 uses base saturation by sum of cations only where "
-           "the NH4OAc value is missing and the sum gives 50 % or more. The estimates of Z8 to Z12 apply only where "
+           "the NH4OAc value is missing and the sum gives 50% or more. The estimates of Z8 to Z12 apply only where "
            "the attribute is not recorded: dry Munsell value, moist value + 2 below a moist value of 4 and + 1 from "
            "4 up; dry chroma, the moist chroma (1 where it is 0); dry hue, the moist hue; the NASIS field texture "
            "class where clay and sand are not measured; the NASIS field clay estimate where laboratory clay is "
-           "missing. Balanced accuracy, κ and intervals as in table 1.")
+           "missing. Balanced accuracy, κ and intervals as in Table 1.")
     return pipe_table(["Scenario", "Attributes added", "Order (%)", "Gain (points)",
                        "Balanced accuracy (%)", "κ"],
                       body, [11, 35, 13, 13, 11, 17], cap, 2, "LLRRRR")
@@ -227,12 +234,12 @@ def table3():
     assert len(body) == len(allrows) + len(T5_SCHEME)
     cap = ("Direct against hybrid prediction of the soil order on held-out pedons (primary run v3: 12,660 pedons in "
            "247 major land resource areas (MLRAs), official covariates; ten folds under each validation), in the order "
-           "of figure 11. Accuracy: share "
+           "of Figure 11. Accuracy: share "
            "of pedons assigned their recorded order. \u03ba: Cohen's kappa. Mean recall: mean of the per-order recalls "
            "(balanced accuracy). Log loss: mean negative log probability of the recorded order, with probabilities "
-           "floored at 0.001; lower is better. Difference: hybrid minus direct, paired, with its 95 % interval from the "
+           "floored at 0.001; lower is better. Difference: hybrid minus direct, paired, with its 95% interval from the "
            "bootstrap of whole MLRAs (of the ten regions for the regional validation) below it; a negative accuracy "
-           "difference and a positive log-loss difference favour the direct model. Random folds are grouped by location; "
+           "difference and a positive log-loss difference favor the direct model. Random folds are grouped by location; "
            "whole MLRAs and ten regions: each fold leaves out whole MLRAs or one region. Chain: classifier chain. Hybrid "
            "rows without \u201cexact\u201d take their probabilities from 25 draws, as fixed in the design (the planned "
            "analysis); rows marked exact sum over the diagnostic states instead (added after the results, section 3.7). "
@@ -259,20 +266,51 @@ def figures():
 
 # --------------------------------------------------------- back matter ----
 BACK = """
-# Acknowledgements
-
-The author thanks the soil scientists of the USDA-NRCS National Cooperative Soil Survey, who described and sampled the pedons, and the staff of the Kellogg Soil Survey Laboratory, who analysed them and keep the characterization database public. The PRISM Group at Oregon State University provided the climate normals. This research received no external funding. The author develops the R package soilKey used in this study and declares no other conflict of interest.
-
-During the preparation of this manuscript, the author used Claude Opus 5.5 (Anthropic) to support writing and checking the analysis code, running the analyses under the author's direction, drawing the figures, searching and screening the literature, and drafting and editing the text. The author reviewed, validated and critically assessed all AI-assisted outputs and takes full responsibility for the content of the manuscript.
-
 # Data availability statement
 
-The data that support the findings of this study are openly available at the locations cited below. The KSSL characterization database was used in its GeoPackage release of 13 January 2023 [kssl_database] and the NASIS morphology in its snapshot of 14 September 2021 [nasis_morph]. The soil climate regimes were derived from the PRISM 1991–2020 normals [prism_normals]. The MLRA boundaries [usdanrcs2022mlra] and the covariate layers of section 2.8 are the published versions cited there. soilKey is on CRAN [soilkey]. The scripts, the source of soilKey 0.9.450 as used (with and without the glossic correction), the design document of the direct-against-hybrid test with its amendments, the derived tables and covariates, the PRISM normals, the per-pedon results and key traces of every scenario, and the tables and figures of this article are archived on Zenodo [@rodrigues2026archive, https://doi.org/10.5281/zenodo.24801150]; the same material is kept on GitHub (https://github.com/HugoMachadoRodrigues/soil-taxonomy-key-mapping). The code is under the MIT licence and the data and results under CC BY 4.0. The archive's README shows which script produces each table and figure, and how to key the pedons again from the two source databases. Because the online versions of these databases change, the copies used here are deposited unchanged in a companion record under CC0 [@soilsurveystaff2026frozen, https://doi.org/10.5281/zenodo.24771355].
+The data that support the findings of this study are openly available. The KSSL characterization database was used in its GeoPackage release of 13 January 2023 [kssl_database] and the NASIS morphology in its snapshot of 14 September 2021 [nasis_morph]. The soil climate regimes were derived from the PRISM 1991–2020 normals [prism_normals]. The MLRA boundaries [usdanrcs2022mlra] and the covariate layers of section 2.8 are the published versions cited there. soilKey is on CRAN [soilkey]. The scripts, the source of soilKey 0.9.450 as used (with and without the glossic correction), the design document of the direct-against-hybrid test with its amendments, the derived tables and covariates, the PRISM normals, the per-pedon results and key traces of every scenario, and the tables and figures of this article are archived in a public Zenodo record, with the code under the MIT license and the data and results under CC BY 4.0. A companion Zenodo record holds unchanged copies of the two source databases under CC0, because their online versions change. The identifiers of both records and the address of the code repository are withheld from this anonymized version for double-anonymous review and are given on the title page.
+
+# Generative AI declaration
+
+During the preparation of this work the author used Claude Opus 5.5 (Anthropic) to support writing and checking the analysis code, running the analyses under the author's direction, drawing the figures, searching and screening the literature, and drafting and editing the text. After using this tool, the author reviewed, validated and edited the content as needed and takes full responsibility for the content of the publication.
 
 # References
 
 ::: {#refs}
 :::
+"""
+
+AUTHOR = "Hugo Rodrigues"
+AFFIL = "University of Florida, IFAS, Range Cattle Research and Education Center, Ona, FL 33865, USA"
+EMAIL = "rodrigues.h@ufl.edu"
+TITLE_PAGE = """
+# Author
+
+{author}, {affil}. Corresponding author: {email}.
+
+# Acknowledgments
+
+The author thanks the soil scientists of the USDA-NRCS National Cooperative Soil Survey, who described and sampled the pedons, and the staff of the Kellogg Soil Survey Laboratory, who analyzed them and keep the characterization database public. The PRISM Group at Oregon State University provided the climate normals.
+
+# Funding
+
+This research received no external funding.
+
+# Conflict of interest statement
+
+The author develops the R package soilKey used in this study and declares no other conflict of interest.
+
+# Author contributions
+
+{author}: Conceptualization; Data curation; Formal analysis; Investigation; Methodology; Software; Validation; Visualization; Writing – original draft; Writing – review and editing.
+
+# Data availability statement (identifiers withheld from the anonymized manuscript)
+
+The scripts, the source of soilKey 0.9.450 as used (with and without the glossic correction), the design document of the direct-against-hybrid test with its amendments, the derived tables and covariates, the PRISM normals, the per-pedon results and key traces of every scenario, and the tables and figures of the article are archived on Zenodo, version 1.6: https://doi.org/10.5281/zenodo.24801150. The same material is kept on GitHub: https://github.com/HugoMachadoRodrigues/soil-taxonomy-key-mapping. The code is under the MIT license and the data and results under CC BY 4.0. The unchanged copies of the KSSL characterization database (13 January 2023) and of the NASIS morphology snapshot (14 September 2021) are in a companion record under CC0: https://doi.org/10.5281/zenodo.24771355. soilKey is on CRAN: https://doi.org/10.32614/cran.package.soilkey.
+
+# Generative AI declaration
+
+During the preparation of this work the author used Claude Opus 5.5 (Anthropic) to support writing and checking the analysis code, running the analyses under the author's direction, drawing the figures, searching and screening the literature, and drafting and editing the text. After using this tool, the author reviewed, validated and edited the content as needed and takes full responsibility for the content of the publication.
 """
 
 
@@ -300,8 +338,23 @@ def insert_floats(body, floats):
     return "\n".join(out)
 
 
+def pandoc_docx(md, out, citeproc=True):
+    reference = ROOT / "reference_sssaj.docx"
+    make_reference(TEMPLATE, reference)
+    tmp = out.with_name(out.stem + "_pandoc.docx")
+    cmd = ["pandoc", "--from", "markdown+lists_without_preceding_blankline", "-M", "lang=en-US",
+           "--resource-path", str(ROOT), "--reference-doc", str(reference), "-o", str(tmp)]
+    if citeproc:
+        cmd[1:1] = ["--citeproc", "--bibliography", str(BIB), "--bibliography", str(BIBDATA), "--csl", str(CSL)]
+    subprocess.run(cmd, input=md, text=True, check=True, cwd=ROOT)
+    to_template_styles(tmp, out)
+    tmp.unlink(); reference.unlink()
+    subprocess.run(["soffice", "--headless", "--convert-to", "pdf", "--outdir", str(ROOT), str(out)],
+                   check=True, capture_output=True)
+
+
 def main():
-    title, abstract, keywords = read_abstract()
+    a = read_abstract()
     parts = [strip_notes((SEC / f).read_text(encoding="utf-8")) for f in
              ["1_introduction.md", "2_methods.md", "3_results.md", "4_discussion.md", "5_conclusions.md"]]
     body = "\n".join(parts) + BACK
@@ -310,52 +363,60 @@ def main():
     floats = [(("F", 1), figs[1]), (("T", 1), table1()), (("T", 2), table2()), (("F", 2), figs[2]),
               *((("F", n), figs[n]) for n in range(3, 11)), (("T", 3), table3()), (("F", 11), figs[11]), (("F", 12), figs[12])]
     body = insert_floats(body, floats)
-    yaml = "\n".join([
-        "---",
-        f"title: \"{title}\"",
-        "author: \"Hugo Rodrigues\"",
-        "abstract: |",
-        *("  " + l for l in cite(abstract).splitlines()),
-        f"keywords: \"{keywords}\"",
-        "lang: en-GB",
-        "---", ""])
-    md = yaml + cite(body)
-    (ROOT / "manuscript.md").write_text(md, encoding="utf-8")
+    # anonymous: nothing in the manuscript may name the author (title page is separate)
+    for word in (AUTHOR, "Rodrigues, H", EMAIL, "github.com/HugoMachado", "24801150", "24771355", "Florida"):
+        if word in body:
+            sys.exit(f"identifying text in the anonymous manuscript: {word}")
+    yaml = "\n".join(["---", f"title: \"{a['title']}\"", "lang: en-US", "---", ""])
+    (ROOT / "manuscript.md").write_text(yaml + cite(body), encoding="utf-8")
 
-    # Word file: title block in the template's styles, "Abstract." and "Keywords:" run-in,
-    # captions "Figure 1." / "Table 1." in the Caption style.
+    # Word file: title, Core Ideas, abstract, plain language summary and abbreviations, then the text;
+    # no byline, affiliation or acknowledgments (double-anonymous review)
     front = "\n".join([
-        '::: {custom-style="MS title"}', title, ":::", "",
-        '::: {custom-style="Authors"}', "Hugo Rodrigues", ":::", "",
-        '::: {custom-style="Affiliation"}', "University of Florida, IFAS, Range Cattle Research and Education Center, Ona, FL 33865, USA", ":::", "",
-        '::: {custom-style="Correspondence"}', "E-mail: rodrigues.h@ufl.edu", ":::", "",
-        "**Abstract.** " + cite(abstract), "", "**Keywords:** " + keywords, "", ""])
-    word_md = front + cite(body)
-    reference = ROOT / "reference_iop.docx"
-    make_reference(TEMPLATE, reference)
-    tmp = ROOT / "manuscript_pandoc.docx"
-    subprocess.run(["pandoc", "--from", "markdown+lists_without_preceding_blankline", "--citeproc",
-                    "--bibliography", str(BIB), "--bibliography", str(BIBDATA), "--csl", str(CSL), "--resource-path", str(ROOT), "-M", "lang=en-GB", "--reference-doc", str(reference), "-o", str(tmp)],
-                   input=word_md, text=True, check=True, cwd=ROOT)
-    to_template_styles(tmp, ROOT / "manuscript.docx")
-    tmp.unlink(); reference.unlink()
-    # PDF of the Word file (LibreOffice), for reading and circulation
+        '::: {custom-style="MS title"}', a["title"], ":::", "",
+        "# Core Ideas", "", *("\u2022 " + c + "\n" for c in a["core"]),
+        "# Abstract", "", a["abstract"], "",
+        "# Plain Language Summary", "", a["pls"], "",
+        "# Abbreviations", "", a["abbrev"], "", ""])
+    pandoc_docx(front + cite(body), ROOT / "manuscript.docx")
+    scrub_metadata(ROOT / "manuscript.docx")
     subprocess.run(["soffice", "--headless", "--convert-to", "pdf", "--outdir", str(ROOT),
                     str(ROOT / "manuscript.docx")], check=True, capture_output=True)
+
+    tp = "\n".join(['::: {custom-style="MS title"}', a["title"], ":::", "",
+                    TITLE_PAGE.format(author=AUTHOR, affil=AFFIL, email=EMAIL)])
+    pandoc_docx(tp, ROOT / "title_page.docx", citeproc=False)
     words = len(re.sub(r"!\[.*?\]\(.*?\)|^\|.*$|^Table:.*$", "", cite(body), flags=re.M).split())
-    print(f"built manuscript.md/.docx/.pdf; about {words} words including back matter")
+    print(f"built manuscript.md/.docx/.pdf (anonymous) and title_page.docx/.pdf; "
+          f"about {words} words including back matter; abstract {len(a['abstract'].split())} words")
+
+
+def scrub_metadata(path):
+    """Blank the author fields of docProps/core.xml (double-anonymous review)."""
+    import zipfile
+    zin = zipfile.ZipFile(path)
+    items = {i.filename: zin.read(i.filename) for i in zin.infolist()}
+    infos = zin.infolist(); zin.close()
+    core = items["docProps/core.xml"].decode("utf-8")
+    core = re.sub(r"<dc:creator>.*?</dc:creator>", "<dc:creator></dc:creator>", core, flags=re.S)
+    core = re.sub(r"<cp:lastModifiedBy>.*?</cp:lastModifiedBy>", "<cp:lastModifiedBy></cp:lastModifiedBy>", core, flags=re.S)
+    items["docProps/core.xml"] = core.encode("utf-8")
+    with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as zout:
+        for i in infos:
+            zout.writestr(i, items[i.filename])
 
 
 TEMPLATE = ROOT / "template" / "Copernicus_Word_template.docx"
-CSL = ROOT / "template" / "copernicus-publications.csl"   # author-year (Harvard) style; citation-style-language/styles, CC BY-SA 3.0
+CSL = ROOT / "template" / "apa.csl"   # APA 7th edition, as SSSAJ asks; citation-style-language/styles, CC BY-SA 3.0
 # pandoc paragraph styles -> template styles ("" = Normal, the template's text style)
 STYLE_MAP = {"BodyText": "", "FirstParagraph": "", "Compact": "", "Bibliography": "", "BlockText": "",
              "ImageCaption": "Caption", "TableCaption": "Caption", "CaptionedFigure": "", "Figure": ""}
 
 
 def make_reference(src, dst):
-    """Reference docx for the IOP free format: the template's styles with Normal at 12 pt and
-    1.5 line spacing, captions at 11 pt and not bold, an A4 page with 2.5 cm margins and no line numbers."""
+    """Reference docx for SSSAJ: the template's styles with Normal at 12 pt, double spaced and left
+    aligned, captions at 11 pt and not bold, US Letter with 1 inch margins, continuous line numbers
+    and the template's page-number footer; US English."""
     import zipfile
     zin = zipfile.ZipFile(src)
     sty = zin.read("word/styles.xml").decode("utf-8")
@@ -365,16 +426,18 @@ def make_reference(src, dst):
         nonlocal sty
         m = re.search(rf'<w:style [^>]*w:styleId="{sid}".*?</w:style>', sty, re.S)
         sty = sty[:m.start()] + f(m.group(0)) + sty[m.end():]
-    patch("Normal", lambda x: x.replace('<w:szCs w:val="24"/>', '<w:sz w:val="24"/><w:szCs w:val="24"/>'))
+    patch("Normal", lambda x: x.replace('<w:szCs w:val="24"/>', '<w:sz w:val="24"/><w:szCs w:val="24"/>')
+          .replace('<w:spacing w:line="360" w:lineRule="auto"/><w:jc w:val="both"/>', '<w:spacing w:line="480" w:lineRule="auto"/><w:jc w:val="left"/>'))
     patch("Caption", lambda x: x.replace("<w:b/><w:bCs/>", "").replace('w:val="18"', 'w:val="22"')
-          .replace('w:line="240"', 'w:before="120" w:line="276"'))
+          .replace('w:line="240"', 'w:before="120" w:line="480"'))
     for sid, sz in (("Heading1", 28), ("Heading2", 24), ("Heading3", 24)):
         patch(sid, lambda x, sz=sz: re.sub(r'<w:szCs w:val="\d+"/>', f'<w:sz w:val="{sz}"/><w:szCs w:val="{sz}"/>', x))
-    doc = re.sub(r'<w:pgSz [^>]*/>', '<w:pgSz w:w="11906" w:h="16838"/>', doc)
-    doc = re.sub(r'<w:pgMar [^>]*/>', '<w:pgMar w:top="1418" w:right="1418" w:bottom="1418" w:left="1418" '
-                 'w:header="709" w:footer="709" w:gutter="0"/>', doc)
-    doc = re.sub(r'<w:lnNumType [^>]*/>', '', doc)
-    assert "lnNumType" not in doc and 'w:h="16838"' in doc
+    sty = sty.replace('w:val="en-GB" w:eastAsia="en-GB"', 'w:val="en-US" w:eastAsia="en-US"')
+    doc = re.sub(r'<w:pgSz [^>]*/>', '<w:pgSz w:w="12240" w:h="15840"/>', doc)
+    doc = re.sub(r'<w:pgMar [^>]*/>', '<w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440" '
+                 'w:header="720" w:footer="720" w:gutter="0"/>', doc)
+    doc = re.sub(r'<w:lnNumType [^>]*/>', '<w:lnNumType w:countBy="1" w:distance="360" w:restart="continuous"/>', doc)
+    assert 'w:countBy="1"' in doc and 'w:h="15840"' in doc and 'w:line="480"' in sty
     with zipfile.ZipFile(dst, "w", zipfile.ZIP_DEFLATED) as zout:
         for item in zin.infolist():
             data = {"word/styles.xml": sty, "word/document.xml": doc}.get(item.filename)

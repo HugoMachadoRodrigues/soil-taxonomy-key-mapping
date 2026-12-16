@@ -16,9 +16,9 @@ acc <- function(s) L[scenario == s]
 gain <- function(k) G[contrast == k]
 steps <- data.table(
   code = c("V", "W", "X", "Y", "Z", "Z2–Z7", "Z8", "Z9–Z12"),
-  what = c("base saturation, Munsell colour", "structure", "clay films", "exchangeable Na, horizon designations",
+  what = c("base saturation, Munsell color", "structure", "clay films", "exchangeable Na, horizon designations",
            "slickensides, COLE, oxalate extracts, pH 8.2 data", "andic tests, consistence, effervescence, others",
-           "dry colour value estimated from moist", "dry chroma and hue, field texture and clay"),
+           "dry color value estimated from moist", "dry chroma and hue, field texture and clay"),
   k = c("V - S", "W - V", "X - W", "Y - X", "Z - Y", "Z7 - Z", "Z8 - Z7", "Z12 - Z8"),
   to = c("V", "W", "X", "Y", "Z", "Z7", "Z8", "Z12"))
 steps[, `:=`(g = sapply(k, function(x) gain(x)$gain_pts), glo = sapply(k, function(x) gain(x)$lo), ghi = sapply(k, function(x) gain(x)$hi),

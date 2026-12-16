@@ -80,7 +80,7 @@ save_fig(p_ms, "missing_attributes", 16, 8.6)
 ## recall of each order along the ladder ---------------------------------------------------------
 R <- fread(file.path(res, "extra_tables/tableS5a_recall_by_order_all_scenarios.csv"))
 sc <- c("S", "V", "W", "X", "Y", "Z", paste0("Z", 2:12), "H")
-what <- c(S = "SOLUS-\ntype", V = "base\nsat.,\ncolour", W = "struc-\nture", X = "clay\nfilms", Y = "Na,\ndesig-\nnations",
+what <- c(S = "SOLUS-\ntype", V = "base\nsat.,\ncolor", W = "struc-\nture", X = "clay\nfilms", Y = "Na,\ndesig-\nnations",
           Z = "slicken-\nsides,\noxalate", Z2 = "", Z3 = "", Z4 = "andic\ntests", Z5 = "", Z6 = "", Z7 = "", Z8 = "dry\nvalue\nestim.",
           Z9 = "", Z10 = "", Z11 = "", Z12 = "all\nestim.", H = "loader,\nfull\ndata")
 R <- R[ref_order != "gelisols"]
@@ -103,8 +103,8 @@ save_fig(p_rl, "recall_ladder", 16, 8.4)
 
 ## ablation -----------------------------------------------------------------------------------------
 A <- fread("../../01_manuscript/tables/table4_ablation.csv")
-A[, short := c("Base saturation and Munsell colour", "Horizon designations", "Structure",
-               "Slickensides, COLE, oxalate, pH 8.2", "Dry colour estimated", "Exchangeable sodium", "Clay films")]
+A[, short := c("Base saturation and Munsell color", "Horizon designations", "Structure",
+               "Slickensides, COLE, oxalate, pH 8.2", "Dry color estimated", "Exchangeable sodium", "Clay films")]
 A[, ladder := c(3.0, 10.7, 16.2, 2.3, 2.4, NA, 16.7)]   # ladder gains of the matching steps (Table 2)
 A[, short := factor(short, A[order(loss_pts)]$short)]
 p_a1 <- ggplot(A, aes(y = short)) +
@@ -122,8 +122,8 @@ p_a1 <- ggplot(A, aes(y = short)) +
                         legend.justification = c(1, 0), legend.direction = "vertical",
                         legend.background = element_rect(fill = "white", colour = NA))
 B <- fread(file.path(res, "extra_tables/tableS8_ablation_recall_by_order.csv"))
-cols8 <- c(no_bscol = "Base saturation and Munsell colour", no_desg = "Horizon designations", no_struct = "Structure",
-           no_zlab = "Slickensides, COLE, oxalate, pH 8.2", no_dryest = "Dry colour estimated", no_na = "Exchangeable sodium", no_films = "Clay films")
+cols8 <- c(no_bscol = "Base saturation and Munsell color", no_desg = "Horizon designations", no_struct = "Structure",
+           no_zlab = "Slickensides, COLE, oxalate, pH 8.2", no_dryest = "Dry color estimated", no_na = "Exchangeable sodium", no_films = "Clay films")
 B <- melt(B[ref_order != "gelisols"], id.vars = c("ref_order", "n", "Z12"), measure.vars = names(cols8), variable.name = "g", value.name = "recall")
 B[, `:=`(d = recall - Z12, short = factor(cols8[as.character(g)], levels(A$short)),
          ord = factor(cap1(ref_order), intersect(ORD, cap1(unique(ref_order)))))]

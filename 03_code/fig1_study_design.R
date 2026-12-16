@@ -32,7 +32,7 @@ p <- ggplot() + geom_shape(data = B, aes(x, y, group = id), fill = box_fill, rad
   txt(2, 48.6, g2("12,660 pedons with NASIS diagnostic features, in 247 MLRAs; models fitted on some pedons, scored on others"), 6.8) +
   # (a) inputs
   txt(4, 99.4, paste0("<b>KSSL laboratory</b><br>", g2("particle size, carbon, pH, CEC,<br>bases, oxalate extracts, …"))) +
-  txt(4, 85.9, paste0("<b>NASIS field description</b><br>", g2("colour, structure, clay films,<br>slickensides, designations, …"))) +
+  txt(4, 85.9, paste0("<b>NASIS field description</b><br>", g2("color, structure, clay films,<br>slickensides, designations, …"))) +
   txt(4, 72.4, paste0("<b>PRISM climate 1991–2020</b><br>", g2("soil temperature and moisture<br>regimes from fixed rules"))) +
   arr(40.6, 95, 46.4, 90) + arr(40.6, 81.5, 46.4, 81.5) + arr(40.6, 68, 46.4, 73) +
   # scenarios

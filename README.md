@@ -2,7 +2,7 @@
 
 **What soil maps lack to run Soil Taxonomy across the conterminous United States**
 
-Code, derived data, results, figures and manuscript source of an article submitted to *Environmental Research Communications* (IOP Publishing) on 3 December 2026.
+Code, derived data, results, figures and manuscript source of an article prepared for the *Soil Science Society of America Journal* (an earlier version was declined without review by *Environmental Research Communications*).
 
 | | |
 |---|---|
